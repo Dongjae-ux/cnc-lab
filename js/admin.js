@@ -196,13 +196,18 @@
   }
   window.addEventListener("beforeunload", (e) => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
 
-  function boot() {
-    // 시작 데이터: 작업중 초안 > 브라우저 적용본 > 파일
+  async function boot() {
+    // 시작 데이터: 작업중 초안 > GitHub 의 최신 내용(여러 사람이 수정할 때 서로 덮어쓰지 않도록) > 브라우저 미리보기본 > 파일
     let base = clone(window.SITE_DATA || {});
     try { const o = localStorage.getItem(OVERRIDE_KEY); if (o) base = JSON.parse(o); } catch (e) { }
+    if (ghReady()) {
+      toast("GitHub에서 최신 내용 불러오는 중…");
+      try { const latest = await fetchLatest(); if (latest) base = latest; }
+      catch (e) { toast("GitHub에서 최신 내용을 못 가져와 이 브라우저의 내용으로 시작합니다: " + e.message, true); }
+    }
     try {
       const d = localStorage.getItem(DRAFT_KEY);
-      if (d && d !== JSON.stringify(base) && confirm("저장하지 않은 작업 중이던 내용이 있습니다. 이어서 편집할까요?\n(취소하면 버립니다)")) base = JSON.parse(d);
+      if (d && d !== JSON.stringify(base) && confirm("저장하지 않은 작업 중이던 내용이 있습니다. 이어서 편집할까요?\n(취소하면 버리고 GitHub의 최신 내용으로 시작합니다)")) base = JSON.parse(d);
       else localStorage.removeItem(DRAFT_KEY);
     } catch (e) { }
     data = normalize(base);
@@ -217,10 +222,12 @@
     $("#btn-download").addEventListener("click", download);
     $("#btn-publish").addEventListener("click", publish);
     initTokenBox();
-    $("#btn-reset").addEventListener("click", () => {
-      if (!confirm("브라우저에 저장된 수정본을 모두 지우고 파일(data/site-data.js) 내용으로 되돌릴까요?")) return;
+    $("#btn-reset").addEventListener("click", async () => {
+      if (!confirm("지금까지 고친 내용을 버리고 " + (ghReady() ? "GitHub에 올라가 있는 최신 내용" : "파일(data/site-data.js) 내용") + "으로 되돌릴까요?")) return;
       localStorage.removeItem(OVERRIDE_KEY); localStorage.removeItem(DRAFT_KEY);
-      data = normalize(clone(window.SITE_DATA));
+      let base = clone(window.SITE_DATA);
+      if (ghReady()) { try { const latest = await fetchLatest(); if (latest) base = latest; } catch (e) { toast(e.message, true); } }
+      data = normalize(base);
       select(current); setDirty(false);
     });
     $("#btn-logout").addEventListener("click", () => { if (dirty && !confirm("저장하지 않은 내용이 있습니다. 로그아웃할까요?")) return; sessionStorage.removeItem(SESSION_KEY); location.reload(); });
@@ -268,21 +275,39 @@
   const getToken = () => localStorage.getItem(TOKEN_KEY) || "";
   const utf8b64 = (s) => btoa(unescape(encodeURIComponent(s)));
 
-  async function gh(method, path, body) {
-    const res = await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}${path ? "/" + path : ""}`, {
-      method, headers: { Authorization: "Bearer " + getToken(), Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "Content-Type": "application/json" },
-      body: body ? JSON.stringify(body) : undefined,
-    });
+  const ownerNote = () => `이 저장소의 주인은 GitHub 계정 "${GH.owner}" 입니다. 토큰은 그 계정으로 로그인해서 만들어야 합니다(다른 계정에서 만든 토큰은 쓰기 권한이 없습니다). 다른 사람이 수정하려면 저장소 주인이 만든 토큰을 받아 쓰거나, 저장소의 Collaborators 로 초대받은 뒤 classic 토큰(repo 권한)을 만들어야 합니다.`;
+
+  async function gh(method, path, body, noAuth) {
+    const headers = { Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "Content-Type": "application/json" };
+    if (!noAuth) headers.Authorization = "Bearer " + getToken();
+    const base = path.startsWith("user") ? `https://api.github.com/${path}` : `https://api.github.com/repos/${GH.owner}/${GH.repo}${path ? "/" + path : ""}`;
+    const res = await fetch(base, { method, headers, body: body ? JSON.stringify(body) : undefined });
     if (res.status === 404 && method === "GET") return null;
     const json = await res.json().catch(() => ({}));
     if (!res.ok) {
       const why = res.status === 401 ? "토큰이 올바르지 않거나 만료되었습니다. '토큰 설정'에서 다시 입력하세요."
-        : res.status === 403 ? "권한이 없습니다. 토큰의 Repository access 에 이 저장소가 포함되고 Contents 권한이 Read and write 인지 확인하세요."
+        : res.status === 403 ? `쓰기 권한이 없습니다. ① 토큰을 만든 계정이 저장소 주인(${GH.owner})이 아니거나 ② 토큰의 Repository access 에 "${GH.repo}" 가 없거나 ③ Permissions → Contents 가 "Read and write" 가 아닌 경우입니다. '토큰 설정'에서 '저장하고 연결 확인'을 눌러 자세한 원인을 확인하세요.`
         : res.status === 409 ? "다른 곳에서 동시에 수정되었습니다. 잠시 후 다시 시도하세요."
         : (json.message || res.statusText);
       throw new Error(`GitHub 오류 (${res.status}): ${why}`);
     }
     return json;
+  }
+
+  // 토큰 없이 공개 저장소에서 파일 정보(sha)와 내용을 읽음
+  let loadedSha = null;   // 편집 시작 시점의 site-data.js 버전 (다른 사람이 그 사이 고쳤는지 확인용)
+  async function fetchLatest() {
+    const file = GH.dataFile || "data/site-data.js";
+    const meta = await gh("GET", `contents/${file}?ref=${encodeURIComponent(GH.branch || "main")}&t=${Date.now()}`, null, !getToken());
+    if (!meta) return null;
+    let text;
+    if (meta.content) text = decodeURIComponent(escape(atob(meta.content.replace(/\n/g, ""))));
+    else text = await (await fetch(meta.download_url + (meta.download_url.includes("?") ? "&" : "?") + "t=" + Date.now())).text();
+    const i = text.indexOf("window.SITE_DATA"); const s = text.indexOf("{", i), e = text.lastIndexOf("}");
+    if (i < 0 || s < 0 || e < 0) throw new Error("site-data.js 형식을 읽을 수 없습니다.");
+    const parsed = JSON.parse(text.slice(s, e + 1));
+    loadedSha = meta.sha;
+    return parsed;
   }
 
   async function putFile(path, base64, message) {
@@ -320,10 +345,18 @@
     if (!getToken()) { openTokenBox("먼저 GitHub 접근 토큰을 설정해야 합니다."); return; }
     const btn = $("#btn-publish"); btn.disabled = true;
     try {
+      const file = GH.dataFile || "data/site-data.js";
+      // 편집하는 동안 다른 사람이 먼저 올렸으면 경고 (그대로 올리면 그 사람의 수정이 사라짐)
+      const cur = await gh("GET", `contents/${file}?ref=${encodeURIComponent(GH.branch || "main")}&t=${Date.now()}`);
+      if (cur && loadedSha && cur.sha !== loadedSha) {
+        const ok = confirm("주의: 편집을 시작한 뒤에 다른 사람이 먼저 GitHub에 올렸습니다.\n지금 올리면 그 사람이 고친 내용이 지워지고 이 화면의 내용으로 바뀝니다.\n\n그래도 올릴까요?\n(취소 → '되돌리기'로 최신 내용을 불러온 뒤 다시 고치는 것을 권장)");
+        if (!ok) { toast("올리지 않았습니다. '되돌리기'로 최신 내용을 불러올 수 있습니다.", true); return; }
+      }
       const n = await uploadInlineImages((m) => toast(m));
       if (n) { select(current); }  // 사진 경로가 바뀌었으니 화면 갱신
       toast("site-data.js 저장하는 중…");
-      await putFile(GH.dataFile || "data/site-data.js", utf8b64(serialize("GitHub에 올림")), `홈페이지 내용 수정 (${new Date().toLocaleString("ko-KR")})`);
+      const r = await putFile(file, utf8b64(serialize("GitHub에 올림")), `홈페이지 내용 수정 (${new Date().toLocaleString("ko-KR")})`);
+      if (r && r.content && r.content.sha) loadedSha = r.content.sha;
       try { localStorage.setItem(OVERRIDE_KEY, JSON.stringify(data)); localStorage.removeItem(DRAFT_KEY); } catch (e) { }
       setDirty(false);
       toast(`GitHub에 저장했습니다. 1~2분 뒤 ${GH.siteUrl || "홈페이지"} 에 반영됩니다.`);
@@ -342,7 +375,7 @@
   }
   function initTokenBox() {
     const repo = `${GH.owner}/${GH.repo}`;
-    $("#token-repo").textContent = repo; $("#token-repo2").textContent = GH.repo || "";
+    $("#token-repo").textContent = repo; $("#token-repo2").textContent = GH.repo || ""; $("#token-owner").textContent = GH.owner || "";
     $("#btn-token").addEventListener("click", () => openTokenBox());
     $("#token-close").addEventListener("click", () => { $("#token-box").hidden = true; });
     $("#token-del").addEventListener("click", () => { localStorage.removeItem(TOKEN_KEY); $("#token-in").value = ""; const m = $("#token-msg"); m.textContent = "토큰을 지웠습니다."; m.className = "token-msg"; });
@@ -352,10 +385,19 @@
       localStorage.setItem(TOKEN_KEY, t);
       m.textContent = "연결 확인 중…"; m.className = "token-msg";
       try {
+        // 1) 토큰 주인 확인
+        const me = await gh("GET", "user");
+        const login = me && me.login;
+        // 2) 저장소 쓰기 권한 (계정 기준)
         const info = await gh("GET", "");
         const perm = info && info.permissions;
-        if (perm && !perm.push) throw new Error("이 토큰에는 쓰기 권한이 없습니다. Contents 권한을 Read and write 로 발급하세요.");
-        m.textContent = `연결되었습니다: ${repo}. 이제 'GitHub에 올리기'를 쓸 수 있습니다.`; m.className = "token-msg ok";
+        if (!info) throw new Error(`저장소 ${repo} 를 찾을 수 없습니다. 토큰의 Repository access 에 "${GH.repo}" 를 포함했는지 확인하세요.`);
+        if (perm && !perm.push) throw new Error(`토큰 계정 "${login}" 은(는) 이 저장소에 쓸 권한이 없습니다. ${ownerNote()}`);
+        // 3) 토큰 자체의 Contents 권한 (fine-grained 토큰은 계정 권한과 별도로 설정해야 함)
+        const file = GH.dataFile || "data/site-data.js";
+        const r = await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${file}?t=${Date.now()}`, { headers: { Authorization: "Bearer " + t, Accept: "application/vnd.github+json" } });
+        if (r.status === 403 || r.status === 404) throw new Error(`토큰 계정 "${login}" 은(는) 맞지만 토큰에 Contents 권한이 없습니다. 토큰 설정 페이지에서 Permissions → Repository permissions → Contents 를 "Read and write" 로 바꾸세요 (토큰을 만든 뒤에도 Edit 에서 바꿀 수 있습니다).`);
+        m.textContent = `연결되었습니다: ${repo} (계정 ${login}). 이제 'GitHub에 올리기'를 쓸 수 있습니다. ※ 토큰이 Contents 'Read-only' 로 만들어졌다면 올릴 때 403 오류가 납니다. 그때는 토큰 Edit 에서 Read and write 로 바꾸세요.`; m.className = "token-msg ok";
         $("#token-in").value = "";
       } catch (e) { localStorage.removeItem(TOKEN_KEY); m.textContent = e.message; m.className = "token-msg err"; }
     });

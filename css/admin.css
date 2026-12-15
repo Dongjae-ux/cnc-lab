@@ -54,6 +54,7 @@ code { background: #eef1ef; padding: 1px 6px; border-radius: 3px; font-size: 12p
 .token-box a { color: var(--g); text-decoration: underline; }
 .token-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .token-row input { flex: 1; min-width: 260px; padding: 8px 10px; border: 1px solid #ccc; border-radius: 4px; }
+.token-warn { background: #fff4e5; border: 1px solid #f5c98a; border-radius: 4px; padding: 8px 12px; }
 .token-msg { min-height: 18px; color: #555; }
 .token-msg.ok { color: var(--g); }
 .token-msg.err { color: #b91c1c; }

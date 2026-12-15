@@ -58,8 +58,9 @@
     <div class="token-box" id="token-box" hidden>
       <h3>GitHub 접근 토큰 설정</h3>
       <p>"GitHub에 올리기"는 GitHub 저장소(<code id="token-repo"></code>)에 파일을 저장합니다. 그러려면 GitHub에서 발급한 <b>개인 접근 토큰</b>이 필요합니다. 토큰은 이 브라우저에만 저장되고 어디에도 전송되지 않습니다(GitHub 제외).</p>
+      <p class="token-warn"><b>중요:</b> 토큰은 저장소 주인 계정(<code id="token-owner"></code>)으로 GitHub에 로그인해서 만들어야 합니다. 다른 GitHub 계정에서 만든 토큰은 이 저장소에 쓸 수 없어 403 오류가 납니다. 여러 사람이 수정하려면 저장소 주인이 만든 토큰을 함께 쓰거나, 저장소 Settings → Collaborators 에 초대된 계정에서 <b>classic</b> 토큰(repo 권한)을 만들어 쓰면 됩니다.</p>
       <ol>
-        <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub 토큰 만들기 페이지</a>를 엽니다 (GitHub 로그인 필요).</li>
+        <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub 토큰 만들기 페이지</a>를 엽니다 (저장소 주인 계정으로 로그인).</li>
         <li>Token name: 아무 이름 (예: cnc-lab-admin), Expiration: 원하는 기간 (최대 1년, 만료되면 다시 발급).</li>
         <li>Repository access: <b>Only select repositories</b> → <code id="token-repo2"></code> 선택.</li>
         <li>Permissions → Repository permissions → <b>Contents</b> 를 <b>Read and write</b> 로 바꿉니다.</li>
