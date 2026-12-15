@@ -37,9 +37,11 @@
       <div class="brand"><img src="assets/logo.png" alt=""> <span>C&amp;C LAB 관리자</span></div>
       <div class="status" id="status"></div>
       <div class="actions">
-        <button class="btn" id="btn-apply" title="이 브라우저에서 홈페이지를 열면 수정본이 보입니다">이 브라우저에 적용</button>
-        <button class="btn primary" id="btn-download" title="내려받은 파일로 data/site-data.js 를 교체하면 모두에게 반영됩니다">site-data.js 내려받기</button>
-        <button class="btn" id="btn-reset">파일 내용으로 되돌리기</button>
+        <button class="btn" id="btn-apply" title="이 브라우저에서 홈페이지를 열면 수정본이 보입니다">이 브라우저에서 미리보기</button>
+        <button class="btn primary" id="btn-publish" title="GitHub 저장소에 저장되어 1~2분 뒤 모두에게 반영됩니다">GitHub에 올리기 (모두에게 반영)</button>
+        <button class="btn" id="btn-download" title="파일로 내려받아 직접 교체할 때">파일로 내려받기</button>
+        <button class="btn" id="btn-reset">되돌리기</button>
+        <button class="btn ghost" id="btn-token" title="GitHub 접근 토큰 설정">토큰 설정</button>
         <a class="btn" href="index.html" target="_blank">사이트 보기</a>
         <button class="btn ghost" id="btn-logout">로그아웃</button>
       </div>
@@ -48,8 +50,28 @@
     <div class="help">
       <b>사용 방법</b>
       ① 왼쪽에서 항목을 고르고 내용을 고칩니다. &nbsp;
-      ② <b>이 브라우저에 적용</b>을 누르면 이 컴퓨터에서 홈페이지를 열었을 때 바로 확인할 수 있습니다. &nbsp;
-      ③ 다른 사람에게도 보이게 하려면 <b>site-data.js 내려받기</b>로 받은 파일을 홈페이지 폴더의 <code>data/site-data.js</code> 자리에 덮어쓰고 (GitHub Pages면 업로드) 하면 됩니다.
+      ② <b>이 브라우저에서 미리보기</b>를 누르면 이 컴퓨터에서만 수정본이 보입니다. &nbsp;
+      ③ <b>GitHub에 올리기</b>를 누르면 저장소에 저장되고 1~2분 뒤 홈페이지 주소에 접속하는 모든 사람에게 반영됩니다. 처음 한 번은 <b>토큰 설정</b>이 필요합니다.
+    </div>
+
+    <!-- GitHub 토큰 설정 -->
+    <div class="token-box" id="token-box" hidden>
+      <h3>GitHub 접근 토큰 설정</h3>
+      <p>"GitHub에 올리기"는 GitHub 저장소(<code id="token-repo"></code>)에 파일을 저장합니다. 그러려면 GitHub에서 발급한 <b>개인 접근 토큰</b>이 필요합니다. 토큰은 이 브라우저에만 저장되고 어디에도 전송되지 않습니다(GitHub 제외).</p>
+      <ol>
+        <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub 토큰 만들기 페이지</a>를 엽니다 (GitHub 로그인 필요).</li>
+        <li>Token name: 아무 이름 (예: cnc-lab-admin), Expiration: 원하는 기간 (최대 1년, 만료되면 다시 발급).</li>
+        <li>Repository access: <b>Only select repositories</b> → <code id="token-repo2"></code> 선택.</li>
+        <li>Permissions → Repository permissions → <b>Contents</b> 를 <b>Read and write</b> 로 바꿉니다.</li>
+        <li>Generate token 을 누르고, 나온 토큰(github_pat_... )을 아래에 붙여넣습니다.</li>
+      </ol>
+      <div class="token-row">
+        <input type="password" id="token-in" placeholder="github_pat_..." autocomplete="off">
+        <button class="btn primary" id="token-save">저장하고 연결 확인</button>
+        <button class="btn" id="token-del">토큰 지우기</button>
+        <button class="btn ghost" id="token-close">닫기</button>
+      </div>
+      <p class="token-msg" id="token-msg"></p>
     </div>
 
     <div class="layout">

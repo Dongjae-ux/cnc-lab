@@ -7,6 +7,7 @@
   const OVERRIDE_KEY = "cnc_site_data_override";   // 사이트가 읽는 수정본
   const DRAFT_KEY = "cnc_admin_draft";             // 작업 중 자동 저장
   const SESSION_KEY = "cnc_admin_session";
+  const TOKEN_KEY = "cnc_gh_token";                 // GitHub 접근 토큰 (이 브라우저에만 저장)
   const $ = (s, r) => (r || document).querySelector(s);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const clone = (o) => JSON.parse(JSON.stringify(o));
@@ -65,7 +66,7 @@
     else { $("#login-err").textContent = "아이디 또는 비밀번호가 올바르지 않습니다."; f.pw.value = ""; f.pw.focus(); }
   });
   $("#hash-in").addEventListener("input", (e) => { $("#hash-out").textContent = e.target.value ? hashPw(e.target.value) : ""; });
-  if (isLoggedIn()) showApp();
+  // (이미 로그인된 상태의 자동 진입은 파일 맨 아래에서 — 아래 변수들이 먼저 준비되어야 함)
 
   /* ====================================================================
      편집 화면
@@ -189,7 +190,7 @@
   function setDirty(v) {
     dirty = v;
     const s = $("#status");
-    s.textContent = v ? "● 수정됨 — 아직 적용/내려받기 하지 않았습니다" : "저장된 상태";
+    s.textContent = v ? "● 수정됨 — 아직 GitHub에 올리지 않았습니다" : "저장된 상태";
     s.classList.toggle("dirty", v);
     if (v) { try { localStorage.setItem(DRAFT_KEY, JSON.stringify(data)); } catch (e) { /* 용량 초과 등 */ } }
   }
@@ -210,10 +211,12 @@
     setDirty(false);
 
     $("#btn-apply").addEventListener("click", () => {
-      try { localStorage.setItem(OVERRIDE_KEY, JSON.stringify(data)); localStorage.removeItem(DRAFT_KEY); setDirty(false); toast("이 브라우저에 적용했습니다. 홈페이지를 열어 확인하세요. 다른 사람에게 보이려면 site-data.js 를 내려받아 교체하세요."); }
+      try { localStorage.setItem(OVERRIDE_KEY, JSON.stringify(data)); localStorage.removeItem(DRAFT_KEY); setDirty(false); toast("이 브라우저에 적용했습니다. '사이트 보기'로 확인하세요. 다른 사람에게 보이려면 'GitHub에 올리기'를 누르세요."); }
       catch (e) { alert("저장 용량을 초과했습니다. 사진을 줄이거나 파일 경로 방식으로 바꿔 주세요."); }
     });
     $("#btn-download").addEventListener("click", download);
+    $("#btn-publish").addEventListener("click", publish);
+    initTokenBox();
     $("#btn-reset").addEventListener("click", () => {
       if (!confirm("브라우저에 저장된 수정본을 모두 지우고 파일(data/site-data.js) 내용으로 되돌릴까요?")) return;
       localStorage.removeItem(OVERRIDE_KEY); localStorage.removeItem(DRAFT_KEY);
@@ -237,11 +240,15 @@
     return d;
   }
 
-  function download() {
-    // 구성원을 구분 순서(교수 → 박사 → 석사 → 학부)로 정렬해서 저장
+  // 저장용 파일 내용 만들기 (구성원은 교수 → 박사 → 석사 → 학부 순으로 정렬)
+  function serialize(how) {
     data.members.researchers.sort((a, b) => ROLE_ORDER.indexOf(a.role) - ROLE_ORDER.indexOf(b.role));
-    const header = `/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 ${new Date().toLocaleString("ko-KR")} 내려받음)\n   이 파일을 홈페이지 폴더의 data/site-data.js 자리에 덮어쓰면 반영됩니다. 수정 방법은 README.md 참고. */\n`;
-    const blob = new Blob([header + "window.SITE_DATA = " + JSON.stringify(data, null, 2) + ";\n"], { type: "text/javascript;charset=utf-8" });
+    const header = `/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 ${new Date().toLocaleString("ko-KR")} ${how})\n   직접 고치는 방법은 README.md 참고. */\n`;
+    return header + "window.SITE_DATA = " + JSON.stringify(data, null, 2) + ";\n";
+  }
+
+  function download() {
+    const blob = new Blob([serialize("내려받음")], { type: "text/javascript;charset=utf-8" });
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "site-data.js"; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     try { localStorage.setItem(OVERRIDE_KEY, JSON.stringify(data)); localStorage.removeItem(DRAFT_KEY); } catch (e) { }
@@ -249,7 +256,110 @@
     toast("site-data.js 를 내려받았습니다. 홈페이지 폴더의 data/site-data.js 를 이 파일로 교체하세요.");
   }
 
-  function toast(msg) { const s = $("#status"); s.textContent = msg; s.classList.remove("dirty"); }
+  function toast(msg, isErr) { const s = $("#status"); s.textContent = msg; s.classList.toggle("dirty", !!isErr); }
+
+  /* ====================================================================
+     GitHub 에 바로 저장 (GitHub Contents API)
+     - 사진을 파일로 올린 경우(data URL) 먼저 assets/uploads/ 에 파일로 올리고 경로로 바꿉니다.
+     - 그 다음 data/site-data.js 를 새 내용으로 덮어씁니다.
+     ==================================================================== */
+  const GH = cfg.github || {};
+  const ghReady = () => !!(GH.owner && GH.repo);
+  const getToken = () => localStorage.getItem(TOKEN_KEY) || "";
+  const utf8b64 = (s) => btoa(unescape(encodeURIComponent(s)));
+
+  async function gh(method, path, body) {
+    const res = await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}${path ? "/" + path : ""}`, {
+      method, headers: { Authorization: "Bearer " + getToken(), Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "Content-Type": "application/json" },
+      body: body ? JSON.stringify(body) : undefined,
+    });
+    if (res.status === 404 && method === "GET") return null;
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const why = res.status === 401 ? "토큰이 올바르지 않거나 만료되었습니다. '토큰 설정'에서 다시 입력하세요."
+        : res.status === 403 ? "권한이 없습니다. 토큰의 Repository access 에 이 저장소가 포함되고 Contents 권한이 Read and write 인지 확인하세요."
+        : res.status === 409 ? "다른 곳에서 동시에 수정되었습니다. 잠시 후 다시 시도하세요."
+        : (json.message || res.statusText);
+      throw new Error(`GitHub 오류 (${res.status}): ${why}`);
+    }
+    return json;
+  }
+
+  async function putFile(path, base64, message) {
+    const cur = await gh("GET", `contents/${path}?ref=${encodeURIComponent(GH.branch || "main")}`);
+    return gh("PUT", `contents/${path}`, { message, content: base64, branch: GH.branch || "main", sha: cur && cur.sha ? cur.sha : undefined });
+  }
+
+  // 데이터 안의 data URL 사진을 찾아 파일로 올리고 경로로 바꿈
+  async function uploadInlineImages(progress) {
+    const jobs = [];
+    (function walk(o) {
+      if (!o || typeof o !== "object") return;
+      Object.keys(o).forEach((k) => {
+        const v = o[k];
+        if (typeof v === "string" && v.startsWith("data:image/")) jobs.push({ o, k });
+        else if (typeof v === "object") walk(v);
+      });
+    })(data);
+    for (let i = 0; i < jobs.length; i++) {
+      const { o, k } = jobs[i];
+      const m = o[k].match(/^data:image\/(png|jpeg|jpg|webp|gif);base64,(.+)$/);
+      if (!m) continue;
+      const ext = m[1] === "jpeg" ? "jpg" : m[1];
+      const name = `${Date.now().toString(36)}-${i}.${ext}`;
+      const path = `${GH.uploadDir || "assets/uploads"}/${name}`;
+      progress(`사진 올리는 중 (${i + 1}/${jobs.length})…`);
+      await putFile(path, m[2], `사진 추가: ${name}`);
+      o[k] = path;
+    }
+    return jobs.length;
+  }
+
+  async function publish() {
+    if (!ghReady()) { alert("data/admin-config.js 의 github 설정(owner, repo)이 비어 있습니다."); return; }
+    if (!getToken()) { openTokenBox("먼저 GitHub 접근 토큰을 설정해야 합니다."); return; }
+    const btn = $("#btn-publish"); btn.disabled = true;
+    try {
+      const n = await uploadInlineImages((m) => toast(m));
+      if (n) { select(current); }  // 사진 경로가 바뀌었으니 화면 갱신
+      toast("site-data.js 저장하는 중…");
+      await putFile(GH.dataFile || "data/site-data.js", utf8b64(serialize("GitHub에 올림")), `홈페이지 내용 수정 (${new Date().toLocaleString("ko-KR")})`);
+      try { localStorage.setItem(OVERRIDE_KEY, JSON.stringify(data)); localStorage.removeItem(DRAFT_KEY); } catch (e) { }
+      setDirty(false);
+      toast(`GitHub에 저장했습니다. 1~2분 뒤 ${GH.siteUrl || "홈페이지"} 에 반영됩니다.`);
+    } catch (e) {
+      toast(e.message, true);
+      if (/401/.test(e.message)) openTokenBox(e.message);
+    } finally { btn.disabled = false; }
+  }
+
+  /* ---------- 토큰 설정 상자 ---------- */
+  function openTokenBox(msg) {
+    const box = $("#token-box"); box.hidden = false;
+    const m = $("#token-msg"); m.textContent = msg || (getToken() ? "토큰이 저장되어 있습니다. 바꾸려면 새 토큰을 입력하세요." : ""); m.className = "token-msg" + (msg ? " err" : "");
+    box.scrollIntoView({ behavior: "smooth" });
+    $("#token-in").focus();
+  }
+  function initTokenBox() {
+    const repo = `${GH.owner}/${GH.repo}`;
+    $("#token-repo").textContent = repo; $("#token-repo2").textContent = GH.repo || "";
+    $("#btn-token").addEventListener("click", () => openTokenBox());
+    $("#token-close").addEventListener("click", () => { $("#token-box").hidden = true; });
+    $("#token-del").addEventListener("click", () => { localStorage.removeItem(TOKEN_KEY); $("#token-in").value = ""; const m = $("#token-msg"); m.textContent = "토큰을 지웠습니다."; m.className = "token-msg"; });
+    $("#token-save").addEventListener("click", async () => {
+      const t = $("#token-in").value.trim(), m = $("#token-msg");
+      if (!t) { m.textContent = "토큰을 입력하세요."; m.className = "token-msg err"; return; }
+      localStorage.setItem(TOKEN_KEY, t);
+      m.textContent = "연결 확인 중…"; m.className = "token-msg";
+      try {
+        const info = await gh("GET", "");
+        const perm = info && info.permissions;
+        if (perm && !perm.push) throw new Error("이 토큰에는 쓰기 권한이 없습니다. Contents 권한을 Read and write 로 발급하세요.");
+        m.textContent = `연결되었습니다: ${repo}. 이제 'GitHub에 올리기'를 쓸 수 있습니다.`; m.className = "token-msg ok";
+        $("#token-in").value = "";
+      } catch (e) { localStorage.removeItem(TOKEN_KEY); m.textContent = e.message; m.className = "token-msg err"; }
+    });
+  }
 
   /* ---------- 왼쪽 메뉴 ---------- */
   function renderSide() {
@@ -375,4 +485,7 @@
       img.src = URL.createObjectURL(file);
     });
   }
+
+  // 같은 탭에서 이미 로그인했으면(새로고침 등) 바로 편집 화면으로
+  if (isLoggedIn()) showApp();
 })();

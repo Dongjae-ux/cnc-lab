@@ -38,11 +38,26 @@ assets/album/       앨범 사진을 넣는 곳
 아이디와 비밀번호는 `data/admin-config.js` 에 있습니다(비밀번호는 해시로만 저장).
 
 1. 왼쪽 메뉴에서 항목을 골라 수정합니다. 사진은 파일을 선택하거나 경로를 적습니다.
-2. **이 브라우저에 적용**: 이 컴퓨터에서 홈페이지를 열면 바로 수정본이 보입니다(확인용).
-3. **site-data.js 내려받기**: 받은 파일로 홈페이지 폴더의 `data/site-data.js` 를 덮어쓰고 서버/GitHub에 올리면 모두에게 반영됩니다.
+2. **이 브라우저에서 미리보기**: 이 컴퓨터에서 홈페이지를 열면 바로 수정본이 보입니다(확인용).
+3. **GitHub에 올리기 (모두에게 반영)**: GitHub 저장소의 `data/site-data.js` 가 새 내용으로 바뀌고,
+   1~2분 뒤 홈페이지 주소에 접속하는 모든 사람에게 반영됩니다. 파일로 올린 사진은 `assets/uploads/` 에 저장됩니다.
+4. **파일로 내려받기**: GitHub 없이 직접 파일을 교체하고 싶을 때만 씁니다.
 
 > 홈페이지는 서버 프로그램 없이 파일만으로 동작하므로, 2번까지는 내 브라우저에만 저장됩니다.
-> 3번 파일 교체까지 해야 실제 홈페이지가 바뀝니다.
+> 3번 "GitHub에 올리기"까지 해야 실제 홈페이지가 바뀝니다.
+
+### GitHub 토큰 설정 (처음 한 번)
+
+"GitHub에 올리기"는 GitHub 개인 접근 토큰이 있어야 동작합니다. 관리자 페이지의 **토큰 설정** 버튼을 누르면
+안내가 나옵니다. 요약하면:
+
+1. https://github.com/settings/personal-access-tokens/new (GitHub 로그인 필요)
+2. Repository access: Only select repositories → `cnc-lab`
+3. Permissions → Contents → Read and write
+4. 만든 토큰을 관리자 페이지 "토큰 설정"에 붙여넣고 "저장하고 연결 확인"
+
+토큰은 그 브라우저에만 저장됩니다. 다른 컴퓨터에서 수정하려면 거기서도 한 번 입력하면 됩니다.
+토큰이 만료되면(최대 1년) 같은 방법으로 다시 발급합니다. 저장소 정보는 `data/admin-config.js` 의 `github` 에 있습니다.
 
 비밀번호를 바꾸려면 로그인 화면 아래 "비밀번호 해시 만들기"에 새 비밀번호를 넣고, 나온 값을
 `data/admin-config.js` 의 `passwordHash` 에 붙여넣습니다. 아이디는 같은 파일의 `id` 입니다.
@@ -102,12 +117,12 @@ assets/album/       앨범 사진을 넣는 곳
 구글 지도에서 연구실 위치 검색 → 공유 → 지도 퍼가기 → `<iframe src="...">` 의 주소를
 `information.mapEmbedUrl` 에 붙여넣으면 Information 페이지에 지도가 나옵니다.
 
-## 인터넷에 올리기
+## 인터넷 주소 (GitHub Pages)
 
-폴더 전체를 그대로 올리면 됩니다. 무료로는 GitHub Pages 가 가장 간단합니다.
+- 홈페이지: https://dongjae-ux.github.io/cnc-lab/
+- 관리자: https://dongjae-ux.github.io/cnc-lab/admin.html
+- 저장소: https://github.com/Dongjae-ux/cnc-lab (Settings → Pages 에서 main 브랜치 / root 로 배포 중)
 
-1. GitHub 에 저장소를 만들고 이 폴더의 파일을 전부 업로드
-2. Settings → Pages → Branch: main, 폴더: / (root) → Save
-3. 몇 분 뒤 `https://계정이름.github.io/저장소이름/` 에서 접속 가능
-
-학교 서버에 올릴 때도 폴더를 그대로 복사하면 됩니다.
+저장소의 파일이 바뀌면 1~2분 뒤 홈페이지에 반영됩니다. 디자인(css, js, html)을 고친 뒤에는
+GitHub 저장소에 파일을 올리거나(웹에서 Add file → Upload files) git 으로 push 하면 됩니다.
+학교 서버로 옮길 때는 폴더를 그대로 복사하면 됩니다(그때는 `admin-config.js` 의 `github` 를 지우고 "파일로 내려받기"를 쓰면 됩니다).

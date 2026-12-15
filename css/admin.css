@@ -46,6 +46,18 @@ code { background: #eef1ef; padding: 1px 6px; border-radius: 3px; font-size: 12p
 .help { background: #fff8e6; border-bottom: 1px solid #f3dca0; padding: 10px 20px; font-size: 12px; color: #5b4a12; line-height: 1.8; }
 .help b { color: #3b2f05; }
 
+/* GitHub 토큰 설정 */
+.token-box { background: #fff; border-bottom: 1px solid var(--line); padding: 16px 24px 18px; font-size: 13px; line-height: 1.7; box-shadow: 0 6px 16px rgba(0,0,0,.06); }
+.token-box h3 { margin: 0 0 6px; font-size: 15px; }
+.token-box p { margin: 0 0 8px; }
+.token-box ol { margin: 0 0 10px; padding-left: 20px; }
+.token-box a { color: var(--g); text-decoration: underline; }
+.token-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.token-row input { flex: 1; min-width: 260px; padding: 8px 10px; border: 1px solid #ccc; border-radius: 4px; }
+.token-msg { min-height: 18px; color: #555; }
+.token-msg.ok { color: var(--g); }
+.token-msg.err { color: #b91c1c; }
+
 /* 레이아웃 */
 .layout { display: grid; grid-template-columns: 220px 1fr; min-height: calc(100vh - 100px); }
 .side { background: #fff; border-right: 1px solid var(--line); padding: 14px 0; }

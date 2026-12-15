@@ -8,4 +8,15 @@
 window.ADMIN_CONFIG = {
   id: "C&C",
   passwordHash: "ebe534645c2dc1b514d2b3963b549e1c508c4bba708c8ae090b85d94903e80a9",
+
+  // "GitHub에 올리기" 버튼이 저장할 곳. 홈페이지가 올라가 있는 GitHub 저장소입니다.
+  // 접근 토큰(비밀번호 역할)은 여기 적지 않고, 관리자 페이지에서 입력하면 그 브라우저에만 저장됩니다.
+  github: {
+    owner: "Dongjae-ux",          // GitHub 아이디
+    repo: "cnc-lab",              // 저장소 이름
+    branch: "main",
+    dataFile: "data/site-data.js",
+    uploadDir: "assets/uploads",  // 관리자 페이지에서 올린 사진이 저장되는 폴더
+    siteUrl: "https://dongjae-ux.github.io/cnc-lab/",
+  },
 };
