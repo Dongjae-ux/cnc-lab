@@ -1,0 +1,574 @@
+/* =====================================================================
+   C&C LAB - 공통 스크립트
+   data/site-data.js 의 내용을 읽어 헤더/푸터/각 페이지를 그립니다.
+   일반적인 내용 수정에는 이 파일을 건드릴 필요가 없습니다.
+   ===================================================================== */
+(function () {
+  "use strict";
+  /* ---------- 데이터 불러오기 ----------
+     admin.html 에서 "이 브라우저에 적용"을 누르면 수정본이 이 브라우저(localStorage)에
+     저장되고, 파일보다 우선해서 표시됩니다. 다른 사람에게도 보이게 하려면 admin.html 에서
+     내려받은 site-data.js 로 data/site-data.js 를 교체해야 합니다. */
+  const OVERRIDE_KEY = "cnc_site_data_override";
+  let D = window.SITE_DATA, previewMode = false;
+  try {
+    const o = localStorage.getItem(OVERRIDE_KEY);
+    if (o) { D = JSON.parse(o); window.SITE_DATA = D; previewMode = true; }
+  } catch (e) { /* 저장된 수정본이 깨졌으면 파일 내용을 사용 */ }
+  if (!D) { console.error("data/site-data.js 를 찾을 수 없습니다."); return; }
+  // 예전 형식(professor / professors / students 로 나뉜 경우) → researchers 로 통합
+  D.members = D.members || {};
+  if (!D.members.researchers) {
+    const profs = D.members.professors || (D.members.professor ? [D.members.professor] : []);
+    D.members.researchers = [...profs.map((p) => ({ role: "professor", ...p })), ...(D.members.students || [])];
+  }
+  D.members.alumni = D.members.alumni || [];
+  D.publications = D.publications || []; D.projects = D.projects || []; D.notices = D.notices || []; D.album = D.album || [];
+
+  /* ---------- 유틸 ---------- */
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  // **굵게** 표기를 <b>로 변환 (프로필 연도 표시용)
+  const rich = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+  const paras = (v) => (Array.isArray(v) ? v : String(v || "").split("\n")).filter(Boolean).map((p) => `<p>${esc(p)}</p>`).join("");
+  const qs = new URLSearchParams(location.search);
+  const page = document.body.dataset.page || "home";
+  const $ = (sel, root) => (root || document).querySelector(sel);
+
+  const AVATAR = "data:image/svg+xml;utf8," + encodeURIComponent(
+    `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 140'><rect width='110' height='140' fill='#e8ede9'/><circle cx='55' cy='52' r='24' fill='#b9c7bd'/><path d='M15 135c4-30 22-44 40-44s36 14 40 44z' fill='#b9c7bd'/></svg>`);
+  const photo = (src) => src ? esc(src) : AVATAR;
+
+  const ICON = {
+    search: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>`,
+    home: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>`,
+    phone: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>`,
+    mail: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>`,
+    flag: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 21V4h12l-2 4 2 4H5"/></svg>`,
+    pin: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-7 7-12a7 7 0 0 0-14 0c0 5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>`,
+    topic: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6v5l4 9a2 2 0 0 1-2 3H7a2 2 0 0 1-2-3l4-9z"/></svg>`,
+  };
+
+  const PUB_TYPES = [
+    { id: "int_journal", label: "International Journals" },
+    { id: "dom_journal", label: "Domestic Journals" },
+    { id: "int_conf", label: "International Conference" },
+    { id: "dom_conf", label: "Domestic Conference" },
+    { id: "patent", label: "Patents" },
+    { id: "report", label: "A Report of Research" },
+    { id: "book", label: "Books" },
+  ];
+  const pubLabel = (id) => (PUB_TYPES.find((t) => t.id === id) || {}).label || id;
+
+  // 멤버 구분(줄) 순서와 이름
+  const ROLES = [
+    { id: "professor", label: "Professor" },
+    { id: "postdoc", label: "Post-doc / Researcher" },
+    { id: "phd", label: "Ph.D. Students" },
+    { id: "ms", label: "M.S. Students" },
+    { id: "undergrad", label: "Undergraduate Students" },
+  ];
+  const roleLabel = (id) => (ROLES.find((r) => r.id === id) || { label: "Member" }).label;
+
+  const NAV = [
+    { id: "introduction", label: "Introduction", href: "introduction.html", sub: [
+      { label: "Greeting", href: "introduction.html#greeting" },
+      { label: "Vision", href: "introduction.html#vision" },
+      { label: "History", href: "introduction.html#history" },
+    ] },
+    { id: "member", label: "Member", href: "member.html", sub: [
+      { label: "Researcher", href: "member.html?tab=researcher" },
+      { label: "Alumni", href: "member.html?tab=alumni" },
+    ] },
+    { id: "research", label: "Research", href: "research.html", sub: [
+      { label: "Overview", href: "research.html" },
+      ...D.research.areas.map((a) => ({ label: a.titleEn, href: "research.html#" + a.id })),
+    ] },
+    { id: "publication", label: "Publication", href: "publication.html", sub:
+      PUB_TYPES.map((t) => ({ label: t.label, href: "publication.html?tab=" + t.id })) },
+    { id: "project", label: "Project", href: "project.html" },
+    { id: "board", label: "Board", href: "board.html", sub: [
+      { label: "Notice", href: "board.html?tab=notice" },
+      { label: "Album", href: "board.html?tab=album" },
+    ] },
+    { id: "information", label: "Information", href: "information.html" },
+  ];
+
+  /* ---------- 헤더 ---------- */
+  function renderHeader() {
+    const h = $("#site-header");
+    if (!h) return;
+    h.innerHTML = `
+      <div class="hdr-inner">
+        <a class="logo" href="index.html" aria-label="${esc(D.lab.nameEn)} 홈">
+          <img class="cc" src="${esc(D.lab.logo)}" alt="${esc(D.lab.nameKo)}">
+          ${D.lab.logo2 ? `<span class="divider"></span><img class="univ" src="${esc(D.lab.logo2)}" alt="${esc(D.lab.logo2Alt || D.lab.university)}">` : ""}
+        </a>
+        <nav class="top-nav" aria-label="Top Menu">
+          <ul>
+            ${NAV.map((n) => `
+              <li class="${n.sub ? "has-sub" : ""} ${n.id === page ? "active" : ""}">
+                <a href="${n.href}">${n.label}</a>
+                ${n.sub ? `<ul class="sub">${n.sub.map((s) => `<li><a href="${s.href}">${esc(s.label)}</a></li>`).join("")}</ul>` : ""}
+              </li>`).join("")}
+          </ul>
+        </nav>
+        <button class="search-btn" aria-label="검색">${ICON.search}</button>
+        <button class="menu-toggle" aria-label="메뉴 열기">&#9776;</button>
+      </div>
+      <div class="search-layer">
+        <div class="container">
+          <form class="search-form"><input type="search" placeholder="검색어를 입력해주세요." aria-label="검색어"><button type="submit">검색</button></form>
+          <ul class="search-results"></ul>
+        </div>
+      </div>`;
+
+    $(".menu-toggle", h).addEventListener("click", () => $(".top-nav", h).classList.toggle("open"));
+    const layer = $(".search-layer", h);
+    $(".search-btn", h).addEventListener("click", () => {
+      layer.classList.toggle("open");
+      if (layer.classList.contains("open")) $("input", layer).focus();
+    });
+    $(".search-form", h).addEventListener("submit", (e) => { e.preventDefault(); runSearch($("input", layer).value.trim(), $(".search-results", layer)); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") layer.classList.remove("open"); });
+  }
+
+  function runSearch(q, out) {
+    if (!q) { out.innerHTML = ""; return; }
+    const k = q.toLowerCase();
+    const hit = (...f) => f.some((v) => String(v || "").toLowerCase().includes(k));
+    const r = [];
+    const m = D.members;
+    m.researchers.forEach((p, i) => hit(p.nameKo, p.nameEn, p.topic, (p.interests || []).join(" "), (p.research || []).join(" "))
+      && r.push({ tag: roleLabel(p.role), t: p.nameKo + " " + p.nameEn, href: "member.html?tab=researcher&id=" + i }));
+    (m.alumni || []).forEach((s) => hit(s.nameKo, s.nameEn, s.thesis) && r.push({ tag: "Alumni", t: s.nameKo + " " + s.nameEn, href: "member.html?tab=alumni" }));
+    D.research.areas.forEach((a) => hit(a.titleEn, a.titleKo, a.summary, (a.keywords || []).join(" ")) && r.push({ tag: "Research", t: a.titleEn + " / " + a.titleKo, href: "research.html#" + a.id }));
+    D.publications.forEach((p, i) => hit(p.title, p.authors, p.venue, p.year) && r.push({ tag: pubLabel(p.type), t: p.title, href: "publication.html?tab=" + p.type + "#pub-" + i }));
+    const I = D.introduction || {};
+    if (hit((I.greeting || {}).text, (I.vision || {}).text, (I.vision || {}).slogan)) r.push({ tag: "Introduction", t: "연구실 소개 / Vision", href: "introduction.html" });
+    (I.history || []).forEach((h) => hit(h.year, h.text) && r.push({ tag: "History", t: h.year + " " + h.text, href: "introduction.html#history" }));
+    D.projects.forEach((p) => hit(p.title, p.members, p.funder) && r.push({ tag: "Project", t: p.title, href: "project.html?tab=" + p.status }));
+    D.notices.forEach((n) => hit(n.title, n.content) && r.push({ tag: "Notice", t: n.title, href: "board.html?tab=notice" }));
+    out.innerHTML = r.length
+      ? r.map((x) => `<li><a href="${x.href}"><span class="tag">${esc(x.tag)}</span>${esc(x.t)}</a></li>`).join("")
+      : `<li class="empty">"${esc(q)}" 에 대한 검색 결과가 없습니다.</li>`;
+  }
+
+  /* ---------- 푸터 ---------- */
+  function renderFooter() {
+    const f = $("#site-footer");
+    if (!f) return;
+    const I = D.information;
+    f.innerHTML = `
+      <div class="container">
+        <div class="ft-top">
+          <a class="ft-name" href="index.html">${esc(D.lab.nameEn)} / ${esc(D.lab.nameKo)}</a>
+          <div class="ft-links">
+            <a href="${esc(D.privacyUrl || "#")}" target="_blank" rel="noopener">개인정보처리방침</a><span>|</span><a href="information.html">찾아오시는 길</a><span>|</span><a href="admin.html" style="color:#999;font-weight:400">관리자</a>
+          </div>
+        </div>
+        <div class="ft-bottom">
+          <div>
+            <p>${esc(I.addressKo)}</p>
+            <p>T. ${esc(I.phone)}${I.fax ? " / F. " + esc(I.fax) : ""} &nbsp; E. ${esc(I.email)}</p>
+            <p class="copy">${esc(D.lab.copyright)}</p>
+          </div>
+          <div class="family">
+            <select aria-label="바로가기" onchange="if(this.value){window.open(this.value,'_blank');this.selectedIndex=0;}">
+              <option value="">바로가기</option>
+              ${(D.familySites || []).map((s) => `<option value="${esc(s.href)}">${esc(s.label)}</option>`).join("")}
+            </select>
+          </div>
+        </div>
+      </div>
+      <button class="to-top" aria-label="맨 위로">&#8593;</button>`;
+    const top = $(".to-top", f);
+    top.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    window.addEventListener("scroll", () => top.classList.toggle("show", window.scrollY > 400), { passive: true });
+  }
+
+  /* ---------- 서브 페이지 상단 ---------- */
+  function banner(title, crumbs) {
+    return `
+      <section class="page-banner"><div class="container">
+        <h1>${esc(title)}</h1>
+        <div class="crumb">${ICON.home}${crumbs.map((c) => `<span class="sep">&middot;</span><span>${esc(c)}</span>`).join("")}</div>
+      </div></section>
+      <div class="path-bar"><div class="container">
+        <a class="home" href="index.html" aria-label="홈">${ICON.home}</a>
+        ${crumbs.map((c) => `<div class="seg">${esc(c)}</div>`).join("")}
+      </div></div>`;
+  }
+  const tabsHtml = (tabs, active, base) =>
+    `<div class="tabs">${tabs.map((t) => `<a href="${base}?tab=${t.id}" class="${t.id === active ? "active" : ""}">${esc(t.label)}</a>`).join("")}</div>`;
+
+  /* ---------- 논문 항목 ----------
+     각 논문은 publications 배열의 순서(index)를 고유 번호로 씁니다.
+     메인에서 제목을 누르면 publication.html 의 해당 항목으로 이동합니다. */
+  const pubHref = (p) => `publication.html?tab=${encodeURIComponent(p.type)}#pub-${p._i}`;
+  function pubItem(p, opts) {
+    const toPage = opts && opts.linkToPage;
+    const title = toPage
+      ? `<a class="pub-title" href="${pubHref(p)}">${esc(p.title)}</a>`
+      : (p.link ? `<a class="pub-title" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.title)}</a>`
+                : `<span class="pub-title">${esc(p.title)}</span>`);
+    return `<li class="pub-item" id="pub-${p._i}">
+      <div>${title}
+        <div class="pub-meta"><span class="authors">${esc(p.authors)}</span><br>${esc(p.venue)}<br>${esc(p.year)}</div>
+      </div>
+      ${p.link ? `<a class="pdf-ico" href="${esc(p.link)}" target="_blank" rel="noopener" title="PDF / 링크">PDF</a>` : ""}
+    </li>`;
+  }
+  const sortedPubs = () => D.publications.map((p, i) => ({ ...p, _i: i })).sort((a, b) => (b.year - a.year));
+
+  function noticeItem(n) {
+    const body = n.link ? "" : `<div class="body">${esc(n.content)}</div>`;
+    const row = n.link
+      ? `<a class="row" href="${esc(n.link)}" target="_blank" rel="noopener"><span class="nt">${esc(n.title)}</span><span class="nd">${esc(n.date)}</span></a>`
+      : `<div class="row" role="button" tabindex="0"><span class="nt">${esc(n.title)}</span><span class="nd">${esc(n.date)}</span></div>`;
+    return `<li class="notice-item">${row}${body}</li>`;
+  }
+  function bindNotices(root) {
+    root.querySelectorAll(".notice-item .row[role=button]").forEach((r) => {
+      const toggle = () => r.parentElement.classList.toggle("open");
+      r.addEventListener("click", toggle);
+      r.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
+    });
+  }
+  const sortedNotices = () => [...D.notices].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+
+  /* ====================================================================
+     페이지별 렌더링
+     ==================================================================== */
+  const PAGES = {};
+
+  /* ---- 메인 ---- */
+  PAGES.home = (main) => {
+    const H = D.home;
+    main.innerHTML = `
+      <section class="hero" id="hero">
+        <canvas id="hero-canvas" aria-hidden="true"></canvas>
+        <div class="hero-content">
+          <div class="hero-small">${esc(H.heroSmall)}</div>
+          <h1 class="hero-title">${esc(H.heroTitle)}</h1>
+          <p class="hero-text">${esc(H.heroText)}</p>
+        </div>
+      </section>
+
+      <section class="section"><div class="container">
+        <h2 class="section-title">${esc(H.aboutTitle)}</h2>
+        <p class="about-text">${esc(H.aboutText)}</p>
+        <div class="btn-row">
+          ${(H.quickLinks || []).map((q) => `<a class="btn-dark" href="${esc(q.href)}">${esc(q.label)} <span class="arrow">&rarr;</span></a>`).join("")}
+        </div>
+      </div></section>
+
+      <section class="section research-strip"><div class="container">
+        <h2 class="section-title">Research Areas</h2>
+        ${(H.slides && H.slides.length) ? `
+        <div class="slider" id="slider" aria-roledescription="carousel">
+          ${H.slides.map((s, i) => `<a class="slide ${i === 0 ? "active" : ""}" href="${esc(s.href || "research.html")}" aria-label="${esc(s.title || "")}" ${i === 0 ? "" : 'tabindex="-1"'}><img src="${esc(s.image)}" alt="${esc(s.title || "")}" ${i === 0 ? "" : 'loading="lazy"'}></a>`).join("")}
+          <div class="slider-dots">${H.slides.map((s, i) => `<button type="button" data-i="${i}" class="${i === 0 ? "active" : ""}" title="${esc(s.title || "")}" aria-label="${i + 1}번 슬라이드"></button>`).join("")}</div>
+          <div class="slider-ctrl">
+            <button type="button" data-dir="-1" aria-label="이전">&#8249;</button>
+            <span class="counter"><b>1</b>&nbsp;/&nbsp;${H.slides.length}</span>
+            <button type="button" data-dir="1" aria-label="다음">&#8250;</button>
+          </div>
+        </div>` : `
+        <div class="area-grid">
+          ${D.research.areas.map((a) => `
+            <a class="area-card" href="research.html#${esc(a.id)}">
+              <div class="thumb"><img src="${esc(a.image)}" alt="${esc(a.titleEn)}"></div>
+              <div class="body"><h3>${esc(a.titleEn)}</h3><div class="ko">${esc(a.titleKo)}</div><p>${esc(a.summary)}</p></div>
+            </a>`).join("")}
+        </div>`}
+      </div></section>
+
+      <section class="section"><div class="container">
+        <h2 class="section-title">${esc(H.recentPapersTitle)}</h2>
+        <ul class="pub-list">${sortedPubs().slice(0, H.recentPapersCount || 4).map((p) => pubItem(p, { linkToPage: true })).join("")}</ul>
+        <a class="more-link" href="publication.html">전체 논문 보기 &rarr;</a>
+      </div></section>
+
+      <section class="section" style="padding-top:0"><div class="container">
+        <h2 class="section-title">${esc(H.noticeTitle)}</h2>
+        <ul class="notice-list">${sortedNotices().slice(0, H.noticeCount || 3).map(noticeItem).join("")}</ul>
+        <a class="more-link" href="board.html">공지 더보기 &rarr;</a>
+      </div></section>`;
+    bindNotices(main);
+    if (window.initHero) window.initHero();
+    initSlider($("#slider", main), (H.slideInterval || 5) * 1000);
+  };
+
+  /* 슬라이드: 자동 넘김 + 좌우 버튼 + 점. 마우스를 올리면 잠시 멈춤 */
+  function initSlider(root, interval) {
+    if (!root) return;
+    const slides = [...root.querySelectorAll(".slide")], dots = [...root.querySelectorAll(".slider-dots button")];
+    const counter = $(".counter b", root);
+    let cur = 0, timer = null;
+    const go = (n) => {
+      cur = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => { s.classList.toggle("active", i === cur); s.tabIndex = i === cur ? 0 : -1; });
+      dots.forEach((d, i) => d.classList.toggle("active", i === cur));
+      if (counter) counter.textContent = cur + 1;
+    };
+    const start = () => { stop(); if (slides.length > 1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) timer = setInterval(() => go(cur + 1), interval); };
+    const stop = () => { if (timer) clearInterval(timer); timer = null; };
+    root.querySelectorAll(".slider-ctrl button").forEach((b) => b.addEventListener("click", () => { go(cur + (+b.dataset.dir)); start(); }));
+    dots.forEach((d) => d.addEventListener("click", () => { go(+d.dataset.i); start(); }));
+    root.addEventListener("mouseenter", stop);
+    root.addEventListener("mouseleave", start);
+    document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
+    // 터치 스와이프
+    let sx = null;
+    root.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; }, { passive: true });
+    root.addEventListener("touchend", (e) => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) { go(cur + (dx < 0 ? 1 : -1)); start(); } sx = null; });
+    start();
+  }
+
+  /* ---- Introduction ---- */
+  PAGES.introduction = (main) => {
+    const I = D.introduction || {}, G = I.greeting || {}, V = I.vision || {}, Hs = I.history || [];
+    const hash = (location.hash || "#greeting").slice(1);
+    const tabs = [{ id: "greeting", label: "Greeting" }, { id: "vision", label: "Vision" }, { id: "history", label: "History" }];
+    const label = (tabs.find((t) => t.id === hash) || tabs[0]).label;
+    main.innerHTML = banner("Introduction", ["INTRODUCTION", label]) + `
+      <div class="page-body"><div class="container">
+        <div class="tabs">${tabs.map((t) => `<a href="#${t.id}" class="${t.id === hash ? "active" : ""}">${t.label}</a>`).join("")}</div>
+
+        <section id="greeting">
+          <div class="intro-greeting ${G.image ? "" : "no-image"}">
+            <div><h3>${esc(G.title || "Greeting")}</h3>${paras(G.text)}</div>
+            ${G.image ? `<div class="img"><img src="${esc(G.image)}" alt=""></div>` : ""}
+          </div>
+        </section>
+
+        <section id="vision">
+          <h3 class="sub-heading">${esc(V.title || "Vision")}</h3>
+          <div class="vision-box">
+            <div class="label">Our Vision</div>
+            ${V.slogan ? `<div class="slogan">${esc(V.slogan)}</div>` : ""}
+            ${V.text ? `<p>${esc(V.text)}</p>` : ""}
+          </div>
+          ${(V.values && V.values.length) ? `<div class="value-grid">${V.values.map((v) => `<div class="value-card"><h4>${esc(v.title)}</h4><p>${esc(v.text)}</p></div>`).join("")}</div>` : ""}
+        </section>
+
+        <section id="history">
+          <h3 class="sub-heading">History</h3>
+          ${Hs.length ? `<ul class="timeline">${Hs.map((h) => `<li><span class="year">${esc(h.year)}</span><span class="ev">${esc(h.text)}</span></li>`).join("")}</ul>` : `<p>연혁이 아직 등록되지 않았습니다.</p>`}
+        </section>
+      </div></div>`;
+    const syncTabs = () => { const h = (location.hash || "#greeting").slice(1); main.querySelectorAll(".tabs a").forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + h)); };
+    window.addEventListener("hashchange", syncTabs);
+    if (location.hash) { const t = $(location.hash); if (t) setTimeout(() => t.scrollIntoView(), 50); }
+  };
+
+  /* ---- 멤버 ---- */
+  PAGES.member = (main) => {
+    const tab = qs.get("tab") === "alumni" ? "alumni" : "researcher";
+    const M = D.members;
+    const tabs = [{ id: "researcher", label: "Researcher" }, { id: "alumni", label: "Alumni" }];
+    const label = (tabs.find((t) => t.id === tab) || tabs[0]).label;
+    let body = "", crumbs = ["MEMBER", label];
+
+    const idParam = qs.get("id");
+    const person = tab === "researcher" && idParam != null ? M.researchers[+idParam] : null;
+
+    if (person) {
+      /* ---- 한 명 상세 ---- */
+      const p = person;
+      crumbs = ["MEMBER", "Researcher", p.nameKo];
+      const section = (title, items) => items && items.length
+        ? `<h4>${title}</h4><ul class="bullet">${items.map((x) => `<li>${rich(x)}</li>`).join("")}</ul>` : "";
+      body = `
+        <a class="back-link" href="member.html?tab=researcher">&larr; Researcher 목록</a>
+        <div class="person-detail">
+          <div class="photo"><img src="${photo(p.photo)}" alt="${esc(p.nameKo)}"></div>
+          <div>
+            <h2 class="name-ko">${esc(p.nameKo)}</h2>
+            <h3 class="name-en">${esc(p.nameEn)}</h3>
+            <div class="title">${esc(p.title || roleLabel(p.role).replace(" Students", " Student"))}</div>
+            <ul class="contact">
+              ${p.email ? `<li>${ICON.mail}<a href="mailto:${esc(p.email)}">${esc(p.email)}</a></li>` : ""}
+              ${p.phone ? `<li>${ICON.phone}${esc(p.phone)}</li>` : ""}
+              ${p.office ? `<li>${ICON.pin}${esc(p.office)}</li>` : ""}
+              ${p.since ? `<li>${ICON.flag}${esc(p.since)}</li>` : ""}
+              ${p.topic ? `<li class="topic">${ICON.topic}${esc(p.topic)}</li>` : ""}
+            </ul>
+            ${section("Profile", p.profile)}
+            ${section("Research Interests", p.interests)}
+            ${section("Academic Activities", p.activities)}
+            ${section("Research Activities &amp; Publications", p.research)}
+          </div>
+        </div>`;
+    } else if (tab === "researcher") {
+      /* ---- 구분별 5열 그리드 ---- */
+      const rows = ROLES.map((g) => {
+        const list = M.researchers.map((p, i) => ({ p, i })).filter((x) => x.p.role === g.id);
+        if (!list.length) return "";
+        return `<h3 class="sub-heading role-heading">${g.label}<small>${list.length}</small></h3>
+          <div class="people-grid">${list.map(({ p, i }) => `
+            <a class="person-card" href="member.html?tab=researcher&id=${i}">
+              <div class="photo"><img src="${photo(p.photo)}" alt="${esc(p.nameKo)}"></div>
+              <div class="name">${esc(p.nameKo)}<small>${esc(p.nameEn)}</small></div>
+            </a>`).join("")}</div>`;
+      }).join("");
+      body = rows || `<p>등록된 구성원이 없습니다.</p>`;
+    } else {
+      const list = M.alumni || [];
+      body = list.length ? `<table class="alumni-table">
+        <thead><tr><th>Name</th><th>Degree</th><th>Thesis</th><th>Current</th></tr></thead>
+        <tbody>${list.map((a) => `<tr>
+          <td>${esc(a.nameKo)}<br><span class="en">${esc(a.nameEn)}</span></td>
+          <td>${esc(a.degree)}</td><td>${esc(a.thesis)}</td><td>${esc(a.current)}</td></tr>`).join("")}</tbody>
+      </table>` : `<p>등록된 졸업생이 없습니다.</p>`;
+    }
+    main.innerHTML = banner("Member", crumbs) +
+      `<div class="page-body"><div class="container">${tabsHtml(tabs, tab, "member.html")}${body}</div></div>`;
+  };
+
+  /* ---- 연구 ---- */
+  PAGES.research = (main) => {
+    const R = D.research;
+    main.innerHTML = banner("Research", ["RESEARCH", "Overview"]) + `
+      <div class="page-body"><div class="container">
+        <p class="research-intro">${esc(R.overview)}</p>
+        <div class="area-grid" style="margin-bottom:50px">
+          ${R.areas.map((a) => `<a class="area-card" href="#${esc(a.id)}">
+            <div class="thumb"><img src="${esc(a.image)}" alt="${esc(a.titleEn)}"></div>
+            <div class="body"><h3>${esc(a.titleEn)}</h3><div class="ko">${esc(a.titleKo)}</div></div></a>`).join("")}
+        </div>
+        ${R.areas.map((a) => `<article class="area-detail" id="${esc(a.id)}">
+          <div class="thumb"><img src="${esc(a.image)}" alt=""></div>
+          <div>
+            <h3>${esc(a.titleEn)}</h3><div class="ko">${esc(a.titleKo)}</div>
+            ${paras(a.description)}
+            ${a.keywords && a.keywords.length ? `<div class="keywords">${a.keywords.map((k) => `<span>${esc(k)}</span>`).join("")}</div>` : ""}
+          </div>
+        </article>`).join("")}
+      </div></div>`;
+    if (location.hash) { const t = $(location.hash); if (t) setTimeout(() => t.scrollIntoView(), 50); }
+  };
+
+  /* ---- 논문 ---- */
+  PAGES.publication = (main) => {
+    const tab = qs.get("tab") || PUB_TYPES[0].id;
+    const label = pubLabel(tab);
+    const all = sortedPubs().filter((p) => p.type === tab);
+    const years = [...new Set(all.map((p) => p.year))].sort((a, b) => b - a);
+    main.innerHTML = banner("Publication", ["PUBLICATION", label]) + `
+      <div class="page-body"><div class="container">
+        ${tabsHtml(PUB_TYPES, tab, "publication.html")}
+        <form class="filter-bar">
+          <select name="year" aria-label="연도"><option value="">전체 연도</option>${years.map((y) => `<option value="${y}">${y}</option>`).join("")}</select>
+          <input type="search" name="q" placeholder="제목, 저자, 학술지 검색" aria-label="검색어" value="${esc(qs.get("q") || "")}">
+          <button type="reset">초기화</button><button type="submit" class="primary">검색</button>
+        </form>
+        <div class="count-note"></div>
+        <ul class="pub-list"></ul>
+      </div></div>`;
+    const form = $(".filter-bar", main), list = $(".pub-list", main), note = $(".count-note", main);
+    const apply = () => {
+      const y = form.year.value, k = form.q.value.trim().toLowerCase();
+      const r = all.filter((p) => (!y || String(p.year) === y) && (!k || [p.title, p.authors, p.venue].join(" ").toLowerCase().includes(k)));
+      list.innerHTML = r.length ? r.map(pubItem).join("") : `<li class="pub-item"><span style="color:#888">등록된 항목이 없습니다.</span></li>`;
+      note.textContent = `총 ${r.length}건`;
+    };
+    form.addEventListener("submit", (e) => { e.preventDefault(); apply(); });
+    form.addEventListener("reset", () => setTimeout(apply, 0));
+    form.year.addEventListener("change", apply);
+    apply();
+    // 메인 "최근 논문"에서 눌러 들어온 경우: 해당 항목으로 이동하고 강조
+    if (location.hash.startsWith("#pub-")) {
+      const t = $(location.hash, main);
+      if (t) { t.classList.add("highlight"); setTimeout(() => t.scrollIntoView({ block: "center" }), 50); }
+    }
+  };
+
+  /* ---- 프로젝트 ---- */
+  PAGES.project = (main) => {
+    const tab = qs.get("tab") || "current";
+    const tabs = [{ id: "current", label: "Current Projects" }, { id: "previous", label: "Previous Projects" }];
+    const all = D.projects.filter((p) => p.status === tab);
+    main.innerHTML = banner("Project", ["PROJECT"]) + `
+      <div class="page-body"><div class="container">
+        <form class="filter-bar"><input type="search" name="q" placeholder="검색어를 입력해주세요." aria-label="검색어"><button type="submit" class="primary">검색</button></form>
+        ${tabsHtml(tabs, tab, "project.html")}
+        <ul class="project-list"></ul>
+      </div></div>`;
+    const form = $(".filter-bar", main), list = $(".project-list", main);
+    const apply = () => {
+      const k = form.q.value.trim().toLowerCase();
+      const r = all.filter((p) => !k || [p.title, p.members, p.funder, p.period].join(" ").toLowerCase().includes(k));
+      list.innerHTML = r.length ? r.map((p) => `<li class="project-item">
+          <div class="pt">${esc(p.title)}<span class="badge ${p.status === "previous" ? "prev" : ""}">${p.status === "previous" ? "완료" : "진행중"}</span></div>
+          <div class="pm">${esc(p.members)}<br>${esc(p.funder)}<br>${esc(p.period)}</div>
+        </li>`).join("") : `<li class="project-item" style="color:#888">등록된 프로젝트가 없습니다.</li>`;
+    };
+    form.addEventListener("submit", (e) => { e.preventDefault(); apply(); });
+    apply();
+  };
+
+  /* ---- 게시판 ---- */
+  PAGES.board = (main) => {
+    const tab = qs.get("tab") || "notice";
+    const tabs = [{ id: "notice", label: "Notice" }, { id: "album", label: "Album" }];
+    const label = tab === "album" ? "Album" : "Notice";
+    let body;
+    if (tab === "album") {
+      body = (D.album && D.album.length) ? `<div class="album-grid">${D.album.map((a) => `
+        <div class="album-item">
+          <div class="img">${a.image ? `<img src="${esc(a.image)}" alt="${esc(a.caption)}">` : "사진 준비중"}</div>
+          <div class="cap">${esc(a.caption)}</div><div class="date">${esc(a.date || "")}</div>
+        </div>`).join("")}</div>` : `<p>등록된 사진이 없습니다.</p>`;
+    } else {
+      body = `<ul class="notice-list">${sortedNotices().map(noticeItem).join("")}</ul>`;
+    }
+    main.innerHTML = banner("Board", ["BOARD", label]) +
+      `<div class="page-body"><div class="container">${tabsHtml(tabs, tab, "board.html")}${body}</div></div>`;
+    bindNotices(main);
+  };
+
+  /* ---- Information ---- */
+  PAGES.information = (main) => {
+    const I = D.information;
+    main.innerHTML = banner("Information", ["INFORMATION"]) + `
+      <div class="page-body"><div class="container">
+        <div class="info-grid">
+          <div>
+            <h3 class="sub-heading">Contact</h3>
+            <table class="info-table">
+              <tr><th>연구실</th><td>${esc(D.lab.nameKo)} (${esc(D.lab.nameEn)})<br>${esc(D.lab.university)} ${esc(D.lab.department)}</td></tr>
+              <tr><th>주소</th><td>${esc(I.addressKo)}<br><span style="color:#888">${esc(I.addressEn)}</span></td></tr>
+              <tr><th>전화</th><td>${esc(I.phone)}${I.fax ? `<br>Fax. ${esc(I.fax)}` : ""}</td></tr>
+              <tr><th>이메일</th><td><a href="mailto:${esc(I.email)}">${esc(I.email)}</a></td></tr>
+            </table>
+            ${I.directions && I.directions.length ? `<h3 class="sub-heading">찾아오시는 길</h3><ul class="bullet">${I.directions.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>` : ""}
+          </div>
+          <div>
+            <h3 class="sub-heading">Map</h3>
+            <div class="map-box">${I.mapEmbedUrl ? `<iframe src="${esc(I.mapEmbedUrl)}" loading="lazy" allowfullscreen title="지도"></iframe>` : "data/site-data.js 의 information.mapEmbedUrl 에<br>구글지도 '지도 퍼가기' 주소를 넣으면 지도가 표시됩니다."}</div>
+          </div>
+        </div>
+        ${I.recruit ? `<div class="recruit-box"><b>Join Us</b><br>${esc(I.recruit)}</div>` : ""}
+      </div></div>`;
+  };
+
+  /* ---------- 실행 ---------- */
+  document.title = (page === "home" ? "" : (NAV.find((n) => n.id === page) || { label: "" }).label.toUpperCase() + " - ") + D.lab.siteTitle;
+  renderHeader();
+  (PAGES[page] || PAGES.home)($("#main"));
+  renderFooter();
+
+  // 관리자 수정본을 보고 있을 때 표시 (이 브라우저에서만 보임)
+  if (previewMode) {
+    const b = document.createElement("div");
+    b.className = "preview-badge";
+    b.innerHTML = `관리자 수정본 보는 중 <a href="admin.html">편집</a><button type="button">원본으로</button>`;
+    b.querySelector("button").addEventListener("click", () => {
+      if (confirm("이 브라우저에 저장된 수정본을 지우고 파일(data/site-data.js) 내용으로 되돌릴까요?\n(내려받지 않은 수정 내용은 사라집니다)")) {
+        localStorage.removeItem(OVERRIDE_KEY); location.reload();
+      }
+    });
+    document.body.appendChild(b);
+  }
+})();

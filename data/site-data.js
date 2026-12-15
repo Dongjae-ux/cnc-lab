@@ -1,0 +1,483 @@
+/* =====================================================================
+   C&C LAB 홈페이지 콘텐츠 파일
+   ---------------------------------------------------------------------
+   이 파일 하나만 고치면 홈페이지의 모든 내용(멤버, 연구 분야, 논문,
+   프로젝트, 공지, 연락처)이 바뀝니다. HTML/CSS는 손대지 않아도 됩니다.
+
+   수정 규칙
+   - 따옴표(" ") 안의 글자만 바꾸세요.
+   - 항목(멤버, 논문 등)을 추가할 때는 { ... }, 블록 하나를 복사해서
+     붙여넣고 내용을 바꾸면 됩니다. 마지막 항목 뒤의 쉼표(,)는 있어도 됩니다.
+   - 사진/파일은 assets/ 폴더에 넣고 경로를 적어주세요. 비워두면("")
+     기본 아바타가 표시됩니다.
+   - 줄바꿈이 필요한 긴 글은 \n 을 넣거나 배열([ "문단1", "문단2" ])로 적으세요.
+   ===================================================================== */
+
+window.SITE_DATA = {
+
+  /* ------------------------------------------------------------------
+     1. 연구실 기본 정보
+     ------------------------------------------------------------------ */
+  lab: {
+    nameEn: "C&C Laboratory",
+    nameKo: "C&C 연구실",
+    shortName: "C&C LAB",
+    department: "환경공학과",
+    university: "경기대학교",                 // 소속 대학 (확인 후 수정)
+    universityEn: "Kyonggi University",
+    logo: "assets/logo.png",               // 헤더 로고 (초록). 흰색 버전: assets/logo_white.png
+    logo2: "assets/kgu-logo.png",          // 로고 옆 대학 로고. 비우면 표시 안 함
+    logo2Alt: "경기대학교",
+    // 브라우저 탭 제목 뒤에 붙는 이름
+    siteTitle: "C&C Lab - 환경공학과 C&C 연구실",
+    copyright: "COPYRIGHT (C) 2026 C&C LABORATORY. ALL RIGHTS RESERVED.",
+  },
+
+  /* ------------------------------------------------------------------
+     2. 첫 화면(메인) 문구
+     ------------------------------------------------------------------ */
+  home: {
+    heroSmall: "Welcome to",
+    heroTitle: "C&C Laboratory",
+    heroText:
+      "C&C Laboratory is an environmental engineering research group working on " +
+      "carbon-negative biotechnology and circular resource systems. Our current " +
+      "research covers gas fermentation of CO₂ and H₂ into ethanol, hydrothermal " +
+      "liquefaction of microalgae into biocrude, anaerobic digestion of organic waste, " +
+      "and ESG management for sustainable industry.",
+
+    aboutTitle: "About Us",
+    aboutText:
+      "C&C 연구실은 환경공학과 소속 연구실로, 이산화탄소와 수소를 미생물에 공급하여 " +
+      "에탄올을 생산하는 가스 발효 공정, 수열액화(HTL) 공정을 통한 미세조류 기반 바이오크루드 생산, " +
+      "유기성 폐기물의 혐기성 소화, 그리고 기업의 ESG 경영 전략을 중심으로 " +
+      "탄소중립과 자원순환을 위한 연구를 수행하고 있습니다.",
+
+    // About Us 아래의 바로가기 버튼
+    quickLinks: [
+      { label: "연구실 소개", href: "introduction.html" },
+      { label: "구성원 소개", href: "member.html?tab=researcher" },
+      { label: "연구 분야", href: "research.html" },
+    ],
+
+    // 메인 Research Areas 슬라이드 (자동으로 넘어가고, 오른쪽 아래 화살표로 넘길 수 있음)
+    // image: 그림 파일, title: 슬라이드 아래 점 위에 마우스를 올리면 보이는 이름, href: 눌렀을 때 이동할 주소
+    slideInterval: 5,          // 몇 초마다 넘어갈지
+    slides: [
+      { image: "assets/slides/esg.webp", title: "ESG", href: "research.html#esg" },
+      { image: "assets/slides/water-treatment.webp", title: "Water Treatment", href: "research.html" },
+      { image: "assets/slides/resource-circulation.webp", title: "Resource Circulation", href: "research.html#anaerobic-digestion" },
+      { image: "assets/slides/renewable-energy.webp", title: "Renewable Energy", href: "research.html#gas-fermentation" },
+      { image: "assets/slides/ccus.webp", title: "CCUS", href: "research.html#gas-fermentation" },
+    ],
+
+    recentPapersTitle: "최근 논문",
+    recentPapersCount: 4,          // 메인에 보여줄 최근 논문 개수
+    noticeTitle: "공지사항",
+    noticeCount: 3,                // 메인에 보여줄 공지 개수
+  },
+
+  /* ------------------------------------------------------------------
+     2-1. Introduction (연구실 소개: 인사말, 비전, 연혁)
+     ------------------------------------------------------------------ */
+  introduction: {
+    greeting: {
+      title: "Welcome to C&C Laboratory",
+      text:
+        "C&C 연구실은 탄소(Carbon)를 자원으로 되돌리고 순환(Circular) 사회를 만드는 환경공학 기술을 연구합니다. " +
+        "미생물과 열화학 공정으로 온실가스와 폐자원을 연료·소재로 전환하고, 전과정평가와 ESG 전략으로 " +
+        "연구 성과가 산업 현장에서 실제 탄소 감축으로 이어지도록 노력하고 있습니다.",
+      image: "",                                   // 연구실 단체사진 등. 예: "assets/intro/lab.jpg"
+    },
+    vision: {
+      title: "Vision",
+      slogan: "Carbon to Resource, Waste to Value",
+      text:
+        "온실가스와 유기성 폐자원을 가치 있는 연료와 소재로 전환하는 핵심 기술을 확보하여 " +
+        "탄소중립과 자원순환 사회 실현에 기여하는 세계적 수준의 환경공학 연구실이 되고자 합니다.",
+      // 핵심 가치 카드 (3~4개 권장)
+      values: [
+        { title: "Carbon Negative", text: "CO₂·H₂ 가스 발효, CCUS 등 탄소를 줄이는 것을 넘어 자원으로 전환하는 기술" },
+        { title: "Circular Economy", text: "미세조류·유기성 폐기물·하수를 바이오에너지와 소재로 되돌리는 순환 공정" },
+        { title: "Industry & ESG", text: "LCA·기술경제성 분석으로 기업의 ESG 경영과 현장 적용까지 연결" },
+      ],
+    },
+    // 연혁: 최신이 위에 오도록 적으면 됩니다 (순서 그대로 표시)
+    history: [
+      { year: "2026", text: "연구실 홈페이지 개설" },
+      { year: "2025", text: "CO₂·H₂ 가스 발효 바이오 에탄올 생산 기술 개발 과제 착수 (한국연구재단)" },
+      { year: "2024", text: "수열액화 기반 미세조류 바이오크루드 생산 과제 착수 (산업통상자원부)" },
+      { year: "2023", text: "중소기업 ESG 경영 진단 모델 개발 과제 수행" },
+      { year: "2010", text: "C&C 연구실 설립 (경기대학교 환경공학과)" },
+    ],
+  },
+
+  /* ------------------------------------------------------------------
+     3. 멤버 (Researcher)
+     role 값에 따라 줄이 나뉩니다. 한 줄에 5명, 6명 이상이면 자동으로 다음 줄.
+       "professor"  Professor (맨 윗줄)
+       "postdoc"    Post-doc / Researcher (있을 때만 표시)
+       "phd"        Ph.D. Students
+       "ms"         M.S. Students
+       "undergrad"  Undergraduate Students
+     카드를 누르면 한 명 상세 페이지가 나옵니다. 상세에 들어가는 항목:
+       profile[]    학력·경력          interests[]  연구 관심 분야
+       activities[] 학회 활동 등       research[]   연구 활동·논문 (학생용)
+     ------------------------------------------------------------------ */
+  members: {
+    researchers: [
+      {
+        nameKo: "홍길동",                            // ← 교수님 성함으로 수정
+        nameEn: "Gil-dong Hong",
+        role: "professor",
+        title: "교수 / Professor",
+        photo: "",                                 // 예: "assets/members/professor1.jpg"
+        email: "professor1@university.ac.kr",
+        phone: "031-000-0000",
+        office: "공학관 000호",
+        profile: [
+          "**2006** Ph.D., Environmental Engineering, OO University",
+          "**2006 - 2010** Research Scientist, OO Research Institute",
+          "**2010 - Present** Professor, Kyonggi University",
+        ],
+        interests: [
+          "Gas fermentation: CO₂/H₂ to ethanol",
+          "Carbon capture and utilization (CCU)",
+        ],
+        activities: [
+          "**2010 - Present** Member, Korean Society of Environmental Engineers",
+          "**2018 - Present** Editorial Board, OO Journal",
+        ],
+      },
+      {
+        nameKo: "김교수", nameEn: "Kyo-su Kim", role: "professor", title: "교수 / Professor", photo: "",
+        email: "professor2@university.ac.kr", phone: "", office: "",
+        profile: ["**2008** Ph.D., Chemical Engineering, OO University", "**2012 - Present** Professor, Kyonggi University"],
+        interests: ["Hydrothermal liquefaction of microalgae", "Biocrude upgrading"],
+        activities: ["**2015 - Present** Member, Korean Society for Biotechnology and Bioengineering"],
+      },
+      {
+        nameKo: "이교수", nameEn: "Kyo-su Lee", role: "professor", title: "교수 / Professor", photo: "",
+        email: "professor3@university.ac.kr", phone: "", office: "",
+        profile: ["**2010** Ph.D., Environmental Engineering, OO University", "**2014 - Present** Professor, Kyonggi University"],
+        interests: ["Anaerobic digestion", "Biogas upgrading", "Organic waste valorization"],
+        activities: ["**2016 - Present** Member, Korean Society of Waste Management"],
+      },
+      {
+        nameKo: "박교수", nameEn: "Kyo-su Park", role: "professor", title: "교수 / Professor", photo: "",
+        email: "professor4@university.ac.kr", phone: "", office: "",
+        profile: ["**2012** Ph.D., Environmental Management, OO University", "**2016 - Present** Professor, Kyonggi University"],
+        interests: ["ESG management", "Life-cycle assessment", "Circular economy"],
+        activities: ["**2019 - Present** Advisory Committee, OO Ministry"],
+      },
+      {
+        nameKo: "최교수", nameEn: "Kyo-su Choi", role: "professor", title: "교수 / Professor", photo: "",
+        email: "professor5@university.ac.kr", phone: "", office: "",
+        profile: ["**2014** Ph.D., Microbiology, OO University", "**2018 - Present** Professor, Kyonggi University"],
+        interests: ["Acetogen physiology", "Microbial community analysis"],
+        activities: ["**2018 - Present** Member, Korean Society of Microbiology"],
+      },
+
+      // ---- 학생 (박사 → 석사 → 학부 순서는 role 로 자동 정렬됩니다) ----
+      {
+        nameKo: "김연구", nameEn: "Yeon-gu Kim", role: "phd",
+        photo: "", email: "student1@university.ac.kr", phone: "031-000-0001",
+        since: "Since Spring 2022",
+        topic: "CO₂/H₂ 가스 발효 에탄올 생산",
+        profile: ["**2020** B.S., Environmental Engineering, Kyonggi University", "**2022** M.S., Environmental Engineering, Kyonggi University"],
+        interests: ["Gas fermentation", "Acetogen bioreactor design"],
+        research: [
+          "Y. Kim et al., Enhanced ethanol productivity from CO₂ and H₂ using an immobilized acetogen bioreactor, Bioresource Technology (2026)",
+          "2025 대한환경공학회 추계학술대회 구두발표",
+        ],
+      },
+      {
+        nameKo: "이환경", nameEn: "Hwan-gyeong Lee", role: "phd",
+        photo: "", email: "student2@university.ac.kr", phone: "031-000-0001",
+        since: "Since Autumn 2023",
+        topic: "미세조류 수열액화 바이오크루드",
+      },
+      {
+        nameKo: "박순환", nameEn: "Sun-hwan Park", role: "ms",
+        photo: "", email: "student3@university.ac.kr", phone: "",
+        since: "Since Spring 2025",
+        topic: "혐기성 소화 공정 최적화",
+      },
+      {
+        nameKo: "최바이오", nameEn: "Bio Choi", role: "ms",
+        photo: "", email: "student4@university.ac.kr", phone: "",
+        since: "Since Autumn 2025",
+        topic: "ESG 평가 지표 및 LCA",
+      },
+      {
+        nameKo: "정탄소", nameEn: "Tan-so Jeong", role: "undergrad",
+        photo: "", email: "", phone: "",
+        since: "Since Spring 2026",
+        topic: "학부연구생",
+      },
+    ],
+
+    alumni: [
+      {
+        nameKo: "강졸업", nameEn: "Jol-eop Kang", degree: "Ph.D. 2024",
+        thesis: "Enhanced ethanol production from CO₂ and H₂ by acetogenic bacteria",
+        current: "OO 연구원 선임연구원",
+      },
+      {
+        nameKo: "윤석사", nameEn: "Seok-sa Yoon", degree: "M.S. 2025",
+        thesis: "Hydrothermal liquefaction of Chlorella sp. for biocrude production",
+        current: "OO 엔지니어링",
+      },
+    ],
+  },
+
+  /* ------------------------------------------------------------------
+     4. 연구 분야
+     image: assets/research/ 안의 그림 파일. 사진으로 바꾸려면 경로만 교체.
+     ------------------------------------------------------------------ */
+  research: {
+    overview:
+      "C&C 연구실은 '탄소(Carbon)'를 자원으로 되돌리고 '순환(Circular)' 사회를 만드는 " +
+      "환경공학 기술을 연구합니다. 미생물·열화학 공정을 이용해 온실가스와 폐자원을 " +
+      "연료와 소재로 전환하고, 공정 전체의 환경성과 경제성을 평가하여 산업 현장에 적용 가능한 " +
+      "ESG 전략으로 연결하는 것이 우리의 목표입니다.",
+
+    areas: [
+      {
+        id: "gas-fermentation",
+        titleEn: "Gas Fermentation",
+        titleKo: "CO₂·H₂ 가스 발효 에탄올 생산",
+        image: "assets/research/gas-fermentation.svg",
+        summary: "이산화탄소와 수소를 아세토젠 미생물에 공급하여 에탄올을 생산하는 바이오 탄소전환 기술",
+        description: [
+          "산업 배가스나 직접 포집한 CO₂와 그린 수소(H₂)를 혐기성 아세토젠(acetogen) 미생물에 " +
+          "공급하면, 미생물은 Wood-Ljungdahl 경로를 통해 이를 아세트산과 에탄올로 전환합니다.",
+          "본 연구실은 고활성 균주 선별, 기체-액체 물질전달 향상을 위한 생물반응기 설계, " +
+          "배지 조성 및 운전 조건 최적화를 통해 에탄올 생산성을 높이는 연구를 수행합니다.",
+        ],
+        keywords: ["Acetogen", "Syngas fermentation", "Wood-Ljungdahl pathway", "Bioreactor", "CCU"],
+      },
+      {
+        id: "htl",
+        titleEn: "Hydrothermal Liquefaction",
+        titleKo: "미세조류 수열액화 바이오크루드",
+        image: "assets/research/htl.svg",
+        summary: "고온·고압의 아임계수 조건에서 미세조류를 바이오크루드 오일로 전환하는 열화학 공정",
+        description: [
+          "수열액화(HTL)는 건조 과정 없이 수분이 많은 미세조류 바이오매스를 250-350 °C, " +
+          "10-20 MPa의 아임계수 조건에서 직접 바이오크루드로 전환하는 공정입니다.",
+          "반응 온도·체류시간·촉매가 바이오크루드 수율과 품질에 미치는 영향을 규명하고, " +
+          "수상(aqueous phase)의 영양염을 회수하여 미세조류 배양에 재순환하는 " +
+          "순환형 공정을 개발하고 있습니다.",
+        ],
+        keywords: ["HTL", "Microalgae", "Biocrude", "Nutrient recycling", "Biorefinery"],
+      },
+      {
+        id: "anaerobic-digestion",
+        titleEn: "Anaerobic Digestion",
+        titleKo: "혐기성 소화 및 바이오가스",
+        image: "assets/research/anaerobic-digestion.svg",
+        summary: "유기성 폐기물을 혐기성 미생물로 분해하여 바이오가스(메탄)를 생산하고 자원화하는 기술",
+        description: [
+          "음식물류 폐기물, 하수슬러지, 가축분뇨 등 유기성 폐자원을 혐기성 소화조에서 분해하여 " +
+          "메탄이 풍부한 바이오가스를 생산합니다.",
+          "전처리 기술, 병합소화(co-digestion), 미생물 군집 분석, 소화액 처리 및 " +
+          "바이오가스 고질화를 통해 공정 안정성과 에너지 회수율을 높이는 연구를 수행합니다.",
+        ],
+        keywords: ["Biogas", "Co-digestion", "Methane", "Organic waste", "Digestate"],
+      },
+      {
+        id: "esg",
+        titleEn: "ESG Management",
+        titleKo: "ESG 경영 및 환경성 평가",
+        image: "assets/research/esg.svg",
+        summary: "전과정평가(LCA)와 탄소배출 산정을 기반으로 기업의 ESG 전략과 순환경제 모델을 연구",
+        description: [
+          "기업 활동의 환경(E)·사회(S)·지배구조(G) 성과를 정량적으로 평가하고, " +
+          "탄소중립 로드맵과 자원순환 전략을 수립하는 연구를 수행합니다.",
+          "연구실에서 개발하는 바이오 공정에 대해서도 전과정평가(LCA)와 기술경제성분석(TEA)을 " +
+          "수행하여 환경성과 경제성을 함께 검토합니다.",
+        ],
+        keywords: ["ESG", "LCA", "Carbon neutrality", "Circular economy", "TEA"],
+      },
+    ],
+  },
+
+  /* ------------------------------------------------------------------
+     5. 논문 / 특허 / 저서
+     type 값:
+       "int_journal"  International Journals
+       "dom_journal"  Domestic Journals
+       "int_conf"     International Conference
+       "dom_conf"     Domestic Conference
+       "patent"       Patents
+       "report"       A Report of Research
+       "book"         Books
+     link: PDF 파일 경로(assets/papers/...) 또는 DOI 주소. 없으면 "".
+     ------------------------------------------------------------------ */
+  publications: [
+    {
+      type: "int_journal", year: 2026,
+      title: "Enhanced ethanol productivity from CO₂ and H₂ using an immobilized acetogen bioreactor",
+      authors: "Y. Kim, H. Lee, G. Hong",
+      venue: "Bioresource Technology, vol. 400, 130000",
+      link: "",
+    },
+    {
+      type: "int_journal", year: 2025,
+      title: "Hydrothermal liquefaction of Chlorella vulgaris: effect of temperature and catalyst on biocrude yield",
+      authors: "H. Lee, S. Park, G. Hong",
+      venue: "Energy Conversion and Management, vol. 320, 118000",
+      link: "",
+    },
+    {
+      type: "int_journal", year: 2025,
+      title: "Co-digestion of food waste and sewage sludge: microbial community shifts and methane yield",
+      authors: "S. Park, Y. Kim, G. Hong",
+      venue: "Waste Management, vol. 190, pp. 1-10",
+      link: "",
+    },
+    {
+      type: "dom_journal", year: 2025,
+      title: "미세조류 수열액화 수상의 영양염 회수 및 재순환 배양 특성",
+      authors: "이환경, 박순환, 홍길동",
+      venue: "대한환경공학회지, 47권 3호, pp. 100-110",
+      link: "",
+    },
+    {
+      type: "int_conf", year: 2025,
+      title: "Life-cycle assessment of a CO₂-to-ethanol gas fermentation process",
+      authors: "B. Choi, G. Hong",
+      venue: "IWA World Water Congress & Exhibition, Toronto, Canada",
+      link: "",
+    },
+    {
+      type: "dom_conf", year: 2024,
+      title: "혐기성 소화조 전처리 방법에 따른 바이오가스 생산 특성",
+      authors: "박순환, 홍길동",
+      venue: "대한환경공학회 추계학술대회",
+      link: "",
+    },
+    {
+      type: "patent", year: 2024,
+      title: "이산화탄소 및 수소를 이용한 에탄올 생산용 생물반응기",
+      authors: "홍길동, 김연구",
+      venue: "대한민국 특허 제10-0000000호",
+      link: "",
+    },
+    {
+      type: "report", year: 2024,
+      title: "미세조류 수열액화 기반 바이오크루드 생산 공정 개발 최종보고서",
+      authors: "홍길동 외",
+      venue: "한국연구재단",
+      link: "",
+    },
+    {
+      type: "book", year: 2023,
+      title: "환경공학을 위한 ESG 경영 입문",
+      authors: "홍길동",
+      venue: "OO출판사",
+      link: "",
+    },
+  ],
+
+  /* ------------------------------------------------------------------
+     6. 프로젝트
+     status 값: "current" (진행중) | "previous" (완료)
+     ------------------------------------------------------------------ */
+  projects: [
+    {
+      status: "current",
+      title: "CO₂·H₂ 가스 발효를 통한 바이오 에탄올 생산 기술 개발",
+      members: "홍길동, 김연구, 이환경",
+      funder: "한국연구재단",
+      period: "2025.03 ~ 2028.02",
+    },
+    {
+      status: "current",
+      title: "수열액화 공정을 이용한 미세조류 바이오크루드 생산 및 수상 재순환 기술",
+      members: "홍길동, 이환경, 박순환",
+      funder: "산업통상자원부",
+      period: "2024.06 ~ 2027.05",
+    },
+    {
+      status: "current",
+      title: "유기성 폐자원 병합 혐기성 소화 공정 최적화",
+      members: "홍길동, 박순환",
+      funder: "환경부",
+      period: "2025.01 ~ 2026.12",
+    },
+    {
+      status: "previous",
+      title: "중소기업 ESG 경영 진단 및 탄소배출 산정 모델 개발",
+      members: "홍길동, 최바이오",
+      funder: "OO지자체",
+      period: "2023.03 ~ 2024.12",
+    },
+  ],
+
+  /* ------------------------------------------------------------------
+     7. 게시판 - 공지사항 / 앨범
+     공지 content: 본문. 외부 링크로 바로 가려면 link에 주소를 적으세요.
+     ------------------------------------------------------------------ */
+  notices: [
+    {
+      date: "2026-12-15",
+      title: "C&C 연구실 홈페이지 오픈",
+      content: "연구실 홈페이지가 새롭게 오픈하였습니다. 많은 관심 부탁드립니다.",
+      link: "",
+    },
+    {
+      date: "2026-11-20",
+      title: "2027학년도 전기 대학원 신입생(석·박사) 모집",
+      content:
+        "가스 발효, 수열액화, 혐기성 소화, ESG 분야에 관심 있는 대학원생을 모집합니다. " +
+        "관심 있는 학생은 이메일로 이력서와 함께 연락 바랍니다.",
+      link: "",
+    },
+    {
+      date: "2026-10-05",
+      title: "2026 대한환경공학회 추계학술대회 우수논문상 수상",
+      content: "박순환 학생이 추계학술대회에서 우수논문상을 수상하였습니다. 축하합니다!",
+      link: "",
+    },
+  ],
+
+  album: [
+    // { image: "assets/album/2026-workshop.jpg", caption: "2026 연구실 워크숍", date: "2026-08-20" },
+    { image: "", caption: "2026 연구실 워크숍 (사진을 assets/album/ 에 넣고 경로를 적어주세요)", date: "2026-08-20" },
+    { image: "", caption: "추계학술대회 단체사진", date: "2026-10-05" },
+  ],
+
+  /* ------------------------------------------------------------------
+     8. Information (연락처 / 오시는 길)
+     mapEmbedUrl: 구글지도 > 공유 > 지도 퍼가기 의 iframe src 주소. 비우면 지도 생략.
+     ------------------------------------------------------------------ */
+  information: {
+    addressKo: "(16227) 경기도 수원시 영통구 광교산로 154-42 경기대학교 공학관 000호",
+    addressEn: "154-42 Gwanggyosan-ro, Yeongtong-gu, Suwon-si, Gyeonggi-do, Republic of Korea",
+    phone: "031-000-0000",
+    fax: "",
+    email: "cnclab@university.ac.kr",
+    mapEmbedUrl: "",
+    directions: [
+      "지하철: 신분당선 광교중앙역 하차 후 버스 환승 (경기대학교 정문 방면)",
+      "버스: 경기대학교 정문/후문 정류장 하차",
+      "자가용: 경기대학교 정문 진입 후 공학관 주차장 이용",
+    ],
+    // 대학원 진학/인턴 문의 안내 문구
+    recruit:
+      "C&C 연구실은 탄소중립과 자원순환 기술에 관심 있는 대학원생(석사·박사) 및 학부연구생을 " +
+      "상시 모집하고 있습니다. 이메일로 간단한 자기소개와 이력서를 보내주세요.",
+  },
+
+  /* ------------------------------------------------------------------
+     9. 푸터 바로가기(패밀리 사이트)
+     ------------------------------------------------------------------ */
+  familySites: [
+    { label: "경기대학교", href: "https://www.kyonggi.ac.kr/" },
+    { label: "대한환경공학회", href: "https://www.ksee.or.kr/" },
+    { label: "한국연구재단", href: "https://www.nrf.re.kr/" },
+  ],
+  privacyUrl: "https://www.kyonggi.ac.kr/",   // 개인정보처리방침 링크
+};

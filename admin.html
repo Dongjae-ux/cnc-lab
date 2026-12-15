@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>관리자 - C&amp;C Lab</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <!-- 로그인 화면 -->
+  <div id="login" class="login-wrap">
+    <form class="login-box" id="login-form" autocomplete="off">
+      <img src="assets/logo.png" alt="C&amp;C Lab" class="login-logo">
+      <h1>홈페이지 관리자</h1>
+      <label>아이디<input type="text" name="id" required autocomplete="username"></label>
+      <label>비밀번호<input type="password" name="pw" required autocomplete="current-password"></label>
+      <p class="login-err" id="login-err"></p>
+      <button type="submit" class="btn primary wide">로그인</button>
+      <a href="index.html" class="login-back">&larr; 홈페이지로</a>
+      <details class="hash-tool">
+        <summary>비밀번호 해시 만들기 (비밀번호 변경용)</summary>
+        <p>새 비밀번호를 입력하면 아래에 해시가 나옵니다. 그 값을 <code>data/admin-config.js</code> 의 <code>passwordHash</code> 에 붙여넣으세요.</p>
+        <input type="text" id="hash-in" placeholder="새 비밀번호">
+        <code id="hash-out" class="hash-out"></code>
+      </details>
+    </form>
+  </div>
+
+  <!-- 편집 화면 -->
+  <div id="app" class="app" hidden>
+    <header class="topbar">
+      <div class="brand"><img src="assets/logo.png" alt=""> <span>C&amp;C LAB 관리자</span></div>
+      <div class="status" id="status"></div>
+      <div class="actions">
+        <button class="btn" id="btn-apply" title="이 브라우저에서 홈페이지를 열면 수정본이 보입니다">이 브라우저에 적용</button>
+        <button class="btn primary" id="btn-download" title="내려받은 파일로 data/site-data.js 를 교체하면 모두에게 반영됩니다">site-data.js 내려받기</button>
+        <button class="btn" id="btn-reset">파일 내용으로 되돌리기</button>
+        <a class="btn" href="index.html" target="_blank">사이트 보기</a>
+        <button class="btn ghost" id="btn-logout">로그아웃</button>
+      </div>
+    </header>
+
+    <div class="help">
+      <b>사용 방법</b>
+      ① 왼쪽에서 항목을 고르고 내용을 고칩니다. &nbsp;
+      ② <b>이 브라우저에 적용</b>을 누르면 이 컴퓨터에서 홈페이지를 열었을 때 바로 확인할 수 있습니다. &nbsp;
+      ③ 다른 사람에게도 보이게 하려면 <b>site-data.js 내려받기</b>로 받은 파일을 홈페이지 폴더의 <code>data/site-data.js</code> 자리에 덮어쓰고 (GitHub Pages면 업로드) 하면 됩니다.
+    </div>
+
+    <div class="layout">
+      <nav class="side" id="side"></nav>
+      <main class="panel" id="panel"></main>
+    </div>
+  </div>
+
+  <script src="data/site-data.js"></script>
+  <script src="data/admin-config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

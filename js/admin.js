@@ -1,0 +1,378 @@
+/* =====================================================================
+   C&C LAB - 관리자(편집) 페이지 스크립트
+   로그인 → 내용 수정 → "이 브라우저에 적용"(미리보기) / "site-data.js 내려받기"(배포)
+   ===================================================================== */
+(function () {
+  "use strict";
+  const OVERRIDE_KEY = "cnc_site_data_override";   // 사이트가 읽는 수정본
+  const DRAFT_KEY = "cnc_admin_draft";             // 작업 중 자동 저장
+  const SESSION_KEY = "cnc_admin_session";
+  const $ = (s, r) => (r || document).querySelector(s);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const clone = (o) => JSON.parse(JSON.stringify(o));
+
+  /* ---------- SHA-256 (비밀번호 비교용, 외부 라이브러리 없이) ---------- */
+  function sha256(ascii) {
+    function rightRotate(v, a) { return (v >>> a) | (v << (32 - a)); }
+    const maxWord = Math.pow(2, 32); let result = "";
+    const words = [], asciiBitLength = ascii.length * 8;
+    let hash = sha256.h = sha256.h || [], k = sha256.k = sha256.k || [], primeCounter = k.length;
+    const isComposite = {};
+    for (let candidate = 2; primeCounter < 64; candidate++) {
+      if (!isComposite[candidate]) {
+        for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+        hash[primeCounter] = (Math.pow(candidate, .5) * maxWord) | 0;
+        k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
+      }
+    }
+    ascii += "\x80";
+    while (ascii.length % 64 - 56) ascii += "\x00";
+    for (let i = 0; i < ascii.length; i++) {
+      const j = ascii.charCodeAt(i); if (j >> 8) return "";
+      words[i >> 2] |= j << ((3 - i) % 4) * 8;
+    }
+    words[words.length] = ((asciiBitLength / maxWord) | 0);
+    words[words.length] = (asciiBitLength);
+    for (let j = 0; j < words.length;) {
+      const w = words.slice(j, j += 16), oldHash = hash;
+      hash = hash.slice(0, 8);
+      for (let i = 0; i < 64; i++) {
+        const w15 = w[i - 15], w2 = w[i - 2], a = hash[0], e = hash[4];
+        const temp1 = hash[7] + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) + ((e & hash[5]) ^ ((~e) & hash[6])) + k[i]
+          + (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) | 0);
+        const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+        hash = [(temp1 + temp2) | 0].concat(hash);
+        hash[4] = (hash[4] + temp1) | 0;
+      }
+      for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+    }
+    for (let i = 0; i < 8; i++) for (let j = 3; j + 1; j--) { const b = (hash[i] >> (j * 8)) & 255; result += ((b < 16) ? 0 : "") + b.toString(16); }
+    return result;
+  }
+  // 비밀번호에 한글 등 비ASCII 문자가 있으면 UTF-8 바이트열로 바꿔서 처리
+  const hashPw = (pw) => sha256(unescape(encodeURIComponent(pw)));
+
+  /* ---------- 로그인 ---------- */
+  const cfg = window.ADMIN_CONFIG || {};
+  const loginEl = $("#login"), appEl = $("#app");
+  function isLoggedIn() { return sessionStorage.getItem(SESSION_KEY) === "1"; }
+  function showApp() { loginEl.hidden = true; appEl.hidden = false; boot(); }
+  $("#login-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const f = e.target;
+    const ok = f.id.value.trim() === cfg.id && hashPw(f.pw.value) === cfg.passwordHash;
+    if (ok) { sessionStorage.setItem(SESSION_KEY, "1"); showApp(); }
+    else { $("#login-err").textContent = "아이디 또는 비밀번호가 올바르지 않습니다."; f.pw.value = ""; f.pw.focus(); }
+  });
+  $("#hash-in").addEventListener("input", (e) => { $("#hash-out").textContent = e.target.value ? hashPw(e.target.value) : ""; });
+  if (isLoggedIn()) showApp();
+
+  /* ====================================================================
+     편집 화면
+     ==================================================================== */
+  const ROLE_OPTS = [["professor", "Professor (교수)"], ["postdoc", "Post-doc / Researcher (연구원)"], ["phd", "Ph.D. Student (박사과정)"], ["ms", "M.S. Student (석사과정)"], ["undergrad", "Undergraduate (학부연구생)"]];
+  const ROLE_ORDER = ROLE_OPTS.map((r) => r[0]);
+  const PUB_OPTS = [["int_journal", "International Journals"], ["dom_journal", "Domestic Journals"], ["int_conf", "International Conference"], ["dom_conf", "Domestic Conference"], ["patent", "Patents"], ["report", "A Report of Research"], ["book", "Books"]];
+  const STATUS_OPTS = [["current", "진행중"], ["previous", "완료"]];
+
+  /* 항목 정의: t = text | textarea | number | select | image | lines(줄마다 하나) | csv(쉼표 구분) */
+  const SECTIONS = [
+    { group: "기본" },
+    { id: "lab", label: "연구실 기본 정보", path: "lab", kind: "object", desc: "헤더 로고, 이름, 저작권 문구", fields: [
+      { k: "nameKo", l: "연구실 이름(국문)" }, { k: "nameEn", l: "연구실 이름(영문)" },
+      { k: "university", l: "대학" }, { k: "department", l: "학과" },
+      { k: "logo", l: "연구실 로고", t: "image" }, { k: "logo2", l: "대학 로고 (비우면 표시 안 함)", t: "image" }, { k: "logo2Alt", l: "대학 로고 설명(alt)" },
+      { k: "siteTitle", l: "브라우저 탭 제목" }, { k: "copyright", l: "저작권 문구" },
+    ] },
+    { id: "home", label: "메인 화면 문구", path: "home", kind: "object", desc: "첫 화면의 인사말과 About Us", fields: [
+      { k: "heroSmall", l: "상단 작은 글씨" }, { k: "heroTitle", l: "상단 큰 제목" }, { k: "heroText", l: "상단 소개문", t: "textarea" },
+      { k: "aboutTitle", l: "About 제목" }, { k: "aboutText", l: "About 본문", t: "textarea", cls: "tall" },
+      { k: "recentPapersTitle", l: "최근 논문 제목" }, { k: "recentPapersCount", l: "최근 논문 개수", t: "number" },
+      { k: "noticeTitle", l: "공지 제목" }, { k: "noticeCount", l: "공지 개수", t: "number" },
+      { k: "slideInterval", l: "Research 슬라이드 넘어가는 간격(초)", t: "number" },
+    ] },
+    { id: "quickLinks", label: "메인 바로가기 버튼", path: "home.quickLinks", kind: "list", title: (i) => i.label, blank: { label: "", href: "" }, fields: [
+      { k: "label", l: "버튼 글자" }, { k: "href", l: "링크", hint: "예: member.html?tab=researcher" },
+    ] },
+    { id: "slides", label: "메인 Research 슬라이드", path: "home.slides", kind: "list", title: (i) => i.title || i.image, desc: "메인 Research Areas 에 자동으로 넘어가는 그림입니다. 16:9 비율 그림을 권장합니다. 넘어가는 시간은 '메인 화면 문구'의 슬라이드 간격에서 바꿉니다.",
+      blank: { image: "", title: "", href: "research.html" }, fields: [
+      { k: "image", l: "그림", t: "image" }, { k: "title", l: "이름 (점 위에 마우스를 올리면 보임)", half: true }, { k: "href", l: "눌렀을 때 이동할 주소", half: true, hint: "예: research.html#esg" },
+    ] },
+    { group: "소개" },
+    { id: "greeting", label: "인사말 (Greeting)", path: "introduction.greeting", kind: "object", fields: [
+      { k: "title", l: "제목" }, { k: "text", l: "본문 (문단마다 줄바꿈)", t: "textarea", cls: "tall" }, { k: "image", l: "사진 (단체사진 등, 없어도 됨)", t: "image" },
+    ] },
+    { id: "vision", label: "비전 (Vision)", path: "introduction.vision", kind: "object", fields: [
+      { k: "title", l: "제목", half: true }, { k: "slogan", l: "슬로건 (큰 글씨)", half: true }, { k: "text", l: "설명", t: "textarea" },
+    ] },
+    { id: "values", label: "핵심 가치 카드", path: "introduction.vision.values", kind: "list", title: (i) => i.title, blank: { title: "", text: "" }, fields: [
+      { k: "title", l: "제목" }, { k: "text", l: "설명", t: "textarea" },
+    ] },
+    { id: "history", label: "연혁 (History)", path: "introduction.history", kind: "list", title: (i) => i.text, sub: (i) => i.year, desc: "위에 있는 항목이 먼저 표시됩니다. 최신을 위에 두세요.",
+      blank: { year: String(new Date().getFullYear()), text: "" }, fields: [
+      { k: "year", l: "연도 (또는 연.월)", half: true }, { k: "text", l: "내용" },
+    ] },
+    { group: "멤버" },
+    { id: "researchers", label: "구성원 (Researcher)", path: "members.researchers", kind: "list",
+      desc: "교수·박사·석사·학부연구생을 모두 여기서 관리합니다. 홈페이지에서는 '구분'에 따라 줄이 나뉘고 한 줄에 5명씩 표시됩니다. 같은 구분 안의 순서는 ▲▼ 로 바꿉니다.",
+      title: (i) => i.nameKo, sub: (i) => (ROLE_OPTS.find((r) => r[0] === i.role) || [])[1],
+      blank: { nameKo: "", nameEn: "", role: "ms", title: "", photo: "", email: "", phone: "", office: "", since: "", topic: "", profile: [], interests: [], activities: [], research: [] }, fields: [
+      { k: "nameKo", l: "이름(국문)", half: true }, { k: "nameEn", l: "이름(영문)", half: true },
+      { k: "role", l: "구분 (표시되는 줄)", t: "select", opts: ROLE_OPTS, half: true }, { k: "title", l: "직함 (비우면 구분명 표시)", half: true, hint: "예: 교수 / Professor" },
+      { k: "email", l: "이메일", half: true }, { k: "phone", l: "전화", half: true },
+      { k: "office", l: "연구실 위치", half: true }, { k: "since", l: "입학/합류 시기", half: true, hint: "예: Since Spring 2025" },
+      { k: "topic", l: "연구 주제 (한 줄)" },
+      { k: "photo", l: "사진", t: "image" },
+      { k: "profile", l: "Profile (학력·경력)", t: "lines", hint: "한 줄에 하나. **2010 - Present** 처럼 **로 감싸면 굵게 표시" },
+      { k: "interests", l: "Research Interests", t: "lines", hint: "한 줄에 하나" },
+      { k: "activities", l: "Academic Activities (학회 활동 등)", t: "lines", hint: "한 줄에 하나. 주로 교수용" },
+      { k: "research", l: "Research Activities & Publications (연구 활동·논문)", t: "lines", cls: "tall", hint: "한 줄에 하나. 학생이 참여한 논문, 학회 발표, 프로젝트 등" },
+    ] },
+    { id: "alumni", label: "졸업생", path: "members.alumni", kind: "list", title: (i) => i.nameKo, sub: (i) => i.degree,
+      blank: { nameKo: "", nameEn: "", degree: "", thesis: "", current: "" }, fields: [
+      { k: "nameKo", l: "이름(국문)", half: true }, { k: "nameEn", l: "이름(영문)", half: true },
+      { k: "degree", l: "학위/연도", half: true, hint: "예: M.S. 2025" }, { k: "current", l: "현재 소속", half: true },
+      { k: "thesis", l: "학위논문 제목" },
+    ] },
+    { group: "연구" },
+    { id: "research", label: "연구 소개글", path: "research", kind: "object", fields: [{ k: "overview", l: "Research 페이지 상단 소개", t: "textarea", cls: "tall" }] },
+    { id: "areas", label: "연구 분야", path: "research.areas", kind: "list", title: (i) => i.titleEn, sub: (i) => i.titleKo,
+      blank: { id: "", titleEn: "", titleKo: "", image: "", summary: "", description: [], keywords: [] }, fields: [
+      { k: "id", l: "고유 ID (영문, 띄어쓰기 없이)", hint: "링크 주소에 쓰임. 예: gas-fermentation" },
+      { k: "titleEn", l: "제목(영문)", half: true }, { k: "titleKo", l: "제목(국문)", half: true },
+      { k: "image", l: "대표 이미지", t: "image" },
+      { k: "summary", l: "한 줄 요약 (메인 카드)", t: "textarea" },
+      { k: "description", l: "상세 설명 (문단마다 줄바꿈)", t: "lines", cls: "tall" },
+      { k: "keywords", l: "키워드 (쉼표로 구분)", t: "csv" },
+    ] },
+    { group: "성과" },
+    { id: "publications", label: "논문·특허·저서", path: "publications", kind: "list", title: (i) => i.title, sub: (i) => i.year,
+      blank: { type: "int_journal", year: new Date().getFullYear(), title: "", authors: "", venue: "", link: "" }, fields: [
+      { k: "type", l: "분류", t: "select", opts: PUB_OPTS, half: true }, { k: "year", l: "연도", t: "number", half: true },
+      { k: "title", l: "제목" }, { k: "authors", l: "저자" }, { k: "venue", l: "학술지/학회, 권, 쪽" },
+      { k: "link", l: "PDF 또는 링크", hint: "예: assets/papers/2026-paper.pdf 또는 https://doi.org/..." },
+    ] },
+    { id: "projects", label: "프로젝트", path: "projects", kind: "list", title: (i) => i.title, sub: (i) => (STATUS_OPTS.find((r) => r[0] === i.status) || [])[1],
+      blank: { status: "current", title: "", members: "", funder: "", period: "" }, fields: [
+      { k: "status", l: "상태", t: "select", opts: STATUS_OPTS, half: true }, { k: "period", l: "기간", half: true, hint: "예: 2025.03 ~ 2028.02" },
+      { k: "title", l: "과제명" }, { k: "members", l: "참여자" }, { k: "funder", l: "지원 기관" },
+    ] },
+    { group: "게시판" },
+    { id: "notices", label: "공지사항", path: "notices", kind: "list", title: (i) => i.title, sub: (i) => i.date,
+      blank: { date: new Date().toISOString().slice(0, 10), title: "", content: "", link: "" }, fields: [
+      { k: "date", l: "날짜", t: "date", half: true }, { k: "link", l: "외부 링크 (있으면 본문 대신 이동)", half: true },
+      { k: "title", l: "제목" }, { k: "content", l: "본문", t: "textarea", cls: "tall" },
+    ] },
+    { id: "album", label: "앨범", path: "album", kind: "list", title: (i) => i.caption, sub: (i) => i.date,
+      blank: { image: "", caption: "", date: "" }, fields: [
+      { k: "image", l: "사진", t: "image" }, { k: "caption", l: "설명", half: true }, { k: "date", l: "날짜", t: "date", half: true },
+    ] },
+    { group: "정보" },
+    { id: "information", label: "연락처·오시는 길", path: "information", kind: "object", fields: [
+      { k: "addressKo", l: "주소(국문)" }, { k: "addressEn", l: "주소(영문)" },
+      { k: "phone", l: "전화", half: true }, { k: "fax", l: "팩스", half: true },
+      { k: "email", l: "이메일" },
+      { k: "mapEmbedUrl", l: "구글지도 퍼가기 주소", hint: "구글지도 → 공유 → 지도 퍼가기 → iframe 의 src=\"...\" 안의 주소만" },
+      { k: "directions", l: "찾아오시는 길 (한 줄에 하나)", t: "lines" },
+      { k: "recruit", l: "Join Us 안내문", t: "textarea" },
+    ] },
+    { id: "familySites", label: "푸터 바로가기", path: "familySites", kind: "list", title: (i) => i.label, blank: { label: "", href: "" }, fields: [
+      { k: "label", l: "이름", half: true }, { k: "href", l: "주소", half: true },
+    ] },
+  ];
+
+  /* ---------- 상태 ---------- */
+  let data = null, dirty = false, current = null, selIndex = 0;
+  const getPath = (o, p) => p.split(".").reduce((a, k) => (a == null ? undefined : a[k]), o);
+  const ensurePath = (o, p, init) => { const ks = p.split("."); let a = o; ks.forEach((k, i) => { if (a[k] == null) a[k] = (i === ks.length - 1) ? init : {}; a = a[k]; }); return getPath(o, p); };
+
+  function setDirty(v) {
+    dirty = v;
+    const s = $("#status");
+    s.textContent = v ? "● 수정됨 — 아직 적용/내려받기 하지 않았습니다" : "저장된 상태";
+    s.classList.toggle("dirty", v);
+    if (v) { try { localStorage.setItem(DRAFT_KEY, JSON.stringify(data)); } catch (e) { /* 용량 초과 등 */ } }
+  }
+  window.addEventListener("beforeunload", (e) => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+
+  function boot() {
+    // 시작 데이터: 작업중 초안 > 브라우저 적용본 > 파일
+    let base = clone(window.SITE_DATA || {});
+    try { const o = localStorage.getItem(OVERRIDE_KEY); if (o) base = JSON.parse(o); } catch (e) { }
+    try {
+      const d = localStorage.getItem(DRAFT_KEY);
+      if (d && d !== JSON.stringify(base) && confirm("저장하지 않은 작업 중이던 내용이 있습니다. 이어서 편집할까요?\n(취소하면 버립니다)")) base = JSON.parse(d);
+      else localStorage.removeItem(DRAFT_KEY);
+    } catch (e) { }
+    data = normalize(base);
+    renderSide();
+    select(SECTIONS.find((s) => s.id));
+    setDirty(false);
+
+    $("#btn-apply").addEventListener("click", () => {
+      try { localStorage.setItem(OVERRIDE_KEY, JSON.stringify(data)); localStorage.removeItem(DRAFT_KEY); setDirty(false); toast("이 브라우저에 적용했습니다. 홈페이지를 열어 확인하세요. 다른 사람에게 보이려면 site-data.js 를 내려받아 교체하세요."); }
+      catch (e) { alert("저장 용량을 초과했습니다. 사진을 줄이거나 파일 경로 방식으로 바꿔 주세요."); }
+    });
+    $("#btn-download").addEventListener("click", download);
+    $("#btn-reset").addEventListener("click", () => {
+      if (!confirm("브라우저에 저장된 수정본을 모두 지우고 파일(data/site-data.js) 내용으로 되돌릴까요?")) return;
+      localStorage.removeItem(OVERRIDE_KEY); localStorage.removeItem(DRAFT_KEY);
+      data = normalize(clone(window.SITE_DATA));
+      select(current); setDirty(false);
+    });
+    $("#btn-logout").addEventListener("click", () => { if (dirty && !confirm("저장하지 않은 내용이 있습니다. 로그아웃할까요?")) return; sessionStorage.removeItem(SESSION_KEY); location.reload(); });
+  }
+
+  // 예전 형식(professor / professors / students) → researchers 로 통합
+  function normalize(d) {
+    d.members = d.members || {};
+    if (!d.members.researchers) {
+      const profs = d.members.professors || (d.members.professor ? [d.members.professor] : []);
+      d.members.researchers = [...profs.map((p) => ({ role: "professor", ...p })), ...(d.members.students || [])];
+    }
+    delete d.members.professor; delete d.members.professors; delete d.members.students;
+    d.members.alumni = d.members.alumni || [];
+    d.introduction = d.introduction || { greeting: {}, vision: { values: [] }, history: [] };
+    d.home = d.home || {}; d.home.slides = d.home.slides || [];
+    return d;
+  }
+
+  function download() {
+    // 구성원을 구분 순서(교수 → 박사 → 석사 → 학부)로 정렬해서 저장
+    data.members.researchers.sort((a, b) => ROLE_ORDER.indexOf(a.role) - ROLE_ORDER.indexOf(b.role));
+    const header = `/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 ${new Date().toLocaleString("ko-KR")} 내려받음)\n   이 파일을 홈페이지 폴더의 data/site-data.js 자리에 덮어쓰면 반영됩니다. 수정 방법은 README.md 참고. */\n`;
+    const blob = new Blob([header + "window.SITE_DATA = " + JSON.stringify(data, null, 2) + ";\n"], { type: "text/javascript;charset=utf-8" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "site-data.js"; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    try { localStorage.setItem(OVERRIDE_KEY, JSON.stringify(data)); localStorage.removeItem(DRAFT_KEY); } catch (e) { }
+    setDirty(false);
+    toast("site-data.js 를 내려받았습니다. 홈페이지 폴더의 data/site-data.js 를 이 파일로 교체하세요.");
+  }
+
+  function toast(msg) { const s = $("#status"); s.textContent = msg; s.classList.remove("dirty"); }
+
+  /* ---------- 왼쪽 메뉴 ---------- */
+  function renderSide() {
+    $("#side").innerHTML = SECTIONS.map((s) => s.group ? `<div class="group">${esc(s.group)}</div>` : `<button data-id="${s.id}">${esc(s.label)}</button>`).join("");
+    $("#side").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) select(SECTIONS.find((s) => s.id === b.dataset.id)); });
+  }
+  function select(sec) {
+    current = sec; selIndex = 0;
+    document.querySelectorAll("#side button").forEach((b) => b.classList.toggle("active", b.dataset.id === sec.id));
+    renderPanel();
+  }
+
+  /* ---------- 오른쪽 패널 ---------- */
+  function renderPanel() {
+    const p = $("#panel"), sec = current;
+    if (sec.kind === "object") {
+      const obj = ensurePath(data, sec.path, {});
+      p.innerHTML = `<h2>${esc(sec.label)}</h2><p class="desc">${esc(sec.desc || "")}</p><div class="form">${formHtml(sec.fields, obj)}</div>`;
+      bindForm($(".form", p), sec.fields, obj);
+    } else {
+      const list = ensurePath(data, sec.path, []);
+      p.innerHTML = `<h2>${esc(sec.label)}</h2><p class="desc">${esc(sec.desc || "항목을 누르면 오른쪽에서 수정할 수 있습니다. ▲▼ 로 순서를 바꿉니다.")}</p>
+        <div class="list-layout"><div class="item-list" id="items"></div><div id="item-form"></div></div>`;
+      renderList();
+    }
+  }
+
+  function renderList() {
+    const sec = current, list = getPath(data, sec.path);
+    const el = $("#items");
+    el.innerHTML = (list.length ? list.map((it, i) => `
+      <div class="row ${i === selIndex ? "active" : ""}" data-i="${i}">
+        <span class="t">${esc(sec.title(it) || "(제목 없음)")}${sec.sub && sec.sub(it) ? `<small>${esc(sec.sub(it))}</small>` : ""}</span>
+        <button title="위로" data-act="up">&#9650;</button><button title="아래로" data-act="down">&#9660;</button><button class="del" title="삭제" data-act="del">&#10005;</button>
+      </div>`).join("") : `<div class="empty">항목이 없습니다.</div>`) +
+      `<div class="add"><button class="btn small primary" data-act="add">＋ 추가</button></div>`;
+    el.onclick = (e) => {
+      const b = e.target.closest("button"), row = e.target.closest(".row");
+      const i = row ? +row.dataset.i : -1;
+      if (b && b.dataset.act === "add") { list.push(clone(sec.blank)); selIndex = list.length - 1; setDirty(true); renderList(); return; }
+      if (!row) return;
+      if (b && b.dataset.act === "del") { if (confirm(`"${sec.title(list[i]) || "이 항목"}" 을(를) 삭제할까요?`)) { list.splice(i, 1); selIndex = Math.max(0, Math.min(selIndex, list.length - 1)); setDirty(true); renderList(); } return; }
+      if (b && b.dataset.act === "up" && i > 0) { [list[i - 1], list[i]] = [list[i], list[i - 1]]; selIndex = i - 1; setDirty(true); renderList(); return; }
+      if (b && b.dataset.act === "down" && i < list.length - 1) { [list[i + 1], list[i]] = [list[i], list[i + 1]]; selIndex = i + 1; setDirty(true); renderList(); return; }
+      selIndex = i; renderList();
+    };
+    const f = $("#item-form");
+    if (!list.length) { f.innerHTML = `<div class="form-empty">＋ 추가 버튼으로 항목을 만드세요.</div>`; return; }
+    const it = list[selIndex];
+    f.innerHTML = `<div class="form">${formHtml(sec.fields, it)}</div>`;
+    bindForm($(".form", f), sec.fields, it, () => {
+      const row = el.querySelector(`.row[data-i="${selIndex}"] .t`);
+      if (row) row.innerHTML = esc(sec.title(it) || "(제목 없음)") + (sec.sub && sec.sub(it) ? `<small>${esc(sec.sub(it))}</small>` : "");
+    });
+  }
+
+  /* ---------- 폼 ---------- */
+  function formHtml(fields, obj) {
+    let html = "", half = [];
+    const flush = () => { if (half.length) { html += `<div class="row2">${half.join("")}</div>`; half = []; } };
+    fields.forEach((f) => {
+      const v = obj[f.k];
+      let input;
+      const label = `<label>${esc(f.l)}${f.hint ? "" : ""}</label>`;
+      switch (f.t) {
+        case "textarea": input = `<textarea class="${f.cls || ""}" data-k="${f.k}">${esc(v)}</textarea>`; break;
+        case "lines": input = `<textarea class="${f.cls || ""}" data-k="${f.k}" data-t="lines">${esc((v || []).join("\n"))}</textarea>`; break;
+        case "csv": input = `<input type="text" data-k="${f.k}" data-t="csv" value="${esc((v || []).join(", "))}">`; break;
+        case "number": input = `<input type="number" data-k="${f.k}" data-t="number" value="${esc(v)}">`; break;
+        case "date": input = `<input type="date" data-k="${f.k}" value="${esc(v)}">`; break;
+        case "select": input = `<select data-k="${f.k}">${f.opts.map((o) => `<option value="${o[0]}" ${o[0] === v ? "selected" : ""}>${esc(o[1])}</option>`).join("")}</select>`; break;
+        case "image": input = `<div class="img-field"><div class="thumb" style="background-image:url('${esc(v || "")}')"></div><div>
+            <input type="text" data-k="${f.k}" value="${esc(v)}" placeholder="assets/members/photo.jpg">
+            <input type="file" accept="image/*" data-file="${f.k}">
+            <div class="hint">파일 경로를 적거나, 파일을 선택하면 그림이 데이터에 포함됩니다(사진은 자동으로 줄여서 저장). 파일이 많으면 assets 폴더에 넣고 경로를 적는 쪽이 가볍습니다.</div></div></div>`; break;
+        default: input = `<input type="text" data-k="${f.k}" value="${esc(v)}">`;
+      }
+      const block = `<div class="f">${label}${input}${f.hint ? `<div class="hint">${esc(f.hint)}</div>` : ""}</div>`;
+      if (f.half) { half.push(block); if (half.length === 2) flush(); } else { flush(); html += block; }
+    });
+    flush();
+    return html;
+  }
+
+  function bindForm(root, fields, obj, onChange) {
+    root.querySelectorAll("[data-k]").forEach((el) => {
+      el.addEventListener("input", () => {
+        const t = el.dataset.t, k = el.dataset.k;
+        if (t === "lines") obj[k] = el.value.split("\n").map((s) => s.trim()).filter(Boolean);
+        else if (t === "csv") obj[k] = el.value.split(",").map((s) => s.trim()).filter(Boolean);
+        else if (t === "number") obj[k] = el.value === "" ? "" : Number(el.value);
+        else obj[k] = el.value;
+        if (el.type === "text" && el.parentElement.parentElement.classList.contains("img-field")) {
+          el.parentElement.parentElement.querySelector(".thumb").style.backgroundImage = `url('${el.value}')`;
+        }
+        setDirty(true); onChange && onChange();
+      });
+    });
+    root.querySelectorAll("[data-file]").forEach((inp) => {
+      inp.addEventListener("change", () => {
+        const file = inp.files[0]; if (!file) return;
+        shrinkImage(file, 1200).then((url) => {
+          const k = inp.dataset.file; obj[k] = url;
+          const text = root.querySelector(`input[type=text][data-k="${k}"]`); text.value = url.length > 60 ? "(파일 데이터 포함됨 — 경로로 바꾸려면 지우고 입력)" : url;
+          inp.closest(".img-field").querySelector(".thumb").style.backgroundImage = `url('${url}')`;
+          setDirty(true); onChange && onChange();
+        });
+      });
+    });
+  }
+
+  // 사진을 최대 크기(max px)로 줄여 data URL 로 변환
+  function shrinkImage(file, max) {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => {
+        const s = Math.min(1, max / Math.max(img.width, img.height));
+        const c = document.createElement("canvas"); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        resolve(file.type === "image/png" ? c.toDataURL("image/png") : c.toDataURL("image/jpeg", 0.85));
+        URL.revokeObjectURL(img.src);
+      };
+      img.src = URL.createObjectURL(file);
+    });
+  }
+})();
