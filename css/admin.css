@@ -81,7 +81,11 @@ code { background: #eef1ef; padding: 1px 6px; border-radius: 3px; font-size: 12p
 .item-list .row button { border: 0; background: none; cursor: pointer; color: #888; padding: 2px 4px; font-size: 13px; }
 .item-list .row button:hover { color: var(--g); }
 .item-list .row button.del:hover { color: #b91c1c; }
-.item-list .add { padding: 10px; }
+.item-list .add { padding: 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid var(--line); background: #fafbfa; }
+.item-list .add-hint { font-size: 11px; color: #888; }
+.item-list .row .grip { color: #bbb; cursor: grab; font-size: 14px; padding: 0 2px; user-select: none; }
+.item-list .row.dragging { opacity: .4; }
+.item-list .row.over { box-shadow: inset 0 3px 0 var(--g); }
 .item-list .empty { padding: 20px; color: #999; text-align: center; }
 
 /* 폼 */

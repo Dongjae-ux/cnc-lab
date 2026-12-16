@@ -170,12 +170,12 @@
       { k: "title", l: "과제명" }, { k: "members", l: "참여자" }, { k: "funder", l: "지원 기관" },
     ] },
     { group: "게시판" },
-    { id: "notices", label: "공지사항", path: "notices", kind: "list", title: (i) => i.title, sub: (i) => i.date,
+    { id: "notices", label: "공지사항", path: "notices", kind: "list", sortBy: "date", title: (i) => i.title, sub: (i) => i.date,
       blank: { date: new Date().toISOString().slice(0, 10), title: "", content: "", link: "" }, fields: [
       { k: "date", l: "날짜", t: "date", half: true }, { k: "link", l: "외부 링크 (있으면 본문 대신 이동)", half: true },
       { k: "title", l: "제목" }, { k: "content", l: "본문", t: "textarea", cls: "tall" },
     ] },
-    { id: "activities", label: "Activity (블로그 글)", path: "activities", kind: "list", title: (i) => i.title, sub: (i) => i.date,
+    { id: "activities", label: "Activity (블로그 글)", path: "activities", kind: "list", sortBy: "date", title: (i) => i.title, sub: (i) => i.date,
       desc: "블로그처럼 글과 사진을 올리는 곳입니다. ＋ 추가 → 제목·날짜·본문을 쓰고 사진을 여러 장 올린 뒤 'GitHub에 올리기'를 누르면 게시됩니다. 고칠 때는 목록에서 글을 골라 수정하고 다시 올리면 됩니다. 홈페이지에는 날짜가 최신인 글이 먼저 보입니다.",
       blank: { date: new Date().toISOString().slice(0, 10), title: "", content: "", images: [] }, fields: [
       { k: "title", l: "제목" }, { k: "date", l: "날짜", t: "date", half: true },
@@ -451,32 +451,53 @@
     }
   }
 
+  /* 목록: ＋ 추가 → 맨 위에 생김. ⠿ 를 잡고 끌어서 순서 변경(▲▼ 도 됨).
+     sortBy 가 있는 목록(공지, Activity)은 그 항목(날짜) 기준으로 항상 자동 정렬됨 */
+  function sortList(sec, list, keep) {
+    if (!sec.sortBy) return;
+    const k = sec.sortBy;
+    list.sort((a, b) => String(b[k] || "").localeCompare(String(a[k] || "")));
+    if (keep) selIndex = Math.max(0, list.indexOf(keep));
+  }
   function renderList() {
     const sec = current, list = getPath(data, sec.path);
     const el = $("#items");
-    el.innerHTML = (list.length ? list.map((it, i) => `
-      <div class="row ${i === selIndex ? "active" : ""}" data-i="${i}">
-        <span class="t">${esc(sec.title(it) || "(제목 없음)")}${sec.sub && sec.sub(it) ? `<small>${esc(sec.sub(it))}</small>` : ""}</span>
-        <button title="위로" data-act="up">&#9650;</button><button title="아래로" data-act="down">&#9660;</button><button class="del" title="삭제" data-act="del">&#10005;</button>
-      </div>`).join("") : `<div class="empty">항목이 없습니다.</div>`) +
-      `<div class="add"><button class="btn small primary" data-act="add">＋ 추가</button></div>`;
+    const rowTitle = (it) => esc(sec.title(it) || "(제목 없음)") + (sec.sub && sec.sub(it) ? `<small>${esc(sec.sub(it))}</small>` : "");
+    const rows = () => list.length ? list.map((it, i) => `
+      <div class="row ${i === selIndex ? "active" : ""}" data-i="${i}" ${sec.sortBy ? "" : 'draggable="true"'}>
+        ${sec.sortBy ? "" : `<span class="grip" title="끌어서 순서 바꾸기">&#x2807;</span>`}
+        <span class="t">${rowTitle(it)}</span>
+        ${sec.sortBy ? "" : `<button title="위로" data-act="up">&#9650;</button><button title="아래로" data-act="down">&#9660;</button>`}<button class="del" title="삭제" data-act="del">&#10005;</button>
+      </div>`).join("") : `<div class="empty">항목이 없습니다.</div>`;
+    el.innerHTML = `<div class="add"><button class="btn small primary" data-act="add">＋ 추가</button>
+        <span class="add-hint">${sec.sortBy ? "날짜가 최근인 것이 위로 자동 정렬됩니다" : "새 항목은 맨 위에 생깁니다. ⠿ 를 잡고 끌어서 순서를 바꿀 수 있습니다"}</span></div>
+      <div class="rows">${rows()}</div>`;
+    const rowsEl = $(".rows", el);
+    const refreshRows = () => { rowsEl.innerHTML = rows(); };
     el.onclick = (e) => {
       const b = e.target.closest("button"), row = e.target.closest(".row");
       const i = row ? +row.dataset.i : -1;
-      if (b && b.dataset.act === "add") { list.push(clone(sec.blank)); selIndex = list.length - 1; setDirty(true); renderList(); return; }
+      if (b && b.dataset.act === "add") { const it = clone(sec.blank); list.unshift(it); selIndex = 0; sortList(sec, list, it); setDirty(true); renderList(); return; }
       if (!row) return;
       if (b && b.dataset.act === "del") { if (confirm(`"${sec.title(list[i]) || "이 항목"}" 을(를) 삭제할까요?`)) { list.splice(i, 1); selIndex = Math.max(0, Math.min(selIndex, list.length - 1)); setDirty(true); renderList(); } return; }
       if (b && b.dataset.act === "up" && i > 0) { [list[i - 1], list[i]] = [list[i], list[i - 1]]; selIndex = i - 1; setDirty(true); renderList(); return; }
       if (b && b.dataset.act === "down" && i < list.length - 1) { [list[i + 1], list[i]] = [list[i], list[i + 1]]; selIndex = i + 1; setDirty(true); renderList(); return; }
       selIndex = i; renderList();
     };
+    // 끌어서 순서 바꾸기
+    let dragI = null;
+    el.ondragstart = (e) => { const row = e.target.closest(".row"); if (!row) return; dragI = +row.dataset.i; e.dataTransfer.effectAllowed = "move"; try { e.dataTransfer.setData("text/plain", String(dragI)); } catch (err) { } row.classList.add("dragging"); };
+    el.ondragover = (e) => { const row = e.target.closest(".row"); if (!row || dragI == null) return; e.preventDefault(); e.dataTransfer.dropEffect = "move"; el.querySelectorAll(".row.over").forEach((r) => r.classList.remove("over")); if (+row.dataset.i !== dragI) row.classList.add("over"); };
+    el.ondrop = (e) => { const row = e.target.closest(".row"); if (!row || dragI == null) return; e.preventDefault(); const to = +row.dataset.i; if (to !== dragI) { const [m] = list.splice(dragI, 1); list.splice(to, 0, m); selIndex = to; setDirty(true); } dragI = null; renderList(); };
+    el.ondragend = () => { dragI = null; el.querySelectorAll(".row").forEach((r) => r.classList.remove("over", "dragging")); };
     const f = $("#item-form");
     if (!list.length) { f.innerHTML = `<div class="form-empty">＋ 추가 버튼으로 항목을 만드세요.</div>`; return; }
     const it = list[selIndex];
     f.innerHTML = `<div class="form">${formHtml(sec.fields, it)}</div>`;
-    bindForm($(".form", f), sec.fields, it, () => {
-      const row = el.querySelector(`.row[data-i="${selIndex}"] .t`);
-      if (row) row.innerHTML = esc(sec.title(it) || "(제목 없음)") + (sec.sub && sec.sub(it) ? `<small>${esc(sec.sub(it))}</small>` : "");
+    bindForm($(".form", f), sec.fields, it, (k) => {
+      if (sec.sortBy && k === sec.sortBy) { sortList(sec, list, it); refreshRows(); return; }
+      const row = rowsEl.querySelector(`.row[data-i="${selIndex}"] .t`);
+      if (row) row.innerHTML = rowTitle(it);
     });
   }
 
@@ -520,7 +541,7 @@
         if (el.type === "text" && el.parentElement.parentElement.classList.contains("img-field")) {
           el.parentElement.parentElement.querySelector(".thumb").style.backgroundImage = `url('${el.value}')`;
         }
-        setDirty(true); onChange && onChange();
+        setDirty(true); onChange && onChange(k);
       });
     });
     root.querySelectorAll(".imgs-field").forEach((box) => renderImages(box, obj, box.dataset.imgs, onChange));

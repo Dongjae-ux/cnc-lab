@@ -234,8 +234,8 @@
       ${p.link ? `<a class="pdf-ico" href="${esc(p.link)}" target="_blank" rel="noopener" title="PDF / 링크">PDF</a>` : ""}
     </li>`;
   }
-  // 연도 최신순, 같은 연도면 나중에 등록한 것(배열 뒤쪽)부터
-  const sortedPubs = () => D.publications.map((p, i) => ({ ...p, _i: i })).sort((a, b) => (b.year - a.year) || (b._i - a._i));
+  // 연도가 최신인 것부터, 같은 연도면 관리자 목록에서 위에 있는 것부터
+  const sortedPubs = () => D.publications.map((p, i) => ({ ...p, _i: i })).sort((a, b) => (b.year - a.year) || (a._i - b._i));
 
   /* ---------- 메인 논문 카드 ---------- */
   const journalName = (p) => p.journal || String(p.venue || "").split(",")[0].trim() || pubLabel(p.type);
@@ -611,7 +611,7 @@
     let body;
     if (tab === "activity") {
       // 최신 날짜가 먼저. 원래 배열 순서(index)는 주소의 id 로 씀
-      const posts = D.activities.map((a, i) => ({ a, i })).sort((x, y) => String(y.a.date).localeCompare(String(x.a.date)) || (y.i - x.i));
+      const posts = D.activities.map((a, i) => ({ a, i })).sort((x, y) => String(y.a.date).localeCompare(String(x.a.date)) || (x.i - y.i));
       const id = qs.get("id");
       if (id != null && D.activities[+id]) {
         const a = D.activities[+id];
