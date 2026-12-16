@@ -12,7 +12,7 @@
 ```
 index.html          메인 (움직이는 상단 그림 + Research 슬라이드 + 숫자 패널·논문 카드 3개 + 공지)
 introduction.html   연구실 소개 (인사말 / Vision / History)
-member.html         Researcher(Professor 줄 + Researcher 줄, 한 줄 4명 카드, 클릭 시 상세) / Alumni
+member.html         Researcher(Professor 줄 + Researcher 줄, 한 줄 4명 카드, 클릭 시 상세: Profile·Interests·Academic Activities·Research Activities·Publications·Patents. 한 줄에 주소를 적거나 [글자](주소) 로 쓰면 링크, 논문 제목이 Publication 목록과 같으면 자동 연결) / Alumni
 admin.html          로그인 후 내용 편집 (data/admin-config.js 에 계정)
 research.html       연구 분야 4개
 publication.html    논문·특허·저서 (Paper/Conference/Patents/Books 탭. 요약 화면은 국내·해외 최근 5건씩, ?region=dom|int 로 전체 목록 + 연도·키워드 검색)
