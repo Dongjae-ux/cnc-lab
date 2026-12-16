@@ -10,9 +10,9 @@
 ## 폴더 구성
 
 ```
-index.html          메인 (움직이는 상단 그림 + About Us + Research 슬라이드 + 최근 논문 + 공지)
+index.html          메인 (움직이는 상단 그림 + Research 슬라이드 + 숫자 패널·논문 카드 3개 + 공지)
 introduction.html   연구실 소개 (인사말 / Vision / History)
-member.html         Researcher(교수·박사·석사·학부 줄별 5명 카드, 클릭 시 상세) / Alumni
+member.html         Researcher(Professor 줄 + Researcher 줄, 한 줄 4명 카드, 클릭 시 상세) / Alumni
 admin.html          로그인 후 내용 편집 (data/admin-config.js 에 계정)
 research.html       연구 분야 4개
 publication.html    논문·특허·저서 (7개 분류, 연도·키워드 검색)
@@ -69,7 +69,7 @@ assets/album/       앨범 사진을 넣는 곳
 
 ### 멤버 추가
 
-`members.researchers` 배열에 아래 블록을 복사해 붙여넣습니다. `role` 에 따라 줄(Professor / Ph.D. / M.S. / Undergraduate)이 정해지고, 한 줄에 5명씩 자동으로 배치됩니다.
+`members.researchers` 배열에 아래 블록을 복사해 붙여넣습니다. `role` 이 professor 이면 Professor 줄, 나머지는 모두 Researcher 줄에 한 줄 4명씩 자동으로 배치됩니다(`role` 은 개인 페이지의 직함에 쓰임).
 
 ```js
 {

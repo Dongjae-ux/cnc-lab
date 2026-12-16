@@ -18,22 +18,6 @@ window.SITE_DATA = {
     "heroSmall": "Welcome to",
     "heroTitle": "C&C Laboratory",
     "heroText": "C&C Laboratory is an environmental engineering research group working on carbon-negative biotechnology and circular resource systems. Our current research covers gas fermentation of CO₂ and H₂ into ethanol, hydrothermal liquefaction of microalgae into biocrude, anaerobic digestion of organic waste, and ESG management for sustainable industry.",
-    "aboutTitle": "About Us",
-    "aboutText": "C&C 연구실은 환경공학과 소속 연구실로, 이산화탄소와 수소를 미생물에 공급하여 에탄올을 생산하는 가스 발효 공정, 수열액화(HTL) 공정을 통한 미세조류 기반 바이오크루드 생산, 유기성 폐기물의 혐기성 소화, 그리고 기업의 ESG 경영 전략을 중심으로 탄소중립과 자원순환을 위한 연구를 수행하고 있습니다.",
-    "quickLinks": [
-      {
-        "label": "연구실 소개",
-        "href": "introduction.html"
-      },
-      {
-        "label": "구성원 소개",
-        "href": "member.html?tab=researcher"
-      },
-      {
-        "label": "연구 분야",
-        "href": "research.html"
-      }
-    ],
     "slideInterval": 5,
     "slides": [
       {
@@ -62,10 +46,27 @@ window.SITE_DATA = {
         "href": "research.html#gas-fermentation"
       }
     ],
-    "recentPapersTitle": "최근 논문",
-    "recentPapersCount": 4,
+    "recentPapersTitle": "Publications",
+    "recentPapersCount": 3,
     "noticeTitle": "공지사항",
-    "noticeCount": 3
+    "noticeCount": 3,
+    "stats": [
+      {
+        "label": "Ongoing Projects",
+        "value": "",
+        "icon": "project"
+      },
+      {
+        "label": "Publications",
+        "value": "",
+        "icon": "pub"
+      },
+      {
+        "label": "Research Members",
+        "value": "",
+        "icon": "member"
+      }
+    ]
   },
   "introduction": {
     "greeting": {
@@ -402,7 +403,9 @@ window.SITE_DATA = {
       "title": "Enhanced ethanol productivity from CO₂ and H₂ using an immobilized acetogen bioreactor",
       "authors": "Y. Kim, H. Lee, G. Hong",
       "venue": "Bioresource Technology, vol. 400, 130000",
-      "link": ""
+      "link": "",
+      "journal": "",
+      "image": ""
     },
     {
       "type": "int_journal",
@@ -410,7 +413,9 @@ window.SITE_DATA = {
       "title": "Hydrothermal liquefaction of Chlorella vulgaris: effect of temperature and catalyst on biocrude yield",
       "authors": "H. Lee, S. Park, G. Hong",
       "venue": "Energy Conversion and Management, vol. 320, 118000",
-      "link": ""
+      "link": "",
+      "journal": "",
+      "image": ""
     },
     {
       "type": "int_journal",
@@ -418,7 +423,9 @@ window.SITE_DATA = {
       "title": "Co-digestion of food waste and sewage sludge: microbial community shifts and methane yield",
       "authors": "S. Park, Y. Kim, G. Hong",
       "venue": "Waste Management, vol. 190, pp. 1-10",
-      "link": ""
+      "link": "",
+      "journal": "",
+      "image": ""
     },
     {
       "type": "dom_journal",
@@ -426,7 +433,9 @@ window.SITE_DATA = {
       "title": "미세조류 수열액화 수상의 영양염 회수 및 재순환 배양 특성",
       "authors": "이환경, 박순환, 홍길동",
       "venue": "대한환경공학회지, 47권 3호, pp. 100-110",
-      "link": ""
+      "link": "",
+      "journal": "",
+      "image": ""
     },
     {
       "type": "int_conf",
@@ -434,7 +443,9 @@ window.SITE_DATA = {
       "title": "Life-cycle assessment of a CO₂-to-ethanol gas fermentation process",
       "authors": "B. Choi, G. Hong",
       "venue": "IWA World Water Congress & Exhibition, Toronto, Canada",
-      "link": ""
+      "link": "",
+      "journal": "",
+      "image": ""
     },
     {
       "type": "dom_conf",
@@ -442,7 +453,9 @@ window.SITE_DATA = {
       "title": "혐기성 소화조 전처리 방법에 따른 바이오가스 생산 특성",
       "authors": "박순환, 홍길동",
       "venue": "대한환경공학회 추계학술대회",
-      "link": ""
+      "link": "",
+      "journal": "",
+      "image": ""
     },
     {
       "type": "patent",
@@ -450,7 +463,9 @@ window.SITE_DATA = {
       "title": "이산화탄소 및 수소를 이용한 에탄올 생산용 생물반응기",
       "authors": "홍길동, 김연구",
       "venue": "대한민국 특허 제10-0000000호",
-      "link": ""
+      "link": "",
+      "journal": "",
+      "image": ""
     },
     {
       "type": "report",
@@ -458,7 +473,9 @@ window.SITE_DATA = {
       "title": "미세조류 수열액화 기반 바이오크루드 생산 공정 개발 최종보고서",
       "authors": "홍길동 외",
       "venue": "한국연구재단",
-      "link": ""
+      "link": "",
+      "journal": "",
+      "image": ""
     },
     {
       "type": "book",
@@ -466,7 +483,9 @@ window.SITE_DATA = {
       "title": "환경공학을 위한 ESG 경영 입문",
       "authors": "홍길동",
       "venue": "OO출판사",
-      "link": ""
+      "link": "",
+      "journal": "",
+      "image": ""
     }
   ],
   "projects": [

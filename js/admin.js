@@ -85,15 +85,17 @@
       { k: "logo", l: "연구실 로고", t: "image" }, { k: "logo2", l: "대학 로고 (비우면 표시 안 함)", t: "image" }, { k: "logo2Alt", l: "대학 로고 설명(alt)" },
       { k: "siteTitle", l: "브라우저 탭 제목" }, { k: "copyright", l: "저작권 문구" },
     ] },
-    { id: "home", label: "메인 화면 문구", path: "home", kind: "object", desc: "첫 화면의 인사말과 About Us", fields: [
+    { id: "home", label: "메인 화면 문구", path: "home", kind: "object", desc: "첫 화면의 인사말과 각 구역 제목", fields: [
       { k: "heroSmall", l: "상단 작은 글씨" }, { k: "heroTitle", l: "상단 큰 제목" }, { k: "heroText", l: "상단 소개문", t: "textarea" },
-      { k: "aboutTitle", l: "About 제목" }, { k: "aboutText", l: "About 본문", t: "textarea", cls: "tall" },
-      { k: "recentPapersTitle", l: "최근 논문 제목" }, { k: "recentPapersCount", l: "최근 논문 개수", t: "number" },
-      { k: "noticeTitle", l: "공지 제목" }, { k: "noticeCount", l: "공지 개수", t: "number" },
+      { k: "recentPapersTitle", l: "논문 카드 구역 제목", half: true }, { k: "recentPapersCount", l: "논문 카드 개수 (기본 3)", t: "number", half: true },
+      { k: "noticeTitle", l: "공지 제목", half: true }, { k: "noticeCount", l: "공지 개수", t: "number", half: true },
       { k: "slideInterval", l: "Research 슬라이드 넘어가는 간격(초)", t: "number" },
     ] },
-    { id: "quickLinks", label: "메인 바로가기 버튼", path: "home.quickLinks", kind: "list", title: (i) => i.label, blank: { label: "", href: "" }, fields: [
-      { k: "label", l: "버튼 글자" }, { k: "href", l: "링크", hint: "예: member.html?tab=researcher" },
+    { id: "stats", label: "메인 숫자 패널", path: "home.stats", kind: "list", title: (i) => i.label, sub: (i) => (i.value === "" || i.value == null) ? "자동" : String(i.value),
+      desc: "논문 카드 왼쪽의 숫자 패널입니다. 숫자를 비우면 사이트 내용에서 자동으로 셉니다(진행중 프로젝트 수 / 논문·특허·저서 전체 수 / 구성원 수). 직접 적으면 그 값이 보입니다.",
+      blank: { label: "", value: "", icon: "pub" }, fields: [
+      { k: "label", l: "이름 (영문 권장)", half: true }, { k: "value", l: "숫자 (비우면 자동)", half: true },
+      { k: "icon", l: "아이콘", t: "select", opts: [["project", "과제 (클립보드)"], ["pub", "논문 (트로피)"], ["member", "구성원 (책)"]] },
     ] },
     { id: "slides", label: "메인 Research 슬라이드", path: "home.slides", kind: "list", title: (i) => i.title || i.image, desc: "메인 Research Areas 에 자동으로 넘어가는 그림입니다. 16:9 비율 그림을 권장합니다. 넘어가는 시간은 '메인 화면 문구'의 슬라이드 간격에서 바꿉니다.",
       blank: { image: "", title: "", href: "research.html" }, fields: [
@@ -115,7 +117,7 @@
     ] },
     { group: "멤버" },
     { id: "researchers", label: "구성원 (Researcher)", path: "members.researchers", kind: "list",
-      desc: "교수·박사·석사·학부연구생을 모두 여기서 관리합니다. 홈페이지에서는 '구분'에 따라 줄이 나뉘고 한 줄에 5명씩 표시됩니다. 같은 구분 안의 순서는 ▲▼ 로 바꿉니다.",
+      desc: "교수·박사·석사·학부연구생을 모두 여기서 관리합니다. 홈페이지에서는 '구분'이 교수이면 Professor 줄에, 나머지는 모두 Researcher 줄에 한 줄 4명씩 표시됩니다. '구분'은 개인 페이지의 직함에만 쓰입니다. 순서는 ▲▼ 로 바꿉니다.",
       title: (i) => i.nameKo, sub: (i) => (ROLE_OPTS.find((r) => r[0] === i.role) || [])[1],
       blank: { nameKo: "", nameEn: "", role: "ms", title: "", photo: "", email: "", phone: "", office: "", since: "", topic: "", profile: [], interests: [], activities: [], research: [] }, fields: [
       { k: "nameKo", l: "이름(국문)", half: true }, { k: "nameEn", l: "이름(영문)", half: true },
@@ -148,10 +150,13 @@
     ] },
     { group: "성과" },
     { id: "publications", label: "논문·특허·저서", path: "publications", kind: "list", title: (i) => i.title, sub: (i) => i.year,
-      blank: { type: "int_journal", year: new Date().getFullYear(), title: "", authors: "", venue: "", link: "" }, fields: [
+      desc: "연도가 최신인 논문 3개(같은 연도면 나중에 등록한 것부터)가 메인 화면에 카드로 자동 표시됩니다. 카드를 누르면 '원문 링크'로 이동합니다.",
+      blank: { type: "int_journal", year: new Date().getFullYear(), title: "", authors: "", venue: "", journal: "", image: "", link: "" }, fields: [
       { k: "type", l: "분류", t: "select", opts: PUB_OPTS, half: true }, { k: "year", l: "연도", t: "number", half: true },
       { k: "title", l: "제목" }, { k: "authors", l: "저자" }, { k: "venue", l: "학술지/학회, 권, 쪽" },
-      { k: "link", l: "PDF 또는 링크", hint: "예: assets/papers/2026-paper.pdf 또는 https://doi.org/..." },
+      { k: "journal", l: "학술지 짧은 이름 (메인 카드 위쪽에 '학술지 (연도)' 로 표시, 비우면 위 항목의 쉼표 앞부분)" },
+      { k: "link", l: "원문 링크 (DOI 등) 또는 PDF 경로", hint: "예: https://doi.org/10.1016/... 또는 assets/papers/2026-paper.pdf — 메인 카드와 PDF 버튼이 이 주소로 연결됩니다" },
+      { k: "image", l: "메인 카드 그림 (graphical abstract)", t: "image" },
     ] },
     { id: "projects", label: "프로젝트", path: "projects", kind: "list", title: (i) => i.title, sub: (i) => (STATUS_OPTS.find((r) => r[0] === i.status) || [])[1],
       blank: { status: "current", title: "", members: "", funder: "", period: "" }, fields: [
@@ -244,6 +249,8 @@
     d.members.alumni = d.members.alumni || [];
     d.introduction = d.introduction || { greeting: {}, vision: { values: [] }, history: [] };
     d.home = d.home || {}; d.home.slides = d.home.slides || [];
+    delete d.home.aboutTitle; delete d.home.aboutText; delete d.home.quickLinks;
+    if (!d.home.stats) d.home.stats = [{ label: "Ongoing Projects", value: "", icon: "project" }, { label: "Publications", value: "", icon: "pub" }, { label: "Research Members", value: "", icon: "member" }];
     return d;
   }
 

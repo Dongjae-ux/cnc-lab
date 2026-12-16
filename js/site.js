@@ -218,7 +218,51 @@
       ${p.link ? `<a class="pdf-ico" href="${esc(p.link)}" target="_blank" rel="noopener" title="PDF / 링크">PDF</a>` : ""}
     </li>`;
   }
-  const sortedPubs = () => D.publications.map((p, i) => ({ ...p, _i: i })).sort((a, b) => (b.year - a.year));
+  // 연도 최신순, 같은 연도면 나중에 등록한 것(배열 뒤쪽)부터
+  const sortedPubs = () => D.publications.map((p, i) => ({ ...p, _i: i })).sort((a, b) => (b.year - a.year) || (b._i - a._i));
+
+  /* ---------- 메인 논문 카드 ---------- */
+  const journalName = (p) => p.journal || String(p.venue || "").split(",")[0].trim() || pubLabel(p.type);
+  function pubCard(p) {
+    const j = journalName(p);
+    const href = p.link || pubHref(p);
+    const ext = p.link && /^https?:/i.test(p.link);
+    const fig = p.image
+      ? `<img src="${esc(p.image)}" alt="" loading="lazy">`
+      : `<div class="fig-placeholder"><span>${esc(j)}</span></div>`;
+    return `<a class="pub-card" href="${esc(href)}" ${ext ? 'target="_blank" rel="noopener"' : ""} title="${esc(p.title)}">
+      <div class="head">${esc(j)} (${esc(p.year)})</div>
+      <div class="fig">${fig}</div>
+      <div class="body">
+        <h3>${esc(p.title)}</h3>
+        <div class="authors">${esc(p.authors)}</div>
+        <div class="journal">${esc(j)}</div>
+      </div>
+    </a>`;
+  }
+
+  /* ---------- 메인 숫자 패널 (값을 비우면 자동 계산) ---------- */
+  const STAT_ICONS = {
+    project: `<svg viewBox="0 0 64 64" fill="none" stroke="url(#sg)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="10" width="40" height="48" rx="5"/><rect x="24" y="5" width="16" height="9" rx="2" fill="#fff"/><path d="M20 25h16M20 34h12M20 43h8"/><circle cx="42" cy="44" r="9" fill="#fff"/><path d="M38 44l3 3 5-6"/></svg>`,
+    pub: `<svg viewBox="0 0 64 64" fill="none" stroke="url(#sg)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10h24v14a12 12 0 0 1-24 0z"/><path d="M20 14h-7a7 7 0 0 0 7 11M44 14h7a7 7 0 0 1-7 11"/><path d="M32 36v8M24 50h16M26 44h12v6H26z"/><path d="M32 16l2 4 4 .5-3 3 .8 4-3.8-2-3.8 2 .8-4-3-3 4-.5z" fill="url(#sg)" stroke="none"/><path d="M12 40c-2 6 0 12 4 14M52 40c2 6 0 12-4 14"/></svg>`,
+    member: `<svg viewBox="0 0 64 64" fill="none" stroke="url(#sg)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 16c-6-5-14-5-22-3v36c8-2 16-2 22 3 6-5 14-5 22-3V13c-8-2-16-2-22 3z"/><path d="M32 16v36"/><path d="M15 24c4-1 8-1 12 1M15 32c4-1 8-1 12 1M37 24c4-1 8-1 12 1M37 32c4-1 8-1 12 1"/></svg>`,
+  };
+  function statPanel(stats) {
+    if (!stats || !stats.length) return "";
+    const auto = {
+      project: (D.projects || []).filter((p) => p.status === "current").length,
+      pub: (D.publications || []).length,
+      member: ((D.members || {}).researchers || []).length,
+    };
+    return `<div class="stat-panel">
+      <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f7a3a"/><stop offset="1" stop-color="#2fb3a3"/></linearGradient></defs></svg>
+      ${stats.map((s) => `<div class="stat">
+        <div class="ico">${STAT_ICONS[s.icon] || STAT_ICONS.pub}</div>
+        <div class="num">${esc(s.value !== "" && s.value != null ? s.value : (auto[s.icon] != null ? auto[s.icon] : ""))}</div>
+        <div class="lbl">${esc(s.label)}</div>
+      </div>`).join("")}
+    </div>`;
+  }
 
   function noticeItem(n) {
     const body = n.link ? "" : `<div class="body">${esc(n.content)}</div>`;
@@ -254,14 +298,6 @@
         </div>
       </section>
 
-      <section class="section"><div class="container">
-        <h2 class="section-title">${esc(H.aboutTitle)}</h2>
-        <p class="about-text">${esc(H.aboutText)}</p>
-        <div class="btn-row">
-          ${(H.quickLinks || []).map((q) => `<a class="btn-dark" href="${esc(q.href)}">${esc(q.label)} <span class="arrow">&rarr;</span></a>`).join("")}
-        </div>
-      </div></section>
-
       <section class="section research-strip"><div class="container">
         <h2 class="section-title">Research Areas</h2>
         ${(H.slides && H.slides.length) ? `
@@ -284,9 +320,11 @@
       </div></section>
 
       <section class="section"><div class="container">
-        <h2 class="section-title">${esc(H.recentPapersTitle)}</h2>
-        <ul class="pub-list">${sortedPubs().slice(0, H.recentPapersCount || 4).map((p) => pubItem(p, { linkToPage: true })).join("")}</ul>
-        <a class="more-link" href="publication.html">전체 논문 보기 &rarr;</a>
+        <div class="section-head"><h2 class="section-title">${esc(H.recentPapersTitle || "Publications")}</h2><a class="more-link" href="publication.html">+ more</a></div>
+        <div class="pub-cards">
+          ${statPanel(H.stats)}
+          ${sortedPubs().slice(0, H.recentPapersCount || 3).map(pubCard).join("")}
+        </div>
       </div></section>
 
       <section class="section" style="padding-top:0"><div class="container">
@@ -401,9 +439,13 @@
           </div>
         </div>`;
     } else if (tab === "researcher") {
-      /* ---- 구분별 5열 그리드 ---- */
-      const rows = ROLES.map((g) => {
-        const list = M.researchers.map((p, i) => ({ p, i })).filter((x) => x.p.role === g.id);
+      /* ---- Professor 줄 → Researcher 줄 (교수 외 전원), 한 줄 4명 ---- */
+      const groups = [
+        { label: "Professor", match: (r) => r === "professor" },
+        { label: "Researcher", match: (r) => r !== "professor" },
+      ];
+      const rows = groups.map((g) => {
+        const list = M.researchers.map((p, i) => ({ p, i })).filter((x) => g.match(x.p.role));
         if (!list.length) return "";
         return `<h3 class="sub-heading role-heading">${g.label}<small>${list.length}</small></h3>
           <div class="people-grid">${list.map(({ p, i }) => `
