@@ -1,4 +1,4 @@
-/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 16. 오후 3:24:23 GitHub에 올림)
+/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 16. 오후 4:10:54 GitHub에 올림)
    직접 고치는 방법은 README.md 참고. */
 window.SITE_DATA = {
   "lab": {
@@ -607,16 +607,76 @@ window.SITE_DATA = {
       "link": ""
     },
     {
-      "date": "2026-11-20",
-      "title": "2027학년도 전기 대학원 신입생(석·박사) 모집",
-      "content": "가스 발효, 수열액화, 혐기성 소화, ESG 분야에 관심 있는 대학원생을 모집합니다. 관심 있는 학생은 이메일로 이력서와 함께 연락 바랍니다.",
-      "link": ""
+      "date": "2023-01-26",
+      "title": "수원시, '탄소중립 그린도시 조성사업 총괄계획단(MP)' 위촉",
+      "content": "수원시 탄소중립 그린도시 조성사업 총괄계획단 위촉 소식.\n장순웅 경기대 교수가 자원순환 분야 위원으로 위촉된 사실과 총괄계획단의 사업 조정·자문 역할을 소개.",
+      "link": "https://www.suwon.go.kr/web/board/BD_board.view.do?bbsCd=1043&seq=20230220174554977"
     },
     {
-      "date": "2026-10-05",
-      "title": "2026 대한환경공학회 추계학술대회 우수논문상 수상",
-      "content": "박순환 학생이 추계학술대회에서 우수논문상을 수상하였습니다. 축하합니다!",
-      "link": ""
+      "date": "2023-01-26",
+      "title": "수원시, 서수원권 '탄소중립 그린도시' 조성 닻 올려",
+      "content": "서수원권 탄소중립 그린도시 조성사업의 총괄계획단 위촉을 보도.\n장순웅 경기대 교수가 자원순환 분야 위원으로 위촉되어 실행계획 수립부터 실시설계·시공·준공까지 조정·자문에 참여한다고 소개.",
+      "link": "https://news.suwon.go.kr/?mode=blog&p=71&page=22&reqIdx=202301261627582069&viewMode=view"
+    },
+    {
+      "date": "2023-01-26",
+      "title": "'탄소중립 그린도시 조성사업 총괄계획단(MP)'위촉",
+      "content": "수원시 탄소중립 그린도시 조성사업 총괄계획단 위촉을 보도.\n장순웅 경기대 교수가 자원순환 분야 위원으로 위촉되어 사업 전 과정의 조정·자문을 담당한다고 소개.",
+      "link": "https://www.edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02833926635481656"
+    },
+    {
+      "date": "2023-01-27",
+      "title": "[수원시] '탄소중립 그린도시 조성사업 총괄계획단' 위촉",
+      "content": "수원시 탄소중립 그린도시 조성사업 총괄계획단 위촉 소식.\n장순웅 경기대 교수가 자원순환 분야 위원으로 위촉되어 사업 실행계획·실시설계·시공 및 준공 과정의 조정·자문에 참여한다고 보도.",
+      "link": "https://biz.heraldcorp.com/article/3049114"
+    },
+    {
+      "date": "2023-02-07",
+      "title": "수원시, 2023년도 제1회 통합물관리위원회 개최",
+      "content": "장순웅 교수가 제5기 수원시 통합물관리위원회 부위원장으로 회의를 주재하고, 2023년 물관리 실천계획 및 정책 현안을 자문한 내용을 보도.",
+      "link": "https://www.waterindustry.co.kr/domestic/domestic01.php?code=domestic01&idx=123515&ptype=view"
+    },
+    {
+      "date": "2023-02-07",
+      "title": "“건강한 물순환도시 만든다”...수원시, 제1회 통합물관리위원회 개최",
+      "content": "장순웅 교수가 수원시 통합물관리위원회 부위원장으로서 2023년 통합물관리 실천계획과 물관리 정책 현안 자문 회의를 주재한 내용을 보도.",
+      "link": "https://m.news.nate.com/view/20230207n32415"
+    },
+    {
+      "date": "2023-02-07",
+      "title": "수원시, 2023년도 제1회 통합물관리위원회 개최",
+      "content": "장순웅 교수가 제5기 수원시 통합물관리위원회 부위원장으로 회의를 주재. 2023년 통합물관리 실천계획과 물관리 정책 현안을 자문했으며, 물 재이용·지하수 수질검사·호소 수질개선·하수처리수 재이용 등이 논의됨.",
+      "link": "https://www.ilyo.co.kr/?ac=article_view&entry_id=446352"
+    },
+    {
+      "date": "2023-09-07",
+      "title": "이재준 수원시장, \"모든 부서가 ‘탄소중립 그린도시’ 조성에 합심해야!\"",
+      "content": "수원시 탄소중립 그린도시 사업 시행계획 중간보고회를 보도. 본문에서 장순웅 경기대 교수가 자원순환 분야 총괄계획단 위원으로 2023년 1월 위촉된 사실을 언급.",
+      "link": "https://www.suwon.go.kr/web/board/BD_board.view.do?bbsCd=1043&seq=20230207100042309"
+    },
+    {
+      "date": "2023-09-07",
+      "title": "이재준 수원시장, \"모든 부서가 '탄소중립 그린도시' 조성에 힘 모아야\"",
+      "content": "수원시 탄소중립 그린도시 사업 시행계획 중간보고회를 보도. 본문 후반부에서 장순웅 경기대 교수가 2023년 1월 자원순환 분야 총괄계획단 위원으로 위촉된 사실을 재언급.",
+      "link": "https://www.ajunews.com/view/20230907164054025"
+    },
+    {
+      "date": "2024-07-22",
+      "title": "[인사] 경기대학교",
+      "content": "경기대학교 보직 인사를 보도. 장순웅 교수가 창의공과대학장으로 임명된 내용을 수록.",
+      "link": "https://www.kyeonggi.com/article/20240722580071"
+    },
+    {
+      "date": "2024-12-03",
+      "title": "Visiting Profesor: Balasubramani Ravindran, Ph.D-Department of Environmental Energy and Engineering, Kyonggi University, Suwon-Si, South Korea",
+      "content": "경기대학교 라빈드란 교수가 방문교수로 초청되어 발효 관련 강의를 진행하고, UNY와 경기대학교 간 학술협력 MoA 및 IA 체결·공동연구·공동논문·장학 협력 가능성을 논의한 내용을 게시.",
+      "link": "https://bk21foureree.hanyang.ac.kr/front/support/view?id=347&page=5"
+    },
+    {
+      "date": "2026-12-16",
+      "title": "[세미나] 환경산업과 RE100",
+      "content": "2024년 7월 5일 진행된 세미나의 후기 게시. 정우진 교수가 '퇴비화 공정 통합관리를 위한 신규 퇴비 부숙 모니터링 시스템 연구'를 주제로 강연하고, 온도·습도·pH 등 공정 핵심인자 모니터링과 자동화 데이터 분석을 통한 부숙도 평가 및 공정관리 방안을 소개.",
+      "link": "https://bk21foureree.hanyang.ac.kr/front/support/view?id=347&page=5"
     }
   ],
   "information": {
@@ -648,7 +708,7 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-16T06:24:23.550Z",
+  "updatedAt": "2026-12-16T07:10:54.310Z",
   "activities": [
     {
       "date": "2026-12-16",
