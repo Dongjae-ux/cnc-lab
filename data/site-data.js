@@ -1,4 +1,4 @@
-/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 16. 오전 10:59:42 GitHub에 올림)
+/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 16. 오전 11:01:51 GitHub에 올림)
    직접 고치는 방법은 README.md 참고. */
 window.SITE_DATA = {
   "lab": {
@@ -274,14 +274,16 @@ window.SITE_DATA = {
         "office": "-"
       },
       {
-        "nameKo": "이환경",
-        "nameEn": "Hwan-gyeong Lee",
+        "nameKo": "차재훈",
+        "nameEn": "Jaehun Cha",
         "role": "phd",
-        "photo": "",
-        "email": "student2@university.ac.kr",
-        "phone": "031-000-0001",
-        "since": "Since Autumn 2023",
-        "topic": "미세조류 수열액화 바이오크루드"
+        "photo": "assets/uploads/mxphiqz1-0.jpg",
+        "email": "kguerl04@naver.com",
+        "phone": "010-3540-1896",
+        "since": "Since 2025",
+        "topic": "Membrane separation",
+        "title": "박사과정",
+        "office": "R312"
       },
       {
         "nameKo": "",
