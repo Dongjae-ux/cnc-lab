@@ -1,4 +1,4 @@
-/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 16. 오전 10:14:19 GitHub에 올림)
+/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 16. 오전 10:18:44 GitHub에 올림)
    직접 고치는 방법은 README.md 참고. */
 window.SITE_DATA = {
   "lab": {
@@ -230,25 +230,25 @@ window.SITE_DATA = {
         ]
       },
       {
-        "nameKo": "최교수",
-        "nameEn": "Kyo-su Choi",
+        "nameKo": "조석균",
+        "nameEn": "Bird Rock Bacteria",
         "role": "professor",
         "title": "교수 / Professor",
-        "photo": "",
-        "email": "professor5@university.ac.kr",
-        "phone": "",
-        "office": "",
+        "photo": "assets/uploads/mxpfzaas-0.png",
+        "email": "-",
+        "phone": "-",
+        "office": "-",
         "profile": [
-          "**2014** Ph.D., Microbiology, OO University",
-          "**2018 - Present** Professor, Kyonggi University"
+          "-"
         ],
         "interests": [
-          "Acetogen physiology",
-          "Microbial community analysis"
+          "-"
         ],
         "activities": [
-          "**2018 - Present** Member, Korean Society of Microbiology"
-        ]
+          "-"
+        ],
+        "since": "-",
+        "topic": "-"
       },
       {
         "nameKo": "김연구",
