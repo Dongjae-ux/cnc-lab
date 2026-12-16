@@ -1,4 +1,4 @@
-/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 16. 오후 4:31:49 GitHub에 올림)
+/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 16. 오후 4:37:02 GitHub에 올림)
    직접 고치는 방법은 README.md 참고. */
 window.SITE_DATA = {
   "lab": {
@@ -8983,12 +8983,6 @@ window.SITE_DATA = {
       "link": "https://mobile.newsis.com/view_amp.html?ar_id=NISX20261106_0003858531"
     },
     {
-      "date": "2026-09-08",
-      "title": "HMP Pascasarjana Fapet UGM Perkuat Kompetensi Publikasi Ilmiah melalui Workshop High-Impact Journals",
-      "content": "인도네시아 가자마다대학교 축산학부 대학원생 대상 워크숍(8월 31일)에 라빈드란 교수가 연사로 초청됐다. 국제학술지 투고를 위한 연구 주제 선정, 논문 구성, 신규성 및 심사 대응 전략을 설명했다.",
-      "link": "https://pasca.fapet.ugm.ac.id/2026/09/08/hmp-pascasarjana-fapet-ugm-perkuat-kompetensi-publikasi-ilmiah-melalui-workshop-high-impact-journals/"
-    },
-    {
       "date": "2026-08-26",
       "title": "[세미나]미세조류에서 연료료: HTL 조건이 바이오크루드의 품질과 조성을 어떻게 변화시키는가",
       "content": "정우진 교수는 6월 26일 한양대학교에서 미세조류 수열액화(HTL) 공정조건이 바이오크루드의 수율과 품질·조성에 미치는 영향을 설명했다. 연료 품질 개선과 후속 정제공정 연계 가능성을 소개했다.",
@@ -9005,12 +8999,6 @@ window.SITE_DATA = {
       "title": "수원특례시·경기대학교, '지구로운 캠퍼스 조성 추진단' 위촉",
       "content": "수원시와 경기대학교가 학생 41명을 지구로운 캠퍼스 조성 추진단으로 위촉했다. 장순웅 창의공과대학장이 참석했으며 추진단은 탄소중립 실천과 친환경 교육·체험 등을 추진한다.",
       "link": "https://www.dailian.co.kr/news/view/1657171/%EC%88%98%EC%9B%90%ED%8A%B9%EB%A1%80%EC%8B%9C%EA%B2%BD%EA%B8%B0%EB%8C%80%ED%95%99%EA%B5%90-%EC%A7%80%EA%B5%AC%EB%A1%9C%EC%9A%B4-%EC%BA%A0%ED%8D%BC%EC%8A%A4-2026"
-    },
-    {
-      "date": "2026-04-17",
-      "title": "FPIK UNDIP Hosts Dr. B. Ravindran in Guest Lecture: Discussing Microplastic Risks and Scientific Writing Strategies",
-      "content": "라빈드란 교수는 인도네시아 디포네고로대학교에서 해산물 내 미세플라스틱 검출 및 잠재적 인체 위해성을 주제로 초청 강연을 진행했다. 논문 작성 전략도 설명했으며, 게시일은 2026년 4월 17일이나 본문상 강연일은 2024년 4월 16일로 기재되어 있다.",
-      "link": "https://fpik.undip.ac.id/en/2026/04/17/fpik-undip-hosts-dr-b-ravindran-in-guest-lecture-discussing-microplastic-risks-and-scientific-writing-strategies/"
     },
     {
       "date": "2025-11-17",
@@ -9031,12 +9019,6 @@ window.SITE_DATA = {
       "link": "https://www.dailian.co.kr/news/view/1489307/%EC%88%98%EC%9B%90%ED%8A%B9%EB%A1%80%EC%8B%9C-%EA%B2%BD%EA%B8%B0%EB%8C%80-%EC%A7%80%EA%B5%AC%EB%A1%9C%EC%9A%B4-%EC%BA%A0%ED%8D%BC%EC%8A%A4-%EC%A1%B0-2025"
     },
     {
-      "date": "2024-12-03",
-      "title": "Visiting Profesor: Balasubramani Ravindran, Ph.D-Department of Environmental Energy and Engineering, Kyonggi University, Suwon-Si, South Korea",
-      "content": "라빈드란 교수가 족자카르타 국립대학교(UNY)에서 발효 관련 강의를 진행하고 공동연구 및 학술협력 가능성을 논의했다. 대학 간 협력 협약 체결이 이어졌으며 실제 방문일은 2024년 4월 19일이다.",
-      "link": "https://kimia.fmipa.uny.ac.id/en/node/1710"
-    },
-    {
       "date": "2024-08-28",
       "title": "[세미나] 환경산업과 RE100",
       "content": "정우진 교수는 7월 5일 한양대학교 세미나에서 퇴비화 공정의 부숙 모니터링 시스템을 소개했다. 온도·습도·pH 등 핵심 인자의 자동 수집과 분석을 통한 부숙도 평가 및 공정 최적화 방안을 설명했다.",
@@ -9049,22 +9031,10 @@ window.SITE_DATA = {
       "link": "https://www.kyeonggi.com/article/20240722580071"
     },
     {
-      "date": "2024-01-17",
-      "title": "Mitigasi Emisi Gas Rumah Kaca, Topik Kuliah Umum di Program Studi Ilmu Lingkungan Undip",
-      "content": "디포네고로대학교 환경과학 대학원 초청 강연에서 라빈드란 교수는 통합 폐기물 관리 전략을 통한 온실가스 감축과 영양분 보존을 설명했다. 연구논문 작성 방법도 함께 소개했다.",
-      "link": "https://dil.pasca.undip.ac.id/mitigasi-emisi-gas-rumah-kaca-topik-kuliah-umum-di-program-studi-ilmu-lingkungan-undip/"
-    },
-    {
       "date": "2023-09-07",
       "title": "이재준 수원시장, \"모든 부서가 '탄소중립 그린도시' 조성에 힘 모아야\"",
       "content": "수원시의 탄소중립 그린도시 사업 시행계획 중간보고회와 부서 간 협력 방안을 보도했다. 장순웅 교수가 자원순환 분야 총괄계획단 위원으로 위촉된 사실을 함께 언급했다.",
       "link": "https://www.ajunews.com/view/20230907164054025"
-    },
-    {
-      "date": "2023-06-10",
-      "title": "Bài báo quốc tế bị gỡ, tác giả Việt Nam nói gì?",
-      "content": "베트남 매체가 2018년 공동연구 논문의 철회 경위와 교신저자의 설명을 보도했다. 응웬띤득 교수는 공동저자 명단에 포함됐으며, 기사는 교수 개인의 책임을 별도로 판정한 내용은 아니다.",
-      "link": "https://tuoitre.vn/bai-bao-quoc-te-bi-go-tac-gia-viet-nam-noi-gi-20230609223928852.htm"
     },
     {
       "date": "2023-02-20",
@@ -9120,7 +9090,7 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-16T07:31:49.718Z",
+  "updatedAt": "2026-12-16T07:37:02.741Z",
   "activities": [
     {
       "date": "2026-12-16",
