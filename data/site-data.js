@@ -1,4 +1,4 @@
-/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 16. 오전 11:46:12 GitHub에 올림)
+/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 16. 오전 11:49:00 GitHub에 올림)
    직접 고치는 방법은 README.md 참고. */
 window.SITE_DATA = {
   "lab": {
@@ -350,14 +350,35 @@ window.SITE_DATA = {
         "office": "R312"
       },
       {
-        "nameKo": "정탄소",
-        "nameEn": "Tan-so Jeong",
+        "nameKo": "이건호",
+        "nameEn": "Geonho Lee",
         "role": "undergrad",
+        "photo": "assets/uploads/mxpj7c2l-0.png",
+        "email": "gunholee0215@kyonggi.ac.kr",
+        "phone": "010-9968-5946",
+        "since": "Since Spring 2025",
+        "topic": "학부연구생",
+        "title": "학부과정",
+        "office": "R312",
+        "research": [
+          "https://scholar.google.com/citations?user=HMSBuOQAAAAJ&hl=ko"
+        ]
+      },
+      {
+        "nameKo": "",
+        "nameEn": "",
+        "role": "undergrad",
+        "title": "",
         "photo": "",
         "email": "",
         "phone": "",
-        "since": "Since Spring 2026",
-        "topic": "학부연구생"
+        "office": "",
+        "since": "",
+        "topic": "",
+        "profile": [],
+        "interests": [],
+        "activities": [],
+        "research": []
       }
     ],
     "alumni": [
