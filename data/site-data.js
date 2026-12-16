@@ -1,4 +1,4 @@
-/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 16. 오후 2:20:26 GitHub에 올림)
+/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 16. 오후 2:20:35 GitHub에 올림)
    직접 고치는 방법은 README.md 참고. */
 window.SITE_DATA = {
   "lab": {
@@ -231,7 +231,7 @@ window.SITE_DATA = {
       },
       {
         "nameKo": "조석균",
-        "nameEn": "-",
+        "nameEn": "Bird Rock Bacteria",
         "role": "professor",
         "title": "교수 / Professor",
         "photo": "assets/uploads/mxpfzaas-0.png",
@@ -299,9 +299,7 @@ window.SITE_DATA = {
         "profile": [],
         "interests": [],
         "activities": [],
-        "research": [
-          "https://scholar.google.com/citations?hl=ko&user=NgbixYsAAAAJ&view_op=list_works&gmla=AD5itApBq1MBb-ms30-CyI3Nbbhk2f9zaewOvEzzV0oqiVYG4DpLiEelkLNrJjp5UbO1oqToN-Wvqp9hwwytZaYyG042HkTxn4wMxi4KVv58UI3WoePWV8Z56g"
-        ]
+        "research": []
       },
       {
         "nameKo": "임동재",
@@ -344,7 +342,7 @@ window.SITE_DATA = {
         "email": "jithn2026@kyonggi.ac.kr",
         "phone": "010-9870-3424",
         "since": "Since Spring 2026",
-        "topic": "Anearobic digestion",
+        "topic": "ESG 평가 지표 및 LCA",
         "research": [
           "https://scholar.google.com/citations?hl=ko&user=VPK5fRsAAAAJ&view_op=list_works&gmla=AD5itAoFtMhd8Jz2WI9Huo-vnk_8ovhTiF05OgrvJHRWzEmBwf9J4mZQxCGjjcLYF_x64QQWXlakHVsTJlG4KYvFO_xJOs3ZyiMQQGLxwNmro6WxELPymCfpSA"
         ],
@@ -359,7 +357,7 @@ window.SITE_DATA = {
         "email": "gunholee0215@kyonggi.ac.kr",
         "phone": "010-9968-5946",
         "since": "Since Spring 2025",
-        "topic": "Bio-oil",
+        "topic": "학부연구생",
         "title": "학부과정",
         "office": "R312",
         "research": [
@@ -624,13 +622,68 @@ window.SITE_DATA = {
   "album": [
     {
       "image": "",
-      "caption": "2026 연구실 워크숍 (사진을 assets/album/ 에 넣고 경로를 적어주세요)",
+      "caption": "(사)한국폐기물자원순환학회 2026년도 추계학술대회",
+      "date": "2026-11-11"
+    },
+    {
+      "image": "",
+      "caption": "한국청정기술학회 2026년도 추계 총회 및 학술대회",
+      "date": "2026-09-16"
+    },
+    {
+      "image": "",
+      "caption": "2026 한국도시환경학회 하계학술대회",
       "date": "2026-08-20"
     },
     {
       "image": "",
-      "caption": "추계학술대회 단체사진",
-      "date": "2026-10-05"
+      "caption": "ICSEIE-CT 2026",
+      "date": "2026-08-11"
+    },
+    {
+      "image": "",
+      "caption": "경북대학교-경기대학교 랩실 공유회",
+      "date": "2026-05-27"
+    },
+    {
+      "image": "",
+      "caption": "2026년 한국냄새환경학회 제46회 정기학술대회",
+      "date": "2026-05-13"
+    },
+    {
+      "image": "",
+      "caption": "2026년 한국환경분석학회 춘계학술대회",
+      "date": "2026-05-07"
+    },
+    {
+      "image": "",
+      "caption": "한국청정기술학회 2026년도 춘계 총회 및 학술대회",
+      "date": "2026-03-18"
+    },
+    {
+      "image": "",
+      "caption": "2025년 C&C Lab Membership training",
+      "date": "2025-12-23"
+    },
+    {
+      "image": "",
+      "caption": "2025년 한국폐기물자원순환학회 추계학술대회",
+      "date": "2025-11-13"
+    },
+    {
+      "image": "",
+      "caption": "한국청정기술학회 2025년도 추계총회 및 학술대회",
+      "date": "2025-09-24"
+    },
+    {
+      "image": "",
+      "caption": "2025 한국토양비료학회 제57차 총회 및 정기학술대회",
+      "date": "2025-08-27"
+    },
+    {
+      "image": "",
+      "caption": "한국청정기술학회 '제5회 청정기술강좌'",
+      "date": "2025-07-10"
     }
   ],
   "information": {
@@ -661,5 +714,6 @@ window.SITE_DATA = {
       "href": "https://www.nrf.re.kr/"
     }
   ],
-  "privacyUrl": "https://www.kyonggi.ac.kr/"
+  "privacyUrl": "https://www.kyonggi.ac.kr/",
+  "updatedAt": "2026-12-16T05:20:35.509Z"
 };
