@@ -303,11 +303,14 @@
     };
     return `<div class="stat-panel">
       <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f7a3a"/><stop offset="1" stop-color="#2fb3a3"/></linearGradient></defs></svg>
-      ${stats.map((s) => `<div class="stat">
+      ${stats.map((s) => {
+        // 이름이 Ongoing/Current 이면 아이콘 설정과 상관없이 진행중 과제 수를 셈
+        const key = s.icon === "project" && /ongoing|current|진행/i.test(s.label || "") ? "ongoing" : s.icon;
+        return `<div class="stat">
         <div class="ico">${STAT_ICONS[s.icon] || STAT_ICONS[s.icon === "ongoing" ? "project" : "pub"]}</div>
-        <div class="num">${esc(s.value !== "" && s.value != null ? s.value : (auto[s.icon] != null ? auto[s.icon] : ""))}</div>
+        <div class="num">${esc(s.value !== "" && s.value != null ? s.value : (auto[key] != null ? auto[key] : ""))}</div>
         <div class="lbl">${esc(s.label)}</div>
-      </div>`).join("")}
+      </div>`; }).join("")}
     </div>`;
   }
 

@@ -53,7 +53,7 @@ window.SITE_DATA = {
       {
         "label": "Ongoing Projects",
         "value": "",
-        "icon": "project"
+        "icon": "ongoing"
       },
       {
         "label": "Publications",
@@ -9019,7 +9019,7 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-16T13:00:00.000Z",
+  "updatedAt": "2026-12-16T13:30:00.000Z",
   "activities": [
     {
       "date": "2026-12-16",
