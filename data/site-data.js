@@ -1,4 +1,4 @@
-/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 16. 오후 8:15:03 GitHub에 올림)
+/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 16. 오후 9:06:08 GitHub에 올림)
    직접 고치는 방법은 README.md 참고. */
 window.SITE_DATA = {
   "lab": {
@@ -388,7 +388,7 @@ window.SITE_DATA = {
         "title": "학부과정",
         "office": "R312",
         "research": [
-          "https://scholar.google.com/citations?user=HMSBuOQAAAAJ&hl=ko"
+          "**Google scholar** https://scholar.google.com/citations?user=HMSBuOQAAAAJ&hl=ko"
         ]
       },
       {
