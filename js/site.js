@@ -30,7 +30,12 @@
     D.members.researchers = [...profs.map((p) => ({ role: "professor", ...p })), ...(D.members.students || [])];
   }
   D.members.alumni = D.members.alumni || [];
-  D.publications = D.publications || []; D.projects = D.projects || []; D.notices = D.notices || []; D.album = D.album || [];
+  D.publications = D.publications || []; D.projects = D.projects || []; D.notices = D.notices || [];
+  // 예전 앨범(album) → Activity 글로 변환
+  if (!D.activities) D.activities = (D.album || []).map((a) => ({ date: a.date || "", title: a.caption || "", content: "", images: a.image ? [a.image] : [] }));
+  // 예전 논문 분류 → 국내/해외 + 종류 조합으로 변환
+  const LEGACY_TYPE = { patent: "dom_patent", book: "dom_book", report: "dom_book" };
+  D.publications.forEach((p) => { if (LEGACY_TYPE[p.type]) p.type = LEGACY_TYPE[p.type]; });
 
   /* ---------- 유틸 ---------- */
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -55,16 +60,18 @@
     topic: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6v5l4 9a2 2 0 0 1-2 3H7a2 2 0 0 1-2-3l4-9z"/></svg>`,
   };
 
-  const PUB_TYPES = [
-    { id: "int_journal", label: "International Journals" },
-    { id: "dom_journal", label: "Domestic Journals" },
-    { id: "int_conf", label: "International Conference" },
-    { id: "dom_conf", label: "Domestic Conference" },
+  // 논문 분류: 탭(종류) 4개 × 국내/해외. type 값은 "dom_journal", "int_conf" 처럼 지역_종류
+  const PUB_CATS = [
+    { id: "journal", label: "Journals" },
+    { id: "conf", label: "Conference" },
     { id: "patent", label: "Patents" },
-    { id: "report", label: "A Report of Research" },
     { id: "book", label: "Books" },
   ];
-  const pubLabel = (id) => (PUB_TYPES.find((t) => t.id === id) || {}).label || id;
+  const PUB_REGIONS = [{ id: "dom", label: "Domestic", ko: "국내" }, { id: "int", label: "International", ko: "해외" }];
+  const pubCat = (type) => String(type || "").split("_")[1] || "journal";
+  const pubRegion = (type) => String(type || "").split("_")[0] === "int" ? "int" : "dom";
+  const catLabel = (id) => (PUB_CATS.find((c) => c.id === id) || PUB_CATS[0]).label;
+  const pubLabel = (type) => (pubRegion(type) === "int" ? "International " : "Domestic ") + catLabel(pubCat(type));
 
   // 멤버 구분(줄) 순서와 이름
   const ROLES = [
@@ -91,11 +98,11 @@
       ...D.research.areas.map((a) => ({ label: a.titleEn, href: "research.html#" + a.id })),
     ] },
     { id: "publication", label: "Publication", href: "publication.html", sub:
-      PUB_TYPES.map((t) => ({ label: t.label, href: "publication.html?tab=" + t.id })) },
+      PUB_CATS.map((t) => ({ label: t.label, href: "publication.html?tab=" + t.id })) },
     { id: "project", label: "Project", href: "project.html" },
     { id: "board", label: "Board", href: "board.html", sub: [
       { label: "Notice", href: "board.html?tab=notice" },
-      { label: "Album", href: "board.html?tab=album" },
+      { label: "Activity", href: "board.html?tab=activity" },
     ] },
     { id: "information", label: "Information", href: "information.html" },
   ];
@@ -149,7 +156,8 @@
       && r.push({ tag: roleLabel(p.role), t: p.nameKo + " " + p.nameEn, href: "member.html?tab=researcher&id=" + i }));
     (m.alumni || []).forEach((s) => hit(s.nameKo, s.nameEn, s.thesis) && r.push({ tag: "Alumni", t: s.nameKo + " " + s.nameEn, href: "member.html?tab=alumni" }));
     D.research.areas.forEach((a) => hit(a.titleEn, a.titleKo, a.summary, (a.keywords || []).join(" ")) && r.push({ tag: "Research", t: a.titleEn + " / " + a.titleKo, href: "research.html#" + a.id }));
-    D.publications.forEach((p, i) => hit(p.title, p.authors, p.venue, p.year) && r.push({ tag: pubLabel(p.type), t: p.title, href: "publication.html?tab=" + p.type + "#pub-" + i }));
+    D.publications.forEach((p, i) => hit(p.title, p.authors, p.venue, p.year) && r.push({ tag: pubLabel(p.type), t: p.title, href: "publication.html?tab=" + pubCat(p.type) + "#pub-" + i }));
+    D.activities.forEach((a, i) => hit(a.title, a.content, a.date) && r.push({ tag: "Activity", t: a.title, href: "board.html?tab=activity&id=" + i }));
     const I = D.introduction || {};
     if (hit((I.greeting || {}).text, (I.vision || {}).text, (I.vision || {}).slogan)) r.push({ tag: "Introduction", t: "연구실 소개 / Vision", href: "introduction.html" });
     (I.history || []).forEach((h) => hit(h.year, h.text) && r.push({ tag: "History", t: h.year + " " + h.text, href: "introduction.html#history" }));
@@ -211,7 +219,7 @@
   /* ---------- 논문 항목 ----------
      각 논문은 publications 배열의 순서(index)를 고유 번호로 씁니다.
      메인에서 제목을 누르면 publication.html 의 해당 항목으로 이동합니다. */
-  const pubHref = (p) => `publication.html?tab=${encodeURIComponent(p.type)}#pub-${p._i}`;
+  const pubHref = (p) => `publication.html?tab=${pubCat(p.type)}#pub-${p._i}`;
   function pubItem(p, opts) {
     const toPage = opts && opts.linkToPage;
     const title = toPage
@@ -503,27 +511,35 @@
 
   /* ---- 논문 ---- */
   PAGES.publication = (main) => {
-    const tab = qs.get("tab") || PUB_TYPES[0].id;
-    const label = pubLabel(tab);
-    const all = sortedPubs().filter((p) => p.type === tab);
+    // tab = 종류(journal/conf/patent/book). 예전 주소(int_journal 등)도 받아줌
+    const raw = qs.get("tab") || "journal";
+    const tab = PUB_CATS.some((c) => c.id === raw) ? raw : pubCat(raw);
+    const label = catLabel(tab);
+    const all = sortedPubs().filter((p) => pubCat(p.type) === tab);
     const years = [...new Set(all.map((p) => p.year))].sort((a, b) => b - a);
     main.innerHTML = banner("Publication", ["PUBLICATION", label]) + `
       <div class="page-body"><div class="container">
-        ${tabsHtml(PUB_TYPES, tab, "publication.html")}
+        ${tabsHtml(PUB_CATS, tab, "publication.html")}
         <form class="filter-bar">
           <select name="year" aria-label="연도"><option value="">전체 연도</option>${years.map((y) => `<option value="${y}">${y}</option>`).join("")}</select>
           <input type="search" name="q" placeholder="제목, 저자, 학술지 검색" aria-label="검색어" value="${esc(qs.get("q") || "")}">
           <button type="reset">초기화</button><button type="submit" class="primary">검색</button>
         </form>
-        <div class="count-note"></div>
-        <ul class="pub-list"></ul>
+        ${PUB_REGIONS.map((r) => `
+          <section class="pub-region" data-region="${r.id}">
+            <h3 class="sub-heading region-heading">${r.label} ${label}<small>${r.ko}</small><span class="count-note"></span></h3>
+            <ul class="pub-list"></ul>
+          </section>`).join("")}
       </div></div>`;
-    const form = $(".filter-bar", main), list = $(".pub-list", main), note = $(".count-note", main);
+    const form = $(".filter-bar", main);
     const apply = () => {
       const y = form.year.value, k = form.q.value.trim().toLowerCase();
-      const r = all.filter((p) => (!y || String(p.year) === y) && (!k || [p.title, p.authors, p.venue].join(" ").toLowerCase().includes(k)));
-      list.innerHTML = r.length ? r.map(pubItem).join("") : `<li class="pub-item"><span style="color:#888">등록된 항목이 없습니다.</span></li>`;
-      note.textContent = `총 ${r.length}건`;
+      PUB_REGIONS.forEach((reg) => {
+        const sec = $(`.pub-region[data-region="${reg.id}"]`, main);
+        const r = all.filter((p) => pubRegion(p.type) === reg.id && (!y || String(p.year) === y) && (!k || [p.title, p.authors, p.venue].join(" ").toLowerCase().includes(k)));
+        $(".pub-list", sec).innerHTML = r.length ? r.map(pubItem).join("") : `<li class="pub-item"><span style="color:#888">등록된 항목이 없습니다.</span></li>`;
+        $(".count-note", sec).textContent = `총 ${r.length}건`;
+      });
     };
     form.addEventListener("submit", (e) => { e.preventDefault(); apply(); });
     form.addEventListener("reset", () => setTimeout(apply, 0));
@@ -562,23 +578,61 @@
 
   /* ---- 게시판 ---- */
   PAGES.board = (main) => {
-    const tab = qs.get("tab") || "notice";
-    const tabs = [{ id: "notice", label: "Notice" }, { id: "album", label: "Album" }];
-    const label = tab === "album" ? "Album" : "Notice";
+    const rawTab = qs.get("tab") || "notice";
+    const tab = rawTab === "album" ? "activity" : rawTab;
+    const tabs = [{ id: "notice", label: "Notice" }, { id: "activity", label: "Activity" }];
+    const label = tab === "activity" ? "Activity" : "Notice";
+    const crumbs = ["BOARD", label];
     let body;
-    if (tab === "album") {
-      body = (D.album && D.album.length) ? `<div class="album-grid">${D.album.map((a) => `
-        <div class="album-item">
-          <div class="img">${a.image ? `<img src="${esc(a.image)}" alt="${esc(a.caption)}">` : "사진 준비중"}</div>
-          <div class="cap">${esc(a.caption)}</div><div class="date">${esc(a.date || "")}</div>
-        </div>`).join("")}</div>` : `<p>등록된 사진이 없습니다.</p>`;
+    if (tab === "activity") {
+      // 최신 날짜가 먼저. 원래 배열 순서(index)는 주소의 id 로 씀
+      const posts = D.activities.map((a, i) => ({ a, i })).sort((x, y) => String(y.a.date).localeCompare(String(x.a.date)) || (y.i - x.i));
+      const id = qs.get("id");
+      if (id != null && D.activities[+id]) {
+        const a = D.activities[+id];
+        const pos = posts.findIndex((p) => p.i === +id);
+        const prev = posts[pos + 1], next = posts[pos - 1];
+        crumbs.push(a.title || "");
+        body = `<article class="post">
+          <header class="post-head"><h2>${esc(a.title)}</h2><div class="post-date">${esc(a.date || "")}</div></header>
+          <div class="post-body">${postBody(a)}</div>
+          <nav class="post-nav">
+            ${prev ? `<a class="pn" href="board.html?tab=activity&id=${prev.i}"><small>이전 글</small>${esc(prev.a.title)}</a>` : "<span></span>"}
+            <a class="to-list" href="board.html?tab=activity">목록</a>
+            ${next ? `<a class="pn next" href="board.html?tab=activity&id=${next.i}"><small>다음 글</small>${esc(next.a.title)}</a>` : "<span></span>"}
+          </nav>
+        </article>`;
+      } else {
+        body = posts.length ? `<div class="post-grid">${posts.map(({ a, i }) => {
+          const cover = (a.images || [])[0];
+          const snippet = String(a.content || "").replace(/\[사진\s*\d+\]/g, "").replace(/\s+/g, " ").trim().slice(0, 90);
+          return `<a class="post-card" href="board.html?tab=activity&id=${i}">
+            <div class="img">${cover ? `<img src="${esc(cover)}" alt="" loading="lazy">` : `<span>${esc(a.title || "")}</span>`}</div>
+            <div class="pc-body"><h3>${esc(a.title)}</h3>${snippet ? `<p>${esc(snippet)}${a.content.length > 90 ? "…" : ""}</p>` : ""}<div class="date">${esc(a.date || "")}${(a.images || []).length ? ` · 사진 ${a.images.length}장` : ""}</div></div>
+          </a>`; }).join("")}</div>` : `<p>등록된 글이 없습니다.</p>`;
+      }
     } else {
       body = `<ul class="notice-list">${sortedNotices().map(noticeItem).join("")}</ul>`;
     }
-    main.innerHTML = banner("Board", ["BOARD", label]) +
+    main.innerHTML = banner("Board", crumbs) +
       `<div class="page-body"><div class="container">${tabsHtml(tabs, tab, "board.html")}${body}</div></div>`;
     bindNotices(main);
   };
+
+  /* Activity 글 본문: 줄바꿈으로 문단을 나누고, "[사진 1]" 처럼 적은 자리에 그 사진을 넣음.
+     본문에 안 적은 사진은 글 아래에 모아서 보여줌. */
+  function postBody(a) {
+    const imgs = a.images || [], used = new Set();
+    const fig = (n) => { const u = imgs[n - 1]; if (!u) return ""; used.add(n - 1); return `<figure class="post-img"><img src="${esc(u)}" alt="사진 ${n}" loading="lazy"></figure>`; };
+    const paras = String(a.content || "").split(/\n/).map((line) => {
+      const t = line.trim();
+      if (!t) return "";
+      if (/^\[사진\s*\d+\]$/.test(t)) return fig(+t.match(/\d+/)[0]);
+      return `<p>${esc(t).replace(/\[사진\s*(\d+)\]/g, (_, n) => fig(+n))}</p>`;
+    }).join("");
+    const rest = imgs.map((u, i) => used.has(i) ? "" : `<figure class="post-img"><img src="${esc(u)}" alt="사진 ${i + 1}" loading="lazy"></figure>`).join("");
+    return paras + (rest ? `<div class="post-gallery">${rest}</div>` : "");
+  }
 
   /* ---- Information ---- */
   PAGES.information = (main) => {

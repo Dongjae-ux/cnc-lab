@@ -73,7 +73,13 @@
      ==================================================================== */
   const ROLE_OPTS = [["professor", "Professor (교수)"], ["postdoc", "Post-doc / Researcher (연구원)"], ["phd", "Ph.D. Student (박사과정)"], ["ms", "M.S. Student (석사과정)"], ["undergrad", "Undergraduate (학부연구생)"]];
   const ROLE_ORDER = ROLE_OPTS.map((r) => r[0]);
-  const PUB_OPTS = [["int_journal", "International Journals"], ["dom_journal", "Domestic Journals"], ["int_conf", "International Conference"], ["dom_conf", "Domestic Conference"], ["patent", "Patents"], ["report", "A Report of Research"], ["book", "Books"]];
+  const PUB_OPTS = [
+    ["dom_journal", "Journals - 국내"], ["int_journal", "Journals - 해외"],
+    ["dom_conf", "Conference - 국내"], ["int_conf", "Conference - 해외"],
+    ["dom_patent", "Patents - 국내"], ["int_patent", "Patents - 해외"],
+    ["dom_book", "Books - 국내"], ["int_book", "Books - 해외"],
+  ];
+  const LEGACY_PUB = { patent: "dom_patent", book: "dom_book", report: "dom_book" };
   const STATUS_OPTS = [["current", "진행중"], ["previous", "완료"]];
 
   /* 항목 정의: t = text | textarea | number | select | image | lines(줄마다 하나) | csv(쉼표 구분) */
@@ -151,8 +157,8 @@
     { group: "성과" },
     { id: "publications", label: "논문·특허·저서", path: "publications", kind: "list", title: (i) => i.title, sub: (i) => i.year,
       desc: "연도가 최신인 논문 4개(같은 연도면 나중에 등록한 것부터)가 메인 화면에 카드로 자동 표시됩니다. 카드를 누르면 '원문 링크'로 이동합니다. 그림은 맨 아래 '메인 카드 그림'에 파일을 올리면 되고, 논문 목록 페이지에도 함께 보입니다.",
-      blank: { type: "int_journal", year: new Date().getFullYear(), title: "", authors: "", venue: "", journal: "", image: "", link: "" }, fields: [
-      { k: "type", l: "분류", t: "select", opts: PUB_OPTS, half: true }, { k: "year", l: "연도", t: "number", half: true },
+      blank: { type: "dom_journal", year: new Date().getFullYear(), title: "", authors: "", venue: "", journal: "", image: "", link: "" }, fields: [
+      { k: "type", l: "분류 (종류 + 국내/해외)", t: "select", opts: PUB_OPTS, half: true }, { k: "year", l: "연도", t: "number", half: true },
       { k: "title", l: "제목" }, { k: "authors", l: "저자" }, { k: "venue", l: "학술지/학회, 권, 쪽" },
       { k: "journal", l: "학술지 짧은 이름 (메인 카드 위쪽에 '학술지 (연도)' 로 표시, 비우면 위 항목의 쉼표 앞부분)" },
       { k: "link", l: "원문 링크 (DOI 등) 또는 PDF 경로", hint: "예: https://doi.org/10.1016/... 또는 assets/papers/2026-paper.pdf — 메인 카드와 PDF 버튼이 이 주소로 연결됩니다" },
@@ -169,9 +175,12 @@
       { k: "date", l: "날짜", t: "date", half: true }, { k: "link", l: "외부 링크 (있으면 본문 대신 이동)", half: true },
       { k: "title", l: "제목" }, { k: "content", l: "본문", t: "textarea", cls: "tall" },
     ] },
-    { id: "album", label: "앨범", path: "album", kind: "list", title: (i) => i.caption, sub: (i) => i.date,
-      blank: { image: "", caption: "", date: "" }, fields: [
-      { k: "image", l: "사진", t: "image" }, { k: "caption", l: "설명", half: true }, { k: "date", l: "날짜", t: "date", half: true },
+    { id: "activities", label: "Activity (블로그 글)", path: "activities", kind: "list", title: (i) => i.title, sub: (i) => i.date,
+      desc: "블로그처럼 글과 사진을 올리는 곳입니다. ＋ 추가 → 제목·날짜·본문을 쓰고 사진을 여러 장 올린 뒤 'GitHub에 올리기'를 누르면 게시됩니다. 고칠 때는 목록에서 글을 골라 수정하고 다시 올리면 됩니다. 홈페이지에는 날짜가 최신인 글이 먼저 보입니다.",
+      blank: { date: new Date().toISOString().slice(0, 10), title: "", content: "", images: [] }, fields: [
+      { k: "title", l: "제목" }, { k: "date", l: "날짜", t: "date", half: true },
+      { k: "content", l: "본문", t: "textarea", cls: "tall", hint: "Enter 로 문단을 나눕니다. 사진을 글 중간에 넣으려면 그 자리에 [사진 1], [사진 2] 처럼 적으세요(번호는 아래 사진 순서). 적지 않은 사진은 글 아래에 모아서 보입니다." },
+      { k: "images", l: "사진 (여러 장)", t: "images" },
     ] },
     { group: "정보" },
     { id: "information", label: "연락처·오시는 길", path: "information", kind: "object", fields: [
@@ -248,6 +257,10 @@
     delete d.members.professor; delete d.members.professors; delete d.members.students;
     d.members.alumni = d.members.alumni || [];
     d.introduction = d.introduction || { greeting: {}, vision: { values: [] }, history: [] };
+    // 예전 앨범 → Activity 글, 예전 논문 분류 → 국내/해외 조합
+    if (!d.activities) d.activities = (d.album || []).map((a) => ({ date: a.date || "", title: a.caption || "", content: "", images: a.image ? [a.image] : [] }));
+    delete d.album;
+    (d.publications || []).forEach((p) => { if (LEGACY_PUB[p.type]) p.type = LEGACY_PUB[p.type]; });
     d.home = d.home || {}; d.home.slides = d.home.slides || [];
     delete d.home.aboutTitle; delete d.home.aboutText; delete d.home.quickLinks;
     if (!d.home.stats) d.home.stats = [{ label: "Completed Projects", value: "", icon: "project" }, { label: "Publications", value: "", icon: "pub" }, { label: "Research Members", value: "", icon: "member" }, { label: "Winning Awards", value: "0", icon: "award" }];
@@ -486,6 +499,7 @@
             <input type="text" data-k="${f.k}" value="${esc(v)}" placeholder="assets/members/photo.jpg">
             <input type="file" accept="image/*" data-file="${f.k}">
             <div class="hint">파일 경로를 적거나, 파일을 선택하면 그림이 데이터에 포함됩니다(사진은 자동으로 줄여서 저장). 파일이 많으면 assets 폴더에 넣고 경로를 적는 쪽이 가볍습니다.</div></div></div>`; break;
+        case "images": input = `<div class="imgs-field" data-imgs="${f.k}"></div>`; break;
         default: input = `<input type="text" data-k="${f.k}" value="${esc(v)}">`;
       }
       const block = `<div class="f">${label}${input}${f.hint ? `<div class="hint">${esc(f.hint)}</div>` : ""}</div>`;
@@ -509,6 +523,7 @@
         setDirty(true); onChange && onChange();
       });
     });
+    root.querySelectorAll(".imgs-field").forEach((box) => renderImages(box, obj, box.dataset.imgs, onChange));
     root.querySelectorAll("[data-file]").forEach((inp) => {
       inp.addEventListener("change", () => {
         const file = inp.files[0]; if (!file) return;
@@ -519,6 +534,39 @@
           setDirty(true); onChange && onChange();
         });
       });
+    });
+  }
+
+  // 여러 장 사진 항목 (Activity 글): 올리기·순서 바꾸기·삭제
+  function renderImages(box, obj, k, onChange) {
+    const arr = obj[k] = Array.isArray(obj[k]) ? obj[k] : (obj[k] ? [obj[k]] : []);
+    box.innerHTML = `<div class="imgs">${arr.map((u, i) => `
+        <div class="im"><div class="th" style="background-image:url('${esc(u)}')"></div><span class="no">사진 ${i + 1}</span>
+          <span class="ops"><button type="button" title="앞으로" data-a="up" data-i="${i}">&#9664;</button><button type="button" title="뒤로" data-a="down" data-i="${i}">&#9654;</button><button type="button" class="del" title="삭제" data-a="del" data-i="${i}">&#10005;</button></span></div>`).join("")}
+      </div>
+      <div class="imgs-add"><label class="btn small">＋ 사진 올리기 (여러 장 선택 가능)<input type="file" accept="image/*" multiple hidden></label>
+        <input type="text" placeholder="또는 파일 경로를 적고 Enter (예: assets/album/a.jpg)"></div>
+      <div class="hint">사진 번호는 왼쪽부터입니다. 본문에 [사진 1] 처럼 적으면 그 자리에 들어가고, 안 적은 사진은 글 아래에 모아서 보입니다. 사진은 자동으로 줄여서 올립니다.</div>`;
+    const changed = () => { setDirty(true); onChange && onChange(); renderImages(box, obj, k, onChange); };
+    box.querySelector(".imgs").addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      const i = +b.dataset.i, a = b.dataset.a;
+      if (a === "del") { if (!confirm(`사진 ${i + 1} 을(를) 지울까요?`)) return; arr.splice(i, 1); }
+      else if (a === "up" && i > 0) [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]];
+      else if (a === "down" && i < arr.length - 1) [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]];
+      else return;
+      changed();
+    });
+    box.querySelector("input[type=file]").addEventListener("change", async (e) => {
+      const files = [...e.target.files]; if (!files.length) return;
+      toast(`사진 ${files.length}장 준비 중…`);
+      for (const f of files) arr.push(await shrinkImage(f, 1600));
+      changed();
+    });
+    box.querySelector("input[type=text]").addEventListener("keydown", (e) => {
+      if (e.key !== "Enter") return;
+      e.preventDefault(); const v = e.target.value.trim(); if (!v) return;
+      arr.push(v); changed();
     });
   }
 

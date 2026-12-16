@@ -100,6 +100,16 @@ code { background: #eef1ef; padding: 1px 6px; border-radius: 3px; font-size: 12p
 .form .img-field > div { flex: 1; }
 .form .img-field input[type=file] { margin-top: 6px; font-size: 12px; }
 .form .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+/* 여러 장 사진 */
+.imgs { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 10px; }
+.imgs .im { width: 120px; text-align: center; font-size: 11px; color: #666; }
+.imgs .th { width: 120px; height: 90px; border: 1px solid var(--line); border-radius: 4px; background: #f3f6f4 center/cover no-repeat; }
+.imgs .no { display: block; margin-top: 4px; }
+.imgs .ops button { border: 0; background: none; cursor: pointer; color: #888; font-size: 12px; padding: 2px 4px; }
+.imgs .ops button:hover { color: var(--g); }
+.imgs .ops button.del:hover { color: #b91c1c; }
+.imgs-add { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.imgs-add input[type=text] { flex: 1; min-width: 240px; }
 .form-empty { color: #999; padding: 40px; text-align: center; background: #fff; border: 1px dashed #ccc; border-radius: 6px; }
 
 @media (max-width: 900px) {

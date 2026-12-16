@@ -17,7 +17,7 @@ admin.html          로그인 후 내용 편집 (data/admin-config.js 에 계정
 research.html       연구 분야 4개
 publication.html    논문·특허·저서 (7개 분류, 연도·키워드 검색)
 project.html        진행중 / 완료 프로젝트
-board.html          공지사항 / 앨범
+board.html          공지사항 / Activity (블로그형 글: 제목·본문·사진 여러 장)
 information.html    연락처, 오시는 길, 지도
 
 data/site-data.js   ★ 모든 내용은 이 파일에서 수정 ★
@@ -29,7 +29,7 @@ assets/kgu-logo.png 경기대 로고 (어두운 배경용, 글자 흰색) / kgu-
 assets/research/    연구 분야 그림 (SVG, 사진으로 교체 가능)
 assets/members/     멤버 사진을 넣는 곳 (폴더를 만들어 사용)
 assets/papers/      논문 PDF를 넣는 곳
-assets/album/       앨범 사진을 넣는 곳
+assets/album/       Activity 사진을 직접 넣을 때 쓰는 곳 (관리자 페이지로 올리면 assets/uploads/ 에 저장됨)
 ```
 
 ## 내용 수정하는 법 1 — 관리자 페이지 (권장)
@@ -92,7 +92,7 @@ assets/album/       앨범 사진을 넣는 곳
 
 ```js
 {
-  type: "int_journal",   // int_journal | dom_journal | int_conf | dom_conf | patent | report | book
+  type: "int_journal",   // 국내/해외_종류: dom_journal | int_journal | dom_conf | int_conf | dom_patent | int_patent | dom_book | int_book
   year: 2026,
   title: "논문 제목",
   authors: "저자",

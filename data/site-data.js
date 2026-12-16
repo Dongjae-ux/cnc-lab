@@ -539,7 +539,7 @@ window.SITE_DATA = {
       "image": ""
     },
     {
-      "type": "patent",
+      "type": "dom_patent",
       "year": 2024,
       "title": "이산화탄소 및 수소를 이용한 에탄올 생산용 생물반응기",
       "authors": "홍길동, 김연구",
@@ -549,7 +549,7 @@ window.SITE_DATA = {
       "image": ""
     },
     {
-      "type": "report",
+      "type": "dom_book",
       "year": 2024,
       "title": "미세조류 수열액화 기반 바이오크루드 생산 공정 개발 최종보고서",
       "authors": "홍길동 외",
@@ -559,7 +559,7 @@ window.SITE_DATA = {
       "image": ""
     },
     {
-      "type": "book",
+      "type": "dom_book",
       "year": 2023,
       "title": "환경공학을 위한 ESG 경영 입문",
       "authors": "홍길동",
@@ -619,73 +619,6 @@ window.SITE_DATA = {
       "link": ""
     }
   ],
-  "album": [
-    {
-      "image": "",
-      "caption": "(사)한국폐기물자원순환학회 2026년도 추계학술대회",
-      "date": "2026-11-11"
-    },
-    {
-      "image": "",
-      "caption": "한국청정기술학회 2026년도 추계 총회 및 학술대회",
-      "date": "2026-09-16"
-    },
-    {
-      "image": "",
-      "caption": "2026 한국도시환경학회 하계학술대회",
-      "date": "2026-08-20"
-    },
-    {
-      "image": "",
-      "caption": "ICSEIE-CT 2026",
-      "date": "2026-08-11"
-    },
-    {
-      "image": "",
-      "caption": "경북대학교-경기대학교 랩실 공유회",
-      "date": "2026-05-27"
-    },
-    {
-      "image": "",
-      "caption": "2026년 한국냄새환경학회 제46회 정기학술대회",
-      "date": "2026-05-13"
-    },
-    {
-      "image": "",
-      "caption": "2026년 한국환경분석학회 춘계학술대회",
-      "date": "2026-05-07"
-    },
-    {
-      "image": "",
-      "caption": "한국청정기술학회 2026년도 춘계 총회 및 학술대회",
-      "date": "2026-03-18"
-    },
-    {
-      "image": "",
-      "caption": "2025년 C&C Lab Membership training",
-      "date": "2025-12-23"
-    },
-    {
-      "image": "",
-      "caption": "2025년 한국폐기물자원순환학회 추계학술대회",
-      "date": "2025-11-13"
-    },
-    {
-      "image": "",
-      "caption": "한국청정기술학회 2025년도 추계총회 및 학술대회",
-      "date": "2025-09-24"
-    },
-    {
-      "image": "",
-      "caption": "2025 한국토양비료학회 제57차 총회 및 정기학술대회",
-      "date": "2025-08-27"
-    },
-    {
-      "image": "",
-      "caption": "한국청정기술학회 '제5회 청정기술강좌'",
-      "date": "2025-07-10"
-    }
-  ],
   "information": {
     "addressKo": "(16227) 경기도 수원시 영통구 광교산로 154-42 경기대학교 공학관 000호",
     "addressEn": "154-42 Gwanggyosan-ro, Yeongtong-gu, Suwon-si, Gyeonggi-do, Republic of Korea",
@@ -715,5 +648,85 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-16T05:25:56.317Z"
+  "updatedAt": "2026-12-16T06:00:00.000Z",
+  "activities": [
+    {
+      "date": "2026-11-11",
+      "title": "(사)한국폐기물자원순환학회 2026년도 추계학술대회",
+      "content": "",
+      "images": []
+    },
+    {
+      "date": "2026-09-16",
+      "title": "한국청정기술학회 2026년도 추계 총회 및 학술대회",
+      "content": "",
+      "images": []
+    },
+    {
+      "date": "2026-08-20",
+      "title": "2026 한국도시환경학회 하계학술대회",
+      "content": "",
+      "images": []
+    },
+    {
+      "date": "2026-08-11",
+      "title": "ICSEIE-CT 2026",
+      "content": "",
+      "images": []
+    },
+    {
+      "date": "2026-05-27",
+      "title": "경북대학교-경기대학교 랩실 공유회",
+      "content": "",
+      "images": []
+    },
+    {
+      "date": "2026-05-13",
+      "title": "2026년 한국냄새환경학회 제46회 정기학술대회",
+      "content": "",
+      "images": []
+    },
+    {
+      "date": "2026-05-07",
+      "title": "2026년 한국환경분석학회 춘계학술대회",
+      "content": "",
+      "images": []
+    },
+    {
+      "date": "2026-03-18",
+      "title": "한국청정기술학회 2026년도 춘계 총회 및 학술대회",
+      "content": "",
+      "images": []
+    },
+    {
+      "date": "2025-12-23",
+      "title": "2025년 C&C Lab Membership training",
+      "content": "",
+      "images": []
+    },
+    {
+      "date": "2025-11-13",
+      "title": "2025년 한국폐기물자원순환학회 추계학술대회",
+      "content": "",
+      "images": []
+    },
+    {
+      "date": "2025-09-24",
+      "title": "한국청정기술학회 2025년도 추계총회 및 학술대회",
+      "content": "",
+      "images": []
+    },
+    {
+      "date": "2025-08-27",
+      "title": "2025 한국토양비료학회 제57차 총회 및 정기학술대회",
+      "content": "",
+      "images": []
+    },
+    {
+      "date": "2025-07-10",
+      "title": "한국청정기술학회 '제5회 청정기술강좌'",
+      "content": "",
+      "images": []
+    }
+  ]
 };
