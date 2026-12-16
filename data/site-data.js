@@ -1,4 +1,4 @@
-/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 16. 오후 12:48:15 GitHub에 올림)
+/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 16. 오후 1:12:55 GitHub에 올림)
    직접 고치는 방법은 README.md 참고. */
 window.SITE_DATA = {
   "lab": {
@@ -231,7 +231,7 @@ window.SITE_DATA = {
       },
       {
         "nameKo": "조석균",
-        "nameEn": "Bird Rock Bacteria",
+        "nameEn": "-",
         "role": "professor",
         "title": "교수 / Professor",
         "photo": "assets/uploads/mxpfzaas-0.png",
