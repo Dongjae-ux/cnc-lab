@@ -270,6 +270,9 @@ a.pub-title:hover { color: var(--green-700); }
   display: flex; align-items: center; justify-content: center;
 }
 .pdf-ico:hover { background: var(--green-700); }
+.pdf-ico.sm { display: inline-flex; height: 20px; min-width: 0; padding: 0 7px; font-size: 10px; margin-left: 6px; vertical-align: middle; }
+.pdf-ico.alt { background: #8a9a8e; }
+.bullet li a:not(.pdf-ico) { color: var(--green-700); text-decoration: underline; text-underline-offset: 3px; }
 
 /* 공지 */
 .notice-list { border-top: 1px solid #ddd; }

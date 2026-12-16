@@ -41,6 +41,31 @@
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   // **굵게** 표기를 <b>로 변환 (프로필 연도 표시용)
   const rich = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+  // 링크까지 되는 한 줄: [글자](주소) 는 글자에 링크, 주소만 적으면 "Link" 표시.
+  // 주소가 없고 이 사이트의 논문 목록에 같은 제목이 있으면 그 논문의 링크(DOI)로 연결함.
+  const normT = (t) => String(t || "").toLowerCase().replace(/[^a-z0-9가-힣]+/g, "");
+  const findPub = (line) => {
+    const n = normT(line); if (n.length < 15) return null;
+    let best = null;
+    (D.publications || []).forEach((p, i) => {
+      const t = normT(p.title); if (t.length < 15) return;
+      if ((n.includes(t) || t.includes(n)) && (!best || t.length > best.len)) best = { p, i, len: t.length };
+    });
+    return best;
+  };
+  const richLink = (s) => {
+    const keep = [];
+    const hold = (html) => { keep.push(html); return `\u0000${keep.length - 1}\u0000`; };
+    let h = rich(s)
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (m, t, u) => hold(`<a href="${u}" target="_blank" rel="noopener">${t}</a>`))
+      .replace(/https?:\/\/[^\s<]+/g, (u) => hold(`<a class="pdf-ico sm" href="${u}" target="_blank" rel="noopener">Link</a>`));
+    if (!keep.length) {
+      const f = findPub(s);
+      if (f) h += f.p.link ? ` <a class="pdf-ico sm" href="${esc(f.p.link)}" target="_blank" rel="noopener">Link</a>`
+        : ` <a class="pdf-ico sm alt" href="publication.html?tab=${pubCat(f.p.type)}#pub-${f.i}">목록</a>`;
+    }
+    return h.replace(/\u0000(\d+)\u0000/g, (m, i) => keep[+i]);
+  };
   const paras = (v) => (Array.isArray(v) ? v : String(v || "").split("\n")).filter(Boolean).map((p) => `<p>${esc(p)}</p>`).join("");
   const qs = new URLSearchParams(location.search);
   const page = document.body.dataset.page || "home";
@@ -460,8 +485,8 @@
       /* ---- 한 명 상세 ---- */
       const p = person;
       crumbs = ["MEMBER", "Researcher", p.nameKo];
-      const section = (title, items) => items && items.length
-        ? `<h4>${title}</h4><ul class="bullet">${items.map((x) => `<li>${rich(x)}</li>`).join("")}</ul>` : "";
+      const section = (title, items, linked) => items && items.length
+        ? `<h4>${title}</h4><ul class="bullet">${items.map((x) => `<li>${linked ? richLink(x) : rich(x)}</li>`).join("")}</ul>` : "";
       body = `
         <a class="back-link" href="member.html?tab=researcher">&larr; Researcher 목록</a>
         <div class="person-detail">
@@ -479,8 +504,10 @@
             </ul>
             ${section("Profile", p.profile)}
             ${section("Research Interests", p.interests)}
-            ${section("Academic Activities", p.activities)}
-            ${section("Research Activities &amp; Publications", p.research)}
+            ${section("Academic Activities", p.activities, true)}
+            ${section("Research Activities", p.research, true)}
+            ${section("Publications", p.publications, true)}
+            ${section("Patents", p.patents, true)}
           </div>
         </div>`;
     } else if (tab === "researcher") {

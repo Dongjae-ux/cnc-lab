@@ -125,7 +125,7 @@
     { id: "researchers", label: "구성원 (Researcher)", path: "members.researchers", kind: "list",
       desc: "교수·박사·석사·학부연구생을 모두 여기서 관리합니다. 홈페이지에서는 '구분'이 교수이면 Professor 줄에, 나머지는 모두 Researcher 줄에 한 줄 4명씩 표시됩니다. '구분'은 개인 페이지의 직함에만 쓰입니다. 순서는 ▲▼ 로 바꿉니다.",
       title: (i) => i.nameKo, sub: (i) => (ROLE_OPTS.find((r) => r[0] === i.role) || [])[1],
-      blank: { nameKo: "", nameEn: "", role: "ms", title: "", photo: "", email: "", phone: "", office: "", since: "", topic: "", profile: [], interests: [], activities: [], research: [] }, fields: [
+      blank: { nameKo: "", nameEn: "", role: "ms", title: "", photo: "", email: "", phone: "", office: "", since: "", topic: "", profile: [], interests: [], activities: [], research: [], publications: [], patents: [] }, fields: [
       { k: "nameKo", l: "이름(국문)", half: true }, { k: "nameEn", l: "이름(영문)", half: true },
       { k: "role", l: "구분 (표시되는 줄)", t: "select", opts: ROLE_OPTS, half: true }, { k: "title", l: "직함 (비우면 구분명 표시)", half: true, hint: "예: 교수 / Professor" },
       { k: "email", l: "이메일", half: true }, { k: "phone", l: "전화", half: true },
@@ -134,8 +134,10 @@
       { k: "photo", l: "사진", t: "image" },
       { k: "profile", l: "Profile (학력·경력)", t: "lines", hint: "한 줄에 하나. **2010 - Present** 처럼 **로 감싸면 굵게 표시" },
       { k: "interests", l: "Research Interests", t: "lines", hint: "한 줄에 하나" },
-      { k: "activities", l: "Academic Activities (학회 활동 등)", t: "lines", hint: "한 줄에 하나. 주로 교수용" },
-      { k: "research", l: "Research Activities & Publications (연구 활동·논문)", t: "lines", cls: "tall", hint: "한 줄에 하나. 학생이 참여한 논문, 학회 발표, 프로젝트 등" },
+      { k: "activities", l: "Academic Activities (학회 활동, 수상, 편집위원 등)", t: "lines", hint: "한 줄에 하나. 예: 2024 - Present, 대한환경공학회 편집위원" },
+      { k: "research", l: "Research Activities (연구 활동·프로젝트·학회 발표)", t: "lines", hint: "한 줄에 하나" },
+      { k: "publications", l: "Publications (논문)", t: "lines", cls: "tall", hint: "한 줄에 하나. 뒤에 주소(https://doi.org/…)를 적으면 'Link' 단추가 생깁니다. 주소를 안 적어도 Publication 에 등록된 논문과 제목이 같으면 그 논문의 링크로 자동 연결됩니다. [글자](주소) 로 쓰면 글자에 링크가 걸립니다." },
+      { k: "patents", l: "Patents (특허)", t: "lines", hint: "한 줄에 하나. 뒤에 주소(특허정보 사이트 등)를 적으면 'Link' 단추가 생깁니다." },
     ] },
     { id: "alumni", label: "졸업생", path: "members.alumni", kind: "list", title: (i) => i.nameKo, sub: (i) => i.degree,
       blank: { nameKo: "", nameEn: "", degree: "", thesis: "", current: "" }, fields: [
