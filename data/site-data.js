@@ -1,4 +1,4 @@
-/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 16. 오전 10:08:20 GitHub에 올림)
+/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 16. 오전 10:14:19 GitHub에 올림)
    직접 고치는 방법은 README.md 참고. */
 window.SITE_DATA = {
   "lab": {
@@ -200,22 +200,30 @@ window.SITE_DATA = {
         "activities": []
       },
       {
-        "nameKo": "박교수",
-        "nameEn": "Kyo-su Park",
+        "nameKo": "라빈드란",
+        "nameEn": "B. Ravindran",
         "role": "professor",
-        "title": "교수 / Professor",
-        "photo": "",
-        "email": "professor4@university.ac.kr",
-        "phone": "",
+        "title": "부교수 /Associate Professor",
+        "photo": "assets/uploads/mxpftm72-0.png",
+        "email": "ravindran@kyonggi.ac.kr",
+        "phone": "031-249-1329",
         "office": "",
         "profile": [
-          "**2012** Ph.D., Environmental Management, OO University",
-          "**2016 - Present** Professor, Kyonggi University"
+          "**Present**, Kyonggi University, Associate Professor, Dept. of Civil and Energy System Engineering",
+          "**2018 -**, Kyonggi University, Assistant Professor, Dept. of Environmental Energy Engineering",
+          "**2015 - 2017**, National Institute of Animal Science (NIAS), Rural Development Administration, Postdoctoral Researcher, Animal Environment Division",
+          "**2014 - 2015**, Durban University of Technology, Postdoctoral Researcher, Dept. of Biotechnology",
+          "**2013 - 2014**, University of Fort Hare, Postdoctoral Researcher, Dept. of Agronomy",
+          "**2011 - 2012**, Hong Kong Baptist University, Visiting Researcher, Sino-Forest Applied Research Centre for Pearl River Delta Environment (ARCPE)",
+          "**2003 - 2011**, CSIR-Central Leather Research Institute, Senior Research Fellow & Project Assistant",
+          "**2006 - 2013**, University of Madras, Ph.D., Environmental Engineering (CSIR-Central Leather Research Institute)",
+          "**2001 - 2003**, Bharathidasan University, M.S., Microbiology"
         ],
         "interests": [
-          "ESG management",
-          "Life-cycle assessment",
-          "Circular economy"
+          "Organic Waste Management and Resource Recovery",
+          "Composting and Anaerobic Digestion",
+          "Biochar Applications and Sustainable Agriculture",
+          "Environmental Biotechnology and Nanotechnology"
         ],
         "activities": [
           "**2019 - Present** Advisory Committee, OO Ministry"
