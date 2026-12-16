@@ -1,4 +1,4 @@
-/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 16. 오후 2:25:56 GitHub에 올림)
+/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 16. 오후 3:24:23 GitHub에 올림)
    직접 고치는 방법은 README.md 참고. */
 window.SITE_DATA = {
   "lab": {
@@ -18,36 +18,32 @@ window.SITE_DATA = {
     "heroSmall": "Welcome to",
     "heroTitle": "C&C Laboratory",
     "heroText": "C&C Laboratory is an environmental engineering research group working on carbon-negative biotechnology and circular resource systems. Our current research covers gas fermentation of CO₂ and H₂ into ethanol, hydrothermal liquefaction of microalgae into biocrude, anaerobic digestion of organic waste, and ESG management for sustainable industry.",
+    "slideInterval": 5,
     "slides": [
       {
         "image": "assets/slides/esg.webp",
         "title": "ESG",
-        "href": "research.html#esg",
-        "desc": "지속가능한 산업을 위한 환경·사회·지배구조 전략과 탄소중립 경영"
+        "href": "research.html#esg"
       },
       {
         "image": "assets/slides/water-treatment.webp",
         "title": "Water Treatment",
-        "href": "research.html",
-        "desc": "하·폐수의 고도처리와 자원 회수를 위한 공정 연구"
+        "href": "research.html"
       },
       {
         "image": "assets/slides/resource-circulation.webp",
         "title": "Resource Circulation",
-        "href": "research.html#anaerobic-digestion",
-        "desc": "유기성 폐자원의 혐기성 소화와 순환경제형 자원화"
+        "href": "research.html#anaerobic-digestion"
       },
       {
         "image": "assets/slides/renewable-energy.webp",
         "title": "Renewable Energy",
-        "href": "research.html#gas-fermentation",
-        "desc": "CO₂·H₂ 가스발효와 미세조류 수열액화를 통한 바이오연료 생산"
+        "href": "research.html#gas-fermentation"
       },
       {
         "image": "assets/slides/ccus.webp",
         "title": "CCUS",
-        "href": "research.html#gas-fermentation",
-        "desc": "이산화탄소 포집·활용·저장으로 탄소 네거티브 실현"
+        "href": "research.html#gas-fermentation"
       }
     ],
     "recentPapersTitle": "Publications",
@@ -652,8 +648,16 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-16T07:00:00.000Z",
+  "updatedAt": "2026-12-16T06:24:23.550Z",
   "activities": [
+    {
+      "date": "2026-12-16",
+      "title": "2026년 한국환경분석학회 추계학술대회",
+      "content": "으야야야",
+      "images": [
+        "assets/uploads/mxpqvkfy-0.jpg"
+      ]
+    },
     {
       "date": "2026-11-11",
       "title": "(사)한국폐기물자원순환학회 2026년도 추계학술대회",
@@ -664,7 +668,9 @@ window.SITE_DATA = {
       "date": "2026-09-16",
       "title": "한국청정기술학회 2026년도 추계 총회 및 학술대회",
       "content": "",
-      "images": []
+      "images": [
+        "assets/uploads/mxpqvmmo-1.jpg"
+      ]
     },
     {
       "date": "2026-08-20",
@@ -688,43 +694,65 @@ window.SITE_DATA = {
       "date": "2026-05-13",
       "title": "2026년 한국냄새환경학회 제46회 정기학술대회",
       "content": "",
-      "images": []
+      "images": [
+        "assets/uploads/mxpqvohe-2.jpg",
+        "assets/uploads/mxpqvqcs-3.jpg"
+      ]
     },
     {
       "date": "2026-05-07",
       "title": "2026년 한국환경분석학회 춘계학술대회",
       "content": "",
-      "images": []
+      "images": [
+        "assets/uploads/mxpqvs1f-4.jpg",
+        "assets/uploads/mxpqvtod-5.jpg"
+      ]
     },
     {
       "date": "2026-03-18",
       "title": "한국청정기술학회 2026년도 춘계 총회 및 학술대회",
       "content": "",
-      "images": []
+      "images": [
+        "assets/uploads/mxpqvvi6-6.jpg"
+      ]
     },
     {
       "date": "2025-12-23",
       "title": "2025년 C&C Lab Membership training",
       "content": "",
-      "images": []
+      "images": [
+        "assets/uploads/mxpqvxhc-7.jpg"
+      ]
     },
     {
       "date": "2025-11-13",
       "title": "2025년 한국폐기물자원순환학회 추계학술대회",
       "content": "",
-      "images": []
+      "images": [
+        "assets/uploads/mxpqvz3s-8.jpg"
+      ]
     },
     {
       "date": "2025-09-24",
       "title": "한국청정기술학회 2025년도 추계총회 및 학술대회",
       "content": "",
-      "images": []
+      "images": [
+        "assets/uploads/mxpqw0nz-9.jpg",
+        "assets/uploads/mxpqw24c-10.jpg",
+        "assets/uploads/mxpqw3s5-11.jpg",
+        "assets/uploads/mxpqw5ae-12.jpg"
+      ]
     },
     {
       "date": "2025-08-27",
       "title": "2025 한국토양비료학회 제57차 총회 및 정기학술대회",
       "content": "",
-      "images": []
+      "images": [
+        "assets/uploads/mxpqw77j-13.jpg",
+        "assets/uploads/mxpqw97w-14.jpg",
+        "assets/uploads/mxpqwaqk-15.jpg",
+        "assets/uploads/mxpqwco3-16.jpg"
+      ]
     },
     {
       "date": "2025-07-10",
