@@ -1,4 +1,4 @@
-/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 16. 오전 10:18:44 GitHub에 올림)
+/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 16. 오전 10:59:42 GitHub에 올림)
    직접 고치는 방법은 README.md 참고. */
 window.SITE_DATA = {
   "lab": {
@@ -251,26 +251,27 @@ window.SITE_DATA = {
         "topic": "-"
       },
       {
-        "nameKo": "김연구",
-        "nameEn": "Yeon-gu Kim",
-        "role": "phd",
-        "photo": "",
-        "email": "student1@university.ac.kr",
-        "phone": "031-000-0001",
-        "since": "Since Spring 2022",
-        "topic": "CO₂/H₂ 가스 발효 에탄올 생산",
+        "nameKo": "안정윤",
+        "nameEn": "Jeongyoon Ahn",
+        "role": "professor",
+        "photo": "assets/uploads/mxphfyrx-0.png",
+        "email": "modelan7@naver.com",
+        "phone": "-",
+        "since": "-",
+        "topic": "ESG Management and Carbon Neutrality",
         "profile": [
-          "**2020** B.S., Environmental Engineering, Kyonggi University",
-          "**2022** M.S., Environmental Engineering, Kyonggi University"
+          "-"
         ],
         "interests": [
-          "Gas fermentation",
-          "Acetogen bioreactor design"
+          "- Carbon Capture and Utilization (CCU)",
+          "- CO₂ Methanation and Heterogeneous Catalysis",
+          "- Hydrogen Production and Electrochemical Processes",
+          "- Waste-to-Energy and Biogas Upgrading",
+          "- ESG Management and Carbon Neutrality"
         ],
-        "research": [
-          "Y. Kim et al., Enhanced ethanol productivity from CO₂ and H₂ using an immobilized acetogen bioreactor, Bioresource Technology (2026)",
-          "2025 대한환경공학회 추계학술대회 구두발표"
-        ]
+        "research": [],
+        "title": "Professor",
+        "office": "-"
       },
       {
         "nameKo": "이환경",
