@@ -1,4 +1,4 @@
-/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 15. 오후 11:20:47 GitHub에 올림)
+/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 16. 오전 10:08:20 GitHub에 올림)
    직접 고치는 방법은 README.md 참고. */
 window.SITE_DATA = {
   "lab": {
@@ -47,12 +47,12 @@ window.SITE_DATA = {
       }
     ],
     "recentPapersTitle": "Publications",
-    "recentPapersCount": 4,
+    "recentPapersCount": 3,
     "noticeTitle": "공지사항",
     "noticeCount": 3,
     "stats": [
       {
-        "label": "Completed Projects",
+        "label": "Ongoing Projects",
         "value": "",
         "icon": "project"
       },
@@ -65,11 +65,6 @@ window.SITE_DATA = {
         "label": "Research Members",
         "value": "",
         "icon": "member"
-      },
-      {
-        "label": "Winning Awards",
-        "value": "0",
-        "icon": "award"
       }
     ]
   },
@@ -180,26 +175,29 @@ window.SITE_DATA = {
         "topic": "Waste-to-Energy and Resource Recovery"
       },
       {
-        "nameKo": "이교수",
-        "nameEn": "Kyo-su Lee",
+        "nameKo": "응웬띤득",
+        "nameEn": "Nguyen D. Duc",
         "role": "professor",
-        "title": "교수 / Professor",
-        "photo": "",
-        "email": "professor3@university.ac.kr",
-        "phone": "",
+        "title": "부교수 /Associate Professor",
+        "photo": "assets/uploads/mxpflx2c-0.png",
+        "email": "nguyensyduc@gmail.com",
+        "phone": "010-4022-3979",
         "office": "",
         "profile": [
-          "**2010** Ph.D., Environmental Engineering, OO University",
-          "**2014 - Present** Professor, Kyonggi University"
+          "**Present**, Kyonggi University, Associate Professor, Dept. of Civil and Energy System Engineering",
+          "**2017.Dec**, Kyonggi University, Assistant Professor",
+          "**2016 - 2017.Nov**, Kyonggi University, Research Professor",
+          "**2014.Feb** Dankook University, Ph.D., Dept. of Energy and Environmental Engineering",
+          "**2011.Feb** Dankook University, M.S., Dept. of Energy and Environmental Engineering",
+          "**2005.Apr** Ho Chi Minh City University of Technology, B.S., Dept. of Environmental Engineering"
         ],
         "interests": [
-          "Anaerobic digestion",
-          "Biogas upgrading",
-          "Organic waste valorization"
+          "- Waste-to-Energy and Bioenergy Production",
+          "- Advanced Water and Wastewater Treatment",
+          "- Environmental Nanotechnology and Functional Materials",
+          "- Emerging Contaminants and Environmental Remediation"
         ],
-        "activities": [
-          "**2016 - Present** Member, Korean Society of Waste Management"
-        ]
+        "activities": []
       },
       {
         "nameKo": "박교수",
@@ -275,6 +273,22 @@ window.SITE_DATA = {
         "phone": "031-000-0001",
         "since": "Since Autumn 2023",
         "topic": "미세조류 수열액화 바이오크루드"
+      },
+      {
+        "nameKo": "",
+        "nameEn": "",
+        "role": "ms",
+        "title": "",
+        "photo": "",
+        "email": "",
+        "phone": "",
+        "office": "",
+        "since": "",
+        "topic": "",
+        "profile": [],
+        "interests": [],
+        "activities": [],
+        "research": []
       },
       {
         "nameKo": "박순환",
@@ -583,6 +597,5 @@ window.SITE_DATA = {
       "href": "https://www.nrf.re.kr/"
     }
   ],
-  "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-16T00:30:00.000Z"
+  "privacyUrl": "https://www.kyonggi.ac.kr/"
 };
