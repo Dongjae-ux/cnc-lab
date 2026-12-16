@@ -492,11 +492,11 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2026,
       "title": "폴리락트산(PLA)-음폐수 병합 혐기성 소화를 위한 열-알칼리 전처리 조건 및 최적 투입비 결정: RSM과 동역학 분석의 통합적 접근",
-      "authors": "",
-      "venue": "Clean Technology",
-      "journal": "",
+      "authors": "N. K. Kim, S. W. Chang",
+      "venue": "Clean Technology, vol. 32(3), pp. 249-260",
+      "journal": "Clean Technology",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.7464/ksct.2026.32.3.249"
     },
     {
       "type": "dom_conf",
@@ -1602,11 +1602,11 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2024,
       "title": "생분해성 코팅 요소 종류별 질소 용출 및 온실가스 발생량에 미치는 영향",
-      "authors": "",
-      "venue": "유기물자원화",
-      "journal": "",
+      "authors": "J. Choi, J. D. Shin, H. J. Cho, W. J. Chung, S. B. Lee, S. I. Yun",
+      "venue": "Journal of the Korea Organic Resources Recycling Association, vol. 32(1), pp. 49-59",
+      "journal": "Journal of the Korea Organic Resources Recycling Association",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.17137/korrae.2024.32.1.49"
     },
     {
       "type": "int_journal",
@@ -2452,21 +2452,21 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2022,
       "title": "유기물부하량 증가에 따른 음폐수 혐기성소화의 특성 분석",
-      "authors": "",
-      "venue": "한국환경과학회지",
-      "journal": "",
+      "authors": "J. H. Jeung, W. J. Chung, S. W. Chang, J. T. Kim, S. Y. Jeong, S. Y. Yang",
+      "venue": "Journal of Environmental Science International, vol. 31(12), pp. 1127-1134",
+      "journal": "Journal of Environmental Science International",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.5322/JESI.2022.31.12.1127"
     },
     {
       "type": "dom_journal",
       "year": 2022,
       "title": "생물학적 탈질공정에서 외부탄소원으로 음식물류 폐기물 건조응축수의 적용성 평가",
-      "authors": "",
-      "venue": "대한환경공학회지",
-      "journal": "",
+      "authors": "J. H. Jeung, T. Y. Kim, Y. K. Kim, J. J. Song, S. W. Chang, W. J. Chung",
+      "venue": "Journal of Korean Society of Environmental Engineers, vol. 44(7), pp. 235-241",
+      "journal": "Journal of Korean Society of Environmental Engineers",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.4491/ksee.2022.44.7.235"
     },
     {
       "type": "int_journal",
@@ -3202,11 +3202,11 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2021,
       "title": "황화수소 상온 산화를 위한 바나듐계 촉매의 제조 조건 최적화 연구",
-      "authors": "",
-      "venue": "공업화학",
-      "journal": "",
+      "authors": "H. Kang, Y. H. Lee, S. C. Kim, S. W. Chang, S. S. Kim",
+      "venue": "Applied Chemistry for Engineering, vol. 32(3), pp. 326-331",
+      "journal": "Applied Chemistry for Engineering",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.14478/ace.2021.1028"
     },
     {
       "type": "int_journal",
@@ -3782,21 +3782,21 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2020,
       "title": "전기분해공정을 이용한 유기물저감 및 수소 생산을 위한 최적 조건에 관한 연구",
-      "authors": "",
-      "venue": "한국수소및신에너지학회논문집",
-      "journal": "",
+      "authors": "J. AHN, Y. RO, S. CHANG",
+      "venue": "Transctions of the Korean Hydrogen and New Energy Society, vol. 31(6), pp. 546-552",
+      "journal": "Transctions of the Korean Hydrogen and New Energy Society",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.7316/KHNES.2020.31.6.546"
     },
     {
       "type": "dom_journal",
       "year": 2020,
       "title": "전기방사로 제작된 재이용 가능한 PAN/제올라이트 섬유의 암모니아 흡착 특성",
-      "authors": "",
-      "venue": "한국환경농학회지",
-      "journal": "",
+      "authors": "Y. H. Ro, W. J. Chung, S. W. Chang",
+      "venue": "Korean Journal of Environmental Agriculture, vol. 39(4), pp. 281-288",
+      "journal": "Korean Journal of Environmental Agriculture",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.5338/KJEA.2020.39.4.33"
     },
     {
       "type": "dom_conf",
@@ -3852,31 +3852,31 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2020,
       "title": "호기 퇴비화 시 바이오차 혼합 비율에 따른 계분 및 우분 퇴비의 이화학적 특성에 미치는 영향",
-      "authors": "",
-      "venue": "한국폐기물자원순환학회지",
-      "journal": "",
+      "authors": "Y. H. Ro, W. J. Chung, R. Balasubramani, S. W. Chang, H. Kim, J. D. Shin",
+      "venue": "Journal of Korea Society of Waste Management, vol. 37(07), pp. 443-450",
+      "journal": "Journal of Korea Society of Waste Management",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.9786/kswm.2020.37.7.443"
     },
     {
       "type": "dom_journal",
       "year": 2020,
       "title": "폐콘크리트를 매립가스(LFG) 배제층으로 활용한 황화수소(H2S)의 저감 특성 연구",
-      "authors": "",
-      "venue": "한국폐기물자원순환학회지",
-      "journal": "",
+      "authors": "H. S. Oh, H. S. Kim, J. Y. Lee, Y. H. Ro, W. J. Chung",
+      "venue": "Journal of Korea Society of Waste Management, vol. 37(07), pp. 502-511",
+      "journal": "Journal of Korea Society of Waste Management",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.9786/kswm.2020.37.7.502"
     },
     {
       "type": "dom_journal",
       "year": 2020,
       "title": "왕겨 활성 바이오차 혼합 비율에 따른 우분 호기소화 시 온실가스 발생 특성",
-      "authors": "",
-      "venue": "한국환경농학회지",
-      "journal": "",
+      "authors": "Y. Ro, W. Chung, S. Chung, I. Jung, H. Na, M. Kim, J. Shin",
+      "venue": "Korean Journal of Environmental Agriculture, vol. 39(3), pp. 222-227",
+      "journal": "Korean Journal of Environmental Agriculture",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.5338/KJEA.2020.39.3.26"
     },
     {
       "type": "dom_conf",
@@ -4512,21 +4512,21 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2019,
       "title": "Box-Behnken Design 기반 반류수 응집처리 시 최적인자 도출에 관한 연구",
-      "authors": "",
-      "venue": "한국폐기물자원순환학회지",
-      "journal": "",
+      "authors": "T. Y. Kim, J. J. Lee, S. W. Chang",
+      "venue": "Journal of Korea Society of Waste Management, vol. 36(01), pp. 73-81",
+      "journal": "Journal of Korea Society of Waste Management",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.9786/kswm.2019.36.1.73"
     },
     {
       "type": "dom_journal",
       "year": 2019,
       "title": "CO2 메탄화 반응을 위한 Ni 기반 Disk Type 촉매의 제조최적화에 관한 연구",
-      "authors": "",
-      "venue": "한국환경과학회지",
-      "journal": "",
+      "authors": "J. J. Lee, D. H. Moon, S. W. Chang",
+      "venue": "Journal of Environmental Science International, vol. 28(1), pp. 65-73",
+      "journal": "Journal of Environmental Science International",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.5322/JESI.2019.28.1.65"
     },
     {
       "type": "int_journal",
@@ -5152,11 +5152,11 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2018,
       "title": "축산 및 농업폐기물의 동시 혐기소화공정 적용성 평가 연구",
-      "authors": "",
-      "venue": "한국폐기물자원순환학회지",
-      "journal": "",
+      "authors": "S. W. Chang",
+      "venue": "Journal of Korea Society of Waste Management, vol. 35(02), pp. 1-8",
+      "journal": "Journal of Korea Society of Waste Management",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.9786/kswm.2018.35.1.1"
     },
     {
       "type": "int_journal",
@@ -5512,31 +5512,31 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2017,
       "title": "바이오갈대와 바이오여재를 적용한 인공습지의 효율성 및 독 성평가",
-      "authors": "",
-      "venue": "환경생물",
-      "journal": "",
+      "authors": "D. K. Park, S. W. Chang, H. Choi",
+      "venue": "Environmental Biology Research, vol. 35(4), pp. 654-661",
+      "journal": "Environmental Biology Research",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.11626/KJEB.2017.35.4.654"
     },
     {
       "type": "dom_journal",
       "year": 2017,
       "title": "파일럿 규모의 LID공법을 적용한 축산폐수 처리수에 대한 생태독성 평가",
-      "authors": "",
-      "venue": "환경생물",
-      "journal": "",
+      "authors": "D. K. Park, S. W. Chang, H. Choi",
+      "venue": "Environmental Biology Research, vol. 35(4), pp. 662-669",
+      "journal": "Environmental Biology Research",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.11626/KJEB.2017.35.4.662"
     },
     {
       "type": "dom_journal",
       "year": 2017,
       "title": "전기방사법을 이용한 수처리용 막 제조 조건 최적화 연구",
-      "authors": "",
-      "venue": "대한환경공학회지",
-      "journal": "",
+      "authors": "S. H. Lee, S. Y. Choi, S. W. Chang, S. S. Kim",
+      "venue": "Journal of Korean Society of Environmental Engineers, vol. 39(8), pp. 456-461",
+      "journal": "Journal of Korean Society of Environmental Engineers",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.4491/KSEE.2017.39.8.456"
     },
     {
       "type": "int_journal",
@@ -5652,21 +5652,21 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2016,
       "title": "토착 미생물을 이용한 MTBE와 BTEX의 혐기성 생분해 연구",
-      "authors": "",
-      "venue": "지하수토양환경",
-      "journal": "",
+      "authors": "W. J. Chung, S. W. Chang",
+      "venue": "Journal of Soil and Groundwater Environment, vol. 21(3), pp. 88-94",
+      "journal": "Journal of Soil and Groundwater Environment",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.7857/JSGE.2016.21.3.088"
     },
     {
       "type": "dom_journal",
       "year": 2016,
       "title": "광학을 이용한 SV30 자동측정장치개발 및 신뢰도 평가 연구",
-      "authors": "",
-      "venue": "한국폐기물자원순환학회지",
-      "journal": "",
+      "authors": "W. J. Chung, S. M. Hong, H. L. Kim, S. W. Chang",
+      "venue": "Journal of Korea Society of Waste Management, vol. 33(4), pp. 391-397",
+      "journal": "Journal of Korea Society of Waste Management",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.9786/kswm.2016.33.4.391"
     },
     {
       "type": "dom_journal",
@@ -5732,11 +5732,11 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2016,
       "title": "습식산화법을 이용한 제강분진 내 아연회수에 관한 연구",
-      "authors": "",
-      "venue": "한국환경과학회지",
-      "journal": "",
+      "authors": "D. H. Moon, J. H. Jeung, S. W. Chang",
+      "venue": "Journal of Environmental Science International, vol. 25(2), pp. 331-336",
+      "journal": "Journal of Environmental Science International",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.5322/JESI.2016.25.2.331"
     },
     {
       "type": "int_journal",
@@ -5892,11 +5892,11 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2015,
       "title": "습식산화법을 이용한 제강분진 내 아연회수를 위한최적조건 도출에 관한 연구(Part I; 침출공정)",
-      "authors": "",
-      "venue": "자원리싸이클링",
-      "journal": "",
+      "authors": "D. H. Moon, S. W. Ahn, H. L. Kim, J. T. Kim, S. W. Chang",
+      "venue": "Journal of the Korean Institute of Resources Recycling, vol. 24(3), pp. 27-33",
+      "journal": "Journal of the Korean Institute of Resources Recycling",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.7844/kirr.2015.24.3.27"
     },
     {
       "type": "dom_conf",
@@ -8969,92 +8969,7 @@ window.SITE_DATA = {
       "period": "2023.03 ~ 2024.12"
     }
   ],
-  "notices": [
-    {
-      "date": "2026-11-11",
-      "title": "[행사] 한양에너지환경연구원 주최 및 주관 바이오차 국제 포럼 개최",
-      "content": "한양에너지환경연구원이 11월 19일 바이오차 국제 포럼을 개최했으며, 정우진 교수가 연사로 참여했다. 포럼에서는 바이오차 탄소제거 기술, 국제 탄소시장 및 해외 실증·사업화 방안을 다뤘다.",
-      "link": "https://iee.hanyang.ac.kr/community/notice.php?category=11&code=notice&idx=212&ptype=view"
-    },
-    {
-      "date": "2026-11-06",
-      "title": "경기대, 연구산학협력 성과 공유…우수 연구자 시상",
-      "content": "경기대학교가 우수 연구자 시상식과 연구혁신 비전 선포식을 개최했다. 응웬띤득 교수는 연구혁신 및 산학협력 분야 Luminary Award 수상자로 선정됐다.",
-      "link": "https://mobile.newsis.com/view_amp.html?ar_id=NISX20261106_0003858531"
-    },
-    {
-      "date": "2026-08-26",
-      "title": "[세미나]미세조류에서 연료료: HTL 조건이 바이오크루드의 품질과 조성을 어떻게 변화시키는가",
-      "content": "정우진 교수는 6월 26일 한양대학교에서 미세조류 수열액화(HTL) 공정조건이 바이오크루드의 수율과 품질·조성에 미치는 영향을 설명했다. 연료 품질 개선과 후속 정제공정 연계 가능성을 소개했다.",
-      "link": "https://bk21foureree.hanyang.ac.kr/front/support/view?id=678"
-    },
-    {
-      "date": "2026-07-28",
-      "title": "[인사] 경기대",
-      "content": "경기대학교의 주요 보직 인사발령을 보도했다. 장순웅 교수는 공학대학원장으로 임명됐다.",
-      "link": "https://www.yna.co.kr/view/AKR20260728119000061?section=local%2Fgyeonggi%2Fbulletin"
-    },
-    {
-      "date": "2026-06-18",
-      "title": "수원특례시·경기대학교, '지구로운 캠퍼스 조성 추진단' 위촉",
-      "content": "수원시와 경기대학교가 학생 41명을 지구로운 캠퍼스 조성 추진단으로 위촉했다. 장순웅 창의공과대학장이 참석했으며 추진단은 탄소중립 실천과 친환경 교육·체험 등을 추진한다.",
-      "link": "https://www.dailian.co.kr/news/view/1657171/%EC%88%98%EC%9B%90%ED%8A%B9%EB%A1%80%EC%8B%9C%EA%B2%BD%EA%B8%B0%EB%8C%80%ED%95%99%EA%B5%90-%EC%A7%80%EA%B5%AC%EB%A1%9C%EC%9A%B4-%EC%BA%A0%ED%8D%BC%EC%8A%A4-2026"
-    },
-    {
-      "date": "2025-11-17",
-      "title": "[문화더하기] 저기 혹시, 리필되나요?",
-      "content": "경기대뉴스가 리필스테이션의 친환경 소비 효과를 취재했다. 정우진 교수는 다회용기 사용에 따른 플라스틱 폐기물 및 탄소발자국 저감 효과를 설명했다.",
-      "link": "https://kgunews.com/skin/news/basic/view_pop.php?v_idx=5893"
-    },
-    {
-      "date": "2025-07-22",
-      "title": "[인사] 경기대학교",
-      "content": "경기대학교의 주요 보직 인사발령을 보도했다. 장순웅 교수는 창의공과대학장으로 임명됐다.",
-      "link": "https://www.pressian.com/pages/articles/2025072213591371885"
-    },
-    {
-      "date": "2025-04-23",
-      "title": "수원특례시-경기대, 지구로운 캠퍼스 조성 추진단 위촉",
-      "content": "수원시와 경기대학교가 학생 36명을 지구로운 캠퍼스 조성 추진단으로 위촉했다. 장순웅 창의공과대학장이 위촉식에 참석했으며 학생들은 탄소중립 캠페인 및 환경교육 등을 수행할 예정이다.",
-      "link": "https://www.dailian.co.kr/news/view/1489307/%EC%88%98%EC%9B%90%ED%8A%B9%EB%A1%80%EC%8B%9C-%EA%B2%BD%EA%B8%B0%EB%8C%80-%EC%A7%80%EA%B5%AC%EB%A1%9C%EC%9A%B4-%EC%BA%A0%ED%8D%BC%EC%8A%A4-%EC%A1%B0-2025"
-    },
-    {
-      "date": "2024-08-28",
-      "title": "[세미나] 환경산업과 RE100",
-      "content": "정우진 교수는 7월 5일 한양대학교 세미나에서 퇴비화 공정의 부숙 모니터링 시스템을 소개했다. 온도·습도·pH 등 핵심 인자의 자동 수집과 분석을 통한 부숙도 평가 및 공정 최적화 방안을 설명했다.",
-      "link": "https://bk21foureree.hanyang.ac.kr/front/support/view?id=347&page=5"
-    },
-    {
-      "date": "2024-07-22",
-      "title": "[인사] 경기대학교",
-      "content": "경기대학교의 주요 교내 보직 인사발령을 보도했다. 장순웅 교수는 창의공과대학장으로 임명됐다.",
-      "link": "https://www.kyeonggi.com/article/20240722580071"
-    },
-    {
-      "date": "2023-09-07",
-      "title": "이재준 수원시장, \"모든 부서가 '탄소중립 그린도시' 조성에 힘 모아야\"",
-      "content": "수원시의 탄소중립 그린도시 사업 시행계획 중간보고회와 부서 간 협력 방안을 보도했다. 장순웅 교수가 자원순환 분야 총괄계획단 위원으로 위촉된 사실을 함께 언급했다.",
-      "link": "https://www.ajunews.com/view/20230907164054025"
-    },
-    {
-      "date": "2023-02-20",
-      "title": "수원시,시민과 함께‘탄소중립 그린도시’만들어간다",
-      "content": "수원시가 탄소중립 그린도시 시행계획 수립용역 착수보고회를 열었다. 기사에는 장순웅 교수가 자원순환 분야 총괄계획단 위원으로 위촉됐다는 내용이 포함됐다.",
-      "link": "https://news.suwon.go.kr/?p=71&reqIdx=202302201802484665&viewMode=view"
-    },
-    {
-      "date": "2023-02-07",
-      "title": "수원시, 2023년도 제1회 통합물관리위원회 개최",
-      "content": "장순웅 교수는 제5기 수원시 통합물관리위원회 부위원장으로서 제1회 위원회 회의를 주재했다. 회의에서는 물 재이용, 지하수 수질검사, 하수처리수 재이용 등 물관리 실천계획을 논의했다.",
-      "link": "https://www.suwon.go.kr/web/board/BD_board.view.do?bbsCd=1043&seq=20230207100042309"
-    },
-    {
-      "date": "2023-01-26",
-      "title": "수원시, ‘탄소중립 그린도시 조성사업 총괄계획단(MP)’위촉",
-      "content": "수원시 탄소중립 그린도시 조성사업 총괄계획단 위촉식 소식을 게재했다. 장순웅 교수는 자원순환 분야 위원으로 선정돼 사업 전 과정의 전문 자문을 맡는다.",
-      "link": "https://news.suwon.go.kr/?mode=blog&p=71&page=22&reqIdx=202301261627582069&viewMode=view"
-    }
-  ],
+  "notices": [],
   "information": {
     "addressKo": "(16227) 경기도 수원시 영통구 광교산로 154-42 경기대학교 공학관 000호",
     "addressEn": "154-42 Gwanggyosan-ro, Yeongtong-gu, Suwon-si, Gyeonggi-do, Republic of Korea",
@@ -9084,7 +8999,7 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-16T07:38:14.239Z",
+  "updatedAt": "2026-12-16T09:30:00.000Z",
   "activities": [
     {
       "date": "2026-12-16",
@@ -9195,6 +9110,92 @@ window.SITE_DATA = {
       "title": "한국청정기술학회 '제5회 청정기술강좌'",
       "content": "",
       "images": []
+    }
+  ],
+  "news": [
+    {
+      "date": "2026-11-11",
+      "title": "[행사] 한양에너지환경연구원 주최 및 주관 바이오차 국제 포럼 개최",
+      "content": "한양에너지환경연구원이 11월 19일 바이오차 국제 포럼을 개최했으며, 정우진 교수가 연사로 참여했다. 포럼에서는 바이오차 탄소제거 기술, 국제 탄소시장 및 해외 실증·사업화 방안을 다뤘다.",
+      "link": "https://iee.hanyang.ac.kr/community/notice.php?category=11&code=notice&idx=212&ptype=view"
+    },
+    {
+      "date": "2026-11-06",
+      "title": "경기대, 연구산학협력 성과 공유…우수 연구자 시상",
+      "content": "경기대학교가 우수 연구자 시상식과 연구혁신 비전 선포식을 개최했다. 응웬띤득 교수는 연구혁신 및 산학협력 분야 Luminary Award 수상자로 선정됐다.",
+      "link": "https://mobile.newsis.com/view_amp.html?ar_id=NISX20261106_0003858531"
+    },
+    {
+      "date": "2026-08-26",
+      "title": "[세미나]미세조류에서 연료료: HTL 조건이 바이오크루드의 품질과 조성을 어떻게 변화시키는가",
+      "content": "정우진 교수는 6월 26일 한양대학교에서 미세조류 수열액화(HTL) 공정조건이 바이오크루드의 수율과 품질·조성에 미치는 영향을 설명했다. 연료 품질 개선과 후속 정제공정 연계 가능성을 소개했다.",
+      "link": "https://bk21foureree.hanyang.ac.kr/front/support/view?id=678"
+    },
+    {
+      "date": "2026-07-28",
+      "title": "[인사] 경기대",
+      "content": "경기대학교의 주요 보직 인사발령을 보도했다. 장순웅 교수는 공학대학원장으로 임명됐다.",
+      "link": "https://www.yna.co.kr/view/AKR20260728119000061?section=local%2Fgyeonggi%2Fbulletin"
+    },
+    {
+      "date": "2026-06-18",
+      "title": "수원특례시·경기대학교, '지구로운 캠퍼스 조성 추진단' 위촉",
+      "content": "수원시와 경기대학교가 학생 41명을 지구로운 캠퍼스 조성 추진단으로 위촉했다. 장순웅 창의공과대학장이 참석했으며 추진단은 탄소중립 실천과 친환경 교육·체험 등을 추진한다.",
+      "link": "https://www.dailian.co.kr/news/view/1657171/%EC%88%98%EC%9B%90%ED%8A%B9%EB%A1%80%EC%8B%9C%EA%B2%BD%EA%B8%B0%EB%8C%80%ED%95%99%EA%B5%90-%EC%A7%80%EA%B5%AC%EB%A1%9C%EC%9A%B4-%EC%BA%A0%ED%8D%BC%EC%8A%A4-2026"
+    },
+    {
+      "date": "2025-11-17",
+      "title": "[문화더하기] 저기 혹시, 리필되나요?",
+      "content": "경기대뉴스가 리필스테이션의 친환경 소비 효과를 취재했다. 정우진 교수는 다회용기 사용에 따른 플라스틱 폐기물 및 탄소발자국 저감 효과를 설명했다.",
+      "link": "https://kgunews.com/skin/news/basic/view_pop.php?v_idx=5893"
+    },
+    {
+      "date": "2025-07-22",
+      "title": "[인사] 경기대학교",
+      "content": "경기대학교의 주요 보직 인사발령을 보도했다. 장순웅 교수는 창의공과대학장으로 임명됐다.",
+      "link": "https://www.pressian.com/pages/articles/2025072213591371885"
+    },
+    {
+      "date": "2025-04-23",
+      "title": "수원특례시-경기대, 지구로운 캠퍼스 조성 추진단 위촉",
+      "content": "수원시와 경기대학교가 학생 36명을 지구로운 캠퍼스 조성 추진단으로 위촉했다. 장순웅 창의공과대학장이 위촉식에 참석했으며 학생들은 탄소중립 캠페인 및 환경교육 등을 수행할 예정이다.",
+      "link": "https://www.dailian.co.kr/news/view/1489307/%EC%88%98%EC%9B%90%ED%8A%B9%EB%A1%80%EC%8B%9C-%EA%B2%BD%EA%B8%B0%EB%8C%80-%EC%A7%80%EA%B5%AC%EB%A1%9C%EC%9A%B4-%EC%BA%A0%ED%8D%BC%EC%8A%A4-%EC%A1%B0-2025"
+    },
+    {
+      "date": "2024-08-28",
+      "title": "[세미나] 환경산업과 RE100",
+      "content": "정우진 교수는 7월 5일 한양대학교 세미나에서 퇴비화 공정의 부숙 모니터링 시스템을 소개했다. 온도·습도·pH 등 핵심 인자의 자동 수집과 분석을 통한 부숙도 평가 및 공정 최적화 방안을 설명했다.",
+      "link": "https://bk21foureree.hanyang.ac.kr/front/support/view?id=347&page=5"
+    },
+    {
+      "date": "2024-07-22",
+      "title": "[인사] 경기대학교",
+      "content": "경기대학교의 주요 교내 보직 인사발령을 보도했다. 장순웅 교수는 창의공과대학장으로 임명됐다.",
+      "link": "https://www.kyeonggi.com/article/20240722580071"
+    },
+    {
+      "date": "2023-09-07",
+      "title": "이재준 수원시장, \"모든 부서가 '탄소중립 그린도시' 조성에 힘 모아야\"",
+      "content": "수원시의 탄소중립 그린도시 사업 시행계획 중간보고회와 부서 간 협력 방안을 보도했다. 장순웅 교수가 자원순환 분야 총괄계획단 위원으로 위촉된 사실을 함께 언급했다.",
+      "link": "https://www.ajunews.com/view/20230907164054025"
+    },
+    {
+      "date": "2023-02-20",
+      "title": "수원시,시민과 함께‘탄소중립 그린도시’만들어간다",
+      "content": "수원시가 탄소중립 그린도시 시행계획 수립용역 착수보고회를 열었다. 기사에는 장순웅 교수가 자원순환 분야 총괄계획단 위원으로 위촉됐다는 내용이 포함됐다.",
+      "link": "https://news.suwon.go.kr/?p=71&reqIdx=202302201802484665&viewMode=view"
+    },
+    {
+      "date": "2023-02-07",
+      "title": "수원시, 2023년도 제1회 통합물관리위원회 개최",
+      "content": "장순웅 교수는 제5기 수원시 통합물관리위원회 부위원장으로서 제1회 위원회 회의를 주재했다. 회의에서는 물 재이용, 지하수 수질검사, 하수처리수 재이용 등 물관리 실천계획을 논의했다.",
+      "link": "https://www.suwon.go.kr/web/board/BD_board.view.do?bbsCd=1043&seq=20230207100042309"
+    },
+    {
+      "date": "2023-01-26",
+      "title": "수원시, ‘탄소중립 그린도시 조성사업 총괄계획단(MP)’위촉",
+      "content": "수원시 탄소중립 그린도시 조성사업 총괄계획단 위촉식 소식을 게재했다. 장순웅 교수는 자원순환 분야 위원으로 선정돼 사업 전 과정의 전문 자문을 맡는다.",
+      "link": "https://news.suwon.go.kr/?mode=blog&p=71&page=22&reqIdx=202301261627582069&viewMode=view"
     }
   ]
 };

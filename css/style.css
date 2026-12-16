@@ -265,8 +265,8 @@ a.pub-title:hover { color: var(--green-700); }
 .pub-item .pub-meta { font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.7; }
 .pub-item .pub-meta .authors { color: #555; }
 .pdf-ico {
-  flex: none; width: 26px; height: 26px; border-radius: 4px;
-  background: var(--green-500); color: #fff; font-size: 10px; font-weight: 700;
+  flex: none; min-width: 26px; height: 26px; padding: 0 8px; border-radius: 4px;
+  background: var(--green-500); color: #fff; font-size: 11px; font-weight: 700;
   display: flex; align-items: center; justify-content: center;
 }
 .pdf-ico:hover { background: var(--green-700); }

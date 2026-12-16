@@ -30,7 +30,7 @@
     D.members.researchers = [...profs.map((p) => ({ role: "professor", ...p })), ...(D.members.students || [])];
   }
   D.members.alumni = D.members.alumni || [];
-  D.publications = D.publications || []; D.projects = D.projects || []; D.notices = D.notices || [];
+  D.publications = D.publications || []; D.projects = D.projects || []; D.notices = D.notices || []; D.news = D.news || [];
   // 예전 앨범(album) → Activity 글로 변환
   if (!D.activities) D.activities = (D.album || []).map((a) => ({ date: a.date || "", title: a.caption || "", content: "", images: a.image ? [a.image] : [] }));
   // 예전 논문 분류 → 국내/해외 + 종류 조합으로 변환
@@ -62,7 +62,7 @@
 
   // 논문 분류: 탭(종류) 4개 × 국내/해외. type 값은 "dom_journal", "int_conf" 처럼 지역_종류
   const PUB_CATS = [
-    { id: "journal", label: "Journals" },
+    { id: "journal", label: "Paper" },
     { id: "conf", label: "Conference" },
     { id: "patent", label: "Patents" },
     { id: "book", label: "Books" },
@@ -102,6 +102,7 @@
     { id: "project", label: "Project", href: "project.html" },
     { id: "board", label: "Board", href: "board.html", sub: [
       { label: "Notice", href: "board.html?tab=notice" },
+      { label: "News", href: "board.html?tab=news" },
       { label: "Activity", href: "board.html?tab=activity" },
     ] },
     { id: "information", label: "Information", href: "information.html" },
@@ -163,6 +164,7 @@
     (I.history || []).forEach((h) => hit(h.year, h.text) && r.push({ tag: "History", t: h.year + " " + h.text, href: "introduction.html#history" }));
     D.projects.forEach((p) => hit(p.title, p.members, p.funder) && r.push({ tag: "Project", t: p.title, href: "project.html?tab=" + p.status }));
     D.notices.forEach((n) => hit(n.title, n.content) && r.push({ tag: "Notice", t: n.title, href: "board.html?tab=notice" }));
+    D.news.forEach((n) => hit(n.title, n.content) && r.push({ tag: "News", t: n.title, href: "board.html?tab=news" }));
     out.innerHTML = r.length
       ? r.map((x) => `<li><a href="${x.href}"><span class="tag">${esc(x.tag)}</span>${esc(x.t)}</a></li>`).join("")
       : `<li class="empty">"${esc(q)}" 에 대한 검색 결과가 없습니다.</li>`;
@@ -231,7 +233,7 @@
       <div class="pub-main">${title}
         <div class="pub-meta"><span class="authors">${esc(p.authors)}</span><br>${esc(p.venue)}<br>${esc(p.year)}</div>
       </div>
-      ${p.link ? `<a class="pdf-ico" href="${esc(p.link)}" target="_blank" rel="noopener" title="PDF / 링크">PDF</a>` : ""}
+      ${p.link ? `<a class="pdf-ico" href="${esc(p.link)}" target="_blank" rel="noopener" title="원문 링크 (DOI)">Link</a>` : ""}
     </li>`;
   }
   // 연도가 최신인 것부터, 같은 연도면 관리자 목록에서 위에 있는 것부터
@@ -296,7 +298,7 @@
       r.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
     });
   }
-  const sortedNotices = () => [...D.notices].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  const sortedNotices = (list) => [...(list || D.notices)].sort((a, b) => String(b.date).localeCompare(String(a.date)));
 
   /* ====================================================================
      페이지별 렌더링
@@ -357,8 +359,8 @@
 
       <section class="section" style="padding-top:0"><div class="container">
         <h2 class="section-title">${esc(H.noticeTitle)}</h2>
-        <ul class="notice-list">${sortedNotices().slice(0, H.noticeCount || 3).map(noticeItem).join("")}</ul>
-        <a class="more-link" href="board.html">공지 더보기 &rarr;</a>
+        <ul class="notice-list">${sortedNotices(D.notices.length ? D.notices : D.news).slice(0, H.noticeCount || 3).map(noticeItem).join("")}</ul>
+        <a class="more-link" href="board.html?tab=${D.notices.length ? "notice" : "news"}">더보기 &rarr;</a>
       </div></section>`;
     bindNotices(main);
     if (window.initHero) window.initHero();
@@ -636,8 +638,8 @@
   PAGES.board = (main) => {
     const rawTab = qs.get("tab") || "notice";
     const tab = rawTab === "album" ? "activity" : rawTab;
-    const tabs = [{ id: "notice", label: "Notice" }, { id: "activity", label: "Activity" }];
-    const label = tab === "activity" ? "Activity" : "Notice";
+    const tabs = [{ id: "notice", label: "Notice" }, { id: "news", label: "News" }, { id: "activity", label: "Activity" }];
+    const label = (tabs.find((t) => t.id === tab) || tabs[0]).label;
     const crumbs = ["BOARD", label];
     let body;
     if (tab === "activity") {
@@ -668,7 +670,8 @@
           </a>`; }).join("")}</div>` : `<p>등록된 글이 없습니다.</p>`;
       }
     } else {
-      body = `<ul class="notice-list">${sortedNotices().map(noticeItem).join("")}</ul>`;
+      const list = sortedNotices(tab === "news" ? D.news : D.notices);
+      body = list.length ? `<ul class="notice-list">${list.map(noticeItem).join("")}</ul>` : `<p>등록된 글이 없습니다.</p>`;
     }
     main.innerHTML = banner("Board", crumbs) +
       `<div class="page-body"><div class="container">${tabsHtml(tabs, tab, "board.html")}${body}</div></div>`;

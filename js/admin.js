@@ -74,7 +74,7 @@
   const ROLE_OPTS = [["professor", "Professor (교수)"], ["postdoc", "Post-doc / Researcher (연구원)"], ["phd", "Ph.D. Student (박사과정)"], ["ms", "M.S. Student (석사과정)"], ["undergrad", "Undergraduate (학부연구생)"]];
   const ROLE_ORDER = ROLE_OPTS.map((r) => r[0]);
   const PUB_OPTS = [
-    ["dom_journal", "Journals - 국내"], ["int_journal", "Journals - 해외"],
+    ["dom_journal", "Paper (학술지 논문) - 국내"], ["int_journal", "Paper (학술지 논문) - 해외"],
     ["dom_conf", "Conference - 국내"], ["int_conf", "Conference - 해외"],
     ["dom_patent", "Patents - 국내"], ["int_patent", "Patents - 해외"],
     ["dom_book", "Books - 국내"], ["int_book", "Books - 해외"],
@@ -170,7 +170,14 @@
       { k: "title", l: "과제명" }, { k: "members", l: "참여자" }, { k: "funder", l: "지원 기관" },
     ] },
     { group: "게시판" },
-    { id: "notices", label: "공지사항", path: "notices", kind: "list", sortBy: "date", title: (i) => i.title, sub: (i) => i.date,
+    { id: "notices", label: "공지사항 (Notice)", path: "notices", kind: "list", sortBy: "date", title: (i) => i.title, sub: (i) => i.date,
+      desc: "Board > Notice 에 보입니다. 메인 화면 아래 목록에는 공지가 있으면 공지가, 없으면 News 가 보입니다.",
+      blank: { date: new Date().toISOString().slice(0, 10), title: "", content: "", link: "" }, fields: [
+      { k: "date", l: "날짜", t: "date", half: true }, { k: "link", l: "외부 링크 (있으면 본문 대신 이동)", half: true },
+      { k: "title", l: "제목" }, { k: "content", l: "본문", t: "textarea", cls: "tall" },
+    ] },
+    { id: "news", label: "News", path: "news", kind: "list", sortBy: "date", title: (i) => i.title, sub: (i) => i.date,
+      desc: "Board > News 에 보입니다 (수상, 학회 소식 등). 날짜가 최근인 글이 위로 자동 정렬됩니다.",
       blank: { date: new Date().toISOString().slice(0, 10), title: "", content: "", link: "" }, fields: [
       { k: "date", l: "날짜", t: "date", half: true }, { k: "link", l: "외부 링크 (있으면 본문 대신 이동)", half: true },
       { k: "title", l: "제목" }, { k: "content", l: "본문", t: "textarea", cls: "tall" },
@@ -259,6 +266,7 @@
     d.introduction = d.introduction || { greeting: {}, vision: { values: [] }, history: [] };
     // 예전 앨범 → Activity 글, 예전 논문 분류 → 국내/해외 조합
     if (!d.activities) d.activities = (d.album || []).map((a) => ({ date: a.date || "", title: a.caption || "", content: "", images: a.image ? [a.image] : [] }));
+    d.notices = d.notices || []; d.news = d.news || [];
     delete d.album;
     (d.publications || []).forEach((p) => { if (LEGACY_PUB[p.type]) p.type = LEGACY_PUB[p.type]; });
     d.home = d.home || {}; d.home.slides = d.home.slides || [];
