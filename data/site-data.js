@@ -1,4 +1,4 @@
-/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 16. 오후 8:11:15 GitHub에 올림)
+/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 16. 오후 8:13:52 GitHub에 올림)
    직접 고치는 방법은 README.md 참고. */
 window.SITE_DATA = {
   "lab": {
@@ -335,7 +335,11 @@ window.SITE_DATA = {
         "office": "R312",
         "since": "Since Autumn 2025",
         "topic": "Electrolysis",
-        "profile": [],
+        "profile": [
+          "석사 2025.09 Department of Environmental Energy Engineering, Graduate School, Kyonggi University",
+          "대학 2018.03 -2025.08 Department of Civil Engineering, Kyonggi University",
+          "고등 2015.03 - 2017.03 Gyeonggi Media Broadcasting Science High School"
+        ],
         "interests": [],
         "activities": [],
         "research": [
