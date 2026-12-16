@@ -1,4 +1,4 @@
-/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 16. 오후 4:37:02 GitHub에 올림)
+/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 16. 오후 4:38:14 GitHub에 올림)
    직접 고치는 방법은 README.md 참고. */
 window.SITE_DATA = {
   "lab": {
@@ -9053,12 +9053,6 @@ window.SITE_DATA = {
       "title": "수원시, ‘탄소중립 그린도시 조성사업 총괄계획단(MP)’위촉",
       "content": "수원시 탄소중립 그린도시 조성사업 총괄계획단 위촉식 소식을 게재했다. 장순웅 교수는 자원순환 분야 위원으로 선정돼 사업 전 과정의 전문 자문을 맡는다.",
       "link": "https://news.suwon.go.kr/?mode=blog&p=71&page=22&reqIdx=202301261627582069&viewMode=view"
-    },
-    {
-      "date": "2019-10-18",
-      "title": "Fakultas Pertanian Unisma Gelar guest lecture",
-      "content": "인도네시아 말랑이슬람대학교(UNISMA)가 라빈드란 교수를 초청해 가축분뇨 퇴비화 과정에서의 바이오차 활용과 국제학술지 논문 작성에 관한 강연을 개최했다. 친환경 유기질 비료 생산 및 온실가스 감축을 위한 지식 교류가 이루어졌다.",
-      "link": "https://baupk.unisma.ac.id/2019/10/18/fakultas-pertanian-unisma-gelar-guest-lecture-2/"
     }
   ],
   "information": {
@@ -9090,7 +9084,7 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-16T07:37:02.741Z",
+  "updatedAt": "2026-12-16T07:38:14.239Z",
   "activities": [
     {
       "date": "2026-12-16",
