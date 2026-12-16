@@ -5672,11 +5672,11 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2016,
       "title": "MTBE를 포함한 기타 가솔린 첨가제의 생 분해 적용 가능성 평가(Ⅰ) : 호기성 조건",
-      "authors": "",
-      "venue": "한국환경과학회지",
-      "journal": "",
+      "authors": "W. J. Chung, S. W. Chang",
+      "venue": "Journal of Environmental Science International, vol. 25(6), pp. 757-766",
+      "journal": "Journal of Environmental Science International",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.5322/JESI.2016.25.6.757"
     },
     {
       "type": "dom_conf",
@@ -7312,9 +7312,9 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2006,
       "title": "TiO2 광촉매 졸의 벽지코팅에 의한 실내공기질에서의 포름알데히드 분해",
-      "authors": "",
-      "venue": "대한환경공학회지",
-      "journal": "",
+      "authors": "S. Y. Chun, J. H. Park, S. J. Lee, S. W. Chang",
+      "venue": "Journal of Korean Society of Environmental Engineers",
+      "journal": "Journal of Korean Society of Environmental Engineers",
       "image": "",
       "link": ""
     },
@@ -7772,11 +7772,11 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2004,
       "title": "디젤오염 지하수 정화를 위한 공기주입정화법 칼럼 실험",
-      "authors": "",
-      "venue": "한국환경과학회지",
-      "journal": "",
+      "authors": "S. W. Chang, S. J. Lee, J. H. Song, S. Y. Kwon",
+      "venue": "Journal of Environmental Science International, vol. 13(12), pp. 1059-1065",
+      "journal": "Journal of Environmental Science International",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.5322/jes.2004.13.12.1059"
     },
     {
       "type": "dom_journal",
@@ -7982,11 +7982,11 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2004,
       "title": "고체상미량분석법(SPME)을 이용한 GC/FID에서 PCE 및 TCE 최적 분석법",
-      "authors": "",
-      "venue": "한국환경과학회지",
-      "journal": "",
+      "authors": "S. W. An, S. J. Lee, S. W. Chang",
+      "venue": "Journal of Environmental Science International, vol. 13(10), pp. 903-909",
+      "journal": "Journal of Environmental Science International",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.5322/jes.2004.13.10.903"
     },
     {
       "type": "dom_journal",
@@ -8999,7 +8999,7 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-16T09:00:00.000Z",
+  "updatedAt": "2026-12-16T10:00:00.000Z",
   "activities": [
     {
       "date": "2026-12-16",
