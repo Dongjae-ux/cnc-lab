@@ -316,26 +316,36 @@
         </div>
       </section>
 
+      ${(H.slides && H.slides.length) ? `
+      <section class="scrolly" id="scrolly" style="--n:${H.slides.length}">
+        <div class="scrolly-sticky">
+          <div class="sc-slides">
+            ${H.slides.map((s, i) => `<div class="sc-slide ${i === 0 ? "active" : ""}"><img src="${esc(s.image)}" alt="${esc(s.title || "")}" ${i === 0 ? "" : 'loading="lazy"'}></div>`).join("")}
+          </div>
+          <div class="sc-ui">
+            <div class="sc-top"><span class="sc-label">Research Areas</span><span class="sc-hint">Scroll <span class="arrow">&#8595;</span></span></div>
+            <div class="sc-bottom">
+              <div class="sc-text">
+                <div class="sc-num"><b>01</b> / ${String(H.slides.length).padStart(2, "0")}</div>
+                <h2 class="sc-title">${esc(H.slides[0].title || "")}</h2>
+                <p class="sc-desc">${esc(H.slides[0].desc || "")}</p>
+                <a class="sc-link" href="${esc(H.slides[0].href || "research.html")}">자세히 보기 &rarr;</a>
+              </div>
+              <div class="sc-steps">${H.slides.map((s, i) => `<button type="button" data-i="${i}" class="${i === 0 ? "active" : ""}" aria-label="${esc(s.title || (i + 1) + "번")}"><i></i>${esc(s.title || "")}</button>`).join("")}</div>
+            </div>
+          </div>
+        </div>
+      </section>` : `
       <section class="section research-strip"><div class="container">
         <h2 class="section-title">Research Areas</h2>
-        ${(H.slides && H.slides.length) ? `
-        <div class="slider" id="slider" aria-roledescription="carousel">
-          ${H.slides.map((s, i) => `<a class="slide ${i === 0 ? "active" : ""}" href="${esc(s.href || "research.html")}" aria-label="${esc(s.title || "")}" ${i === 0 ? "" : 'tabindex="-1"'}><img src="${esc(s.image)}" alt="${esc(s.title || "")}" ${i === 0 ? "" : 'loading="lazy"'}></a>`).join("")}
-          <div class="slider-dots">${H.slides.map((s, i) => `<button type="button" data-i="${i}" class="${i === 0 ? "active" : ""}" title="${esc(s.title || "")}" aria-label="${i + 1}번 슬라이드"></button>`).join("")}</div>
-          <div class="slider-ctrl">
-            <button type="button" data-dir="-1" aria-label="이전">&#8249;</button>
-            <span class="counter"><b>1</b>&nbsp;/&nbsp;${H.slides.length}</span>
-            <button type="button" data-dir="1" aria-label="다음">&#8250;</button>
-          </div>
-        </div>` : `
         <div class="area-grid">
           ${D.research.areas.map((a) => `
             <a class="area-card" href="research.html#${esc(a.id)}">
               <div class="thumb"><img src="${esc(a.image)}" alt="${esc(a.titleEn)}"></div>
               <div class="body"><h3>${esc(a.titleEn)}</h3><div class="ko">${esc(a.titleKo)}</div><p>${esc(a.summary)}</p></div>
             </a>`).join("")}
-        </div>`}
-      </div></section>
+        </div>
+      </div></section>`}
 
       <section class="section"><div class="container">
         ${statPanel(H.stats)}
@@ -352,33 +362,48 @@
       </div></section>`;
     bindNotices(main);
     if (window.initHero) window.initHero();
-    initSlider($("#slider", main), (H.slideInterval || 5) * 1000);
+    initScrolly($("#scrolly", main), H.slides || []);
   };
 
-  /* 슬라이드: 자동 넘김 + 좌우 버튼 + 점. 마우스를 올리면 잠시 멈춤 */
-  function initSlider(root, interval) {
+  /* 스크롤 고정 구간: 구간이 화면에 고정된 채로, 스크롤한 만큼 그림이 차례로 바뀜.
+     구간 전체 높이는 CSS 의 --n(그림 수)로 정해지고, 지나온 비율로 몇 번째 그림인지 계산 */
+  function initScrolly(root, slides) {
     if (!root) return;
-    const slides = [...root.querySelectorAll(".slide")], dots = [...root.querySelectorAll(".slider-dots button")];
-    const counter = $(".counter b", root);
-    let cur = 0, timer = null;
-    const go = (n) => {
-      cur = (n + slides.length) % slides.length;
-      slides.forEach((s, i) => { s.classList.toggle("active", i === cur); s.tabIndex = i === cur ? 0 : -1; });
-      dots.forEach((d, i) => d.classList.toggle("active", i === cur));
-      if (counter) counter.textContent = cur + 1;
+    const imgs = [...root.querySelectorAll(".sc-slide")], steps = [...root.querySelectorAll(".sc-steps button")];
+    const num = $(".sc-num b", root), title = $(".sc-title", root), desc = $(".sc-desc", root), link = $(".sc-link", root);
+    const n = imgs.length;
+    let cur = -1;
+    const show = (i) => {
+      if (i === cur) return;
+      cur = i;
+      imgs.forEach((s, k) => { s.classList.toggle("active", k === i); s.classList.toggle("past", k < i); });
+      steps.forEach((b, k) => b.classList.toggle("active", k === i));
+      const s = slides[i] || {};
+      num.textContent = String(i + 1).padStart(2, "0");
+      title.textContent = s.title || "";
+      desc.textContent = s.desc || "";
+      link.href = s.href || "research.html";
+      $(".sc-text", root).classList.remove("swap"); void $(".sc-text", root).offsetWidth; $(".sc-text", root).classList.add("swap");
     };
-    const start = () => { stop(); if (slides.length > 1 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) timer = setInterval(() => go(cur + 1), interval); };
-    const stop = () => { if (timer) clearInterval(timer); timer = null; };
-    root.querySelectorAll(".slider-ctrl button").forEach((b) => b.addEventListener("click", () => { go(cur + (+b.dataset.dir)); start(); }));
-    dots.forEach((d) => d.addEventListener("click", () => { go(+d.dataset.i); start(); }));
-    root.addEventListener("mouseenter", stop);
-    root.addEventListener("mouseleave", start);
-    document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
-    // 터치 스와이프
-    let sx = null;
-    root.addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; }, { passive: true });
-    root.addEventListener("touchend", (e) => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) { go(cur + (dx < 0 ? 1 : -1)); start(); } sx = null; });
-    start();
+    // 구간의 어디까지 왔는지 0~1 로 계산 → 그림 번호
+    const range = () => root.offsetHeight - root.querySelector(".scrolly-sticky").offsetHeight;
+    const update = () => {
+      const top = root.getBoundingClientRect().top;
+      const p = Math.min(1, Math.max(0, -top / Math.max(1, range())));
+      show(Math.min(n - 1, Math.floor(p * n)));
+      root.classList.toggle("at-end", p >= 1);
+    };
+    let ticking = false;
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; update(); }); } };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", update);
+    // 아래 이름을 누르면 그 그림 위치로 스크롤
+    steps.forEach((b) => b.addEventListener("click", () => {
+      const i = +b.dataset.i;
+      const y = window.scrollY + root.getBoundingClientRect().top + ((i + 0.5) / n) * range();
+      window.scrollTo({ top: y, behavior: "smooth" });
+    }));
+    update();
   }
 
   /* ---- Introduction ---- */

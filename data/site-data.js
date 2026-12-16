@@ -18,32 +18,36 @@ window.SITE_DATA = {
     "heroSmall": "Welcome to",
     "heroTitle": "C&C Laboratory",
     "heroText": "C&C Laboratory is an environmental engineering research group working on carbon-negative biotechnology and circular resource systems. Our current research covers gas fermentation of CO₂ and H₂ into ethanol, hydrothermal liquefaction of microalgae into biocrude, anaerobic digestion of organic waste, and ESG management for sustainable industry.",
-    "slideInterval": 5,
     "slides": [
       {
         "image": "assets/slides/esg.webp",
         "title": "ESG",
-        "href": "research.html#esg"
+        "href": "research.html#esg",
+        "desc": "지속가능한 산업을 위한 환경·사회·지배구조 전략과 탄소중립 경영"
       },
       {
         "image": "assets/slides/water-treatment.webp",
         "title": "Water Treatment",
-        "href": "research.html"
+        "href": "research.html",
+        "desc": "하·폐수의 고도처리와 자원 회수를 위한 공정 연구"
       },
       {
         "image": "assets/slides/resource-circulation.webp",
         "title": "Resource Circulation",
-        "href": "research.html#anaerobic-digestion"
+        "href": "research.html#anaerobic-digestion",
+        "desc": "유기성 폐자원의 혐기성 소화와 순환경제형 자원화"
       },
       {
         "image": "assets/slides/renewable-energy.webp",
         "title": "Renewable Energy",
-        "href": "research.html#gas-fermentation"
+        "href": "research.html#gas-fermentation",
+        "desc": "CO₂·H₂ 가스발효와 미세조류 수열액화를 통한 바이오연료 생산"
       },
       {
         "image": "assets/slides/ccus.webp",
         "title": "CCUS",
-        "href": "research.html#gas-fermentation"
+        "href": "research.html#gas-fermentation",
+        "desc": "이산화탄소 포집·활용·저장으로 탄소 네거티브 실현"
       }
     ],
     "recentPapersTitle": "Publications",
@@ -648,7 +652,7 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-16T06:00:00.000Z",
+  "updatedAt": "2026-12-16T07:00:00.000Z",
   "activities": [
     {
       "date": "2026-11-11",

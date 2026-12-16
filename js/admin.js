@@ -95,7 +95,6 @@
       { k: "heroSmall", l: "상단 작은 글씨" }, { k: "heroTitle", l: "상단 큰 제목" }, { k: "heroText", l: "상단 소개문", t: "textarea" },
       { k: "recentPapersTitle", l: "논문 카드 구역 제목", half: true }, { k: "recentPapersCount", l: "논문 카드 개수 (기본 4)", t: "number", half: true },
       { k: "noticeTitle", l: "공지 제목", half: true }, { k: "noticeCount", l: "공지 개수", t: "number", half: true },
-      { k: "slideInterval", l: "Research 슬라이드 넘어가는 간격(초)", t: "number" },
     ] },
     { id: "stats", label: "메인 숫자 패널", path: "home.stats", kind: "list", title: (i) => i.label, sub: (i) => (i.value === "" || i.value == null) ? "자동" : String(i.value),
       desc: "논문 카드 위의 숫자 패널입니다. 숫자를 비우면 아이콘 종류에 따라 사이트 내용에서 자동으로 셉니다(완료/진행중 과제 수, 논문·특허·저서 전체 수, 구성원 수). 수상은 직접 적습니다. 직접 적으면 그 값이 보입니다.",
@@ -103,9 +102,10 @@
       { k: "label", l: "이름 (영문 권장)", half: true }, { k: "value", l: "숫자 (비우면 자동)", half: true },
       { k: "icon", l: "아이콘 (자동 계산 기준)", t: "select", opts: [["project", "완료 과제 (클립보드)"], ["ongoing", "진행중 과제 (클립보드)"], ["pub", "논문 (트로피)"], ["member", "구성원 (책)"], ["award", "수상 (사람들) — 숫자 직접 입력"]] },
     ] },
-    { id: "slides", label: "메인 Research 슬라이드", path: "home.slides", kind: "list", title: (i) => i.title || i.image, desc: "메인 Research Areas 에 자동으로 넘어가는 그림입니다. 16:9 비율 그림을 권장합니다. 넘어가는 시간은 '메인 화면 문구'의 슬라이드 간격에서 바꿉니다.",
-      blank: { image: "", title: "", href: "research.html" }, fields: [
-      { k: "image", l: "그림", t: "image" }, { k: "title", l: "이름 (점 위에 마우스를 올리면 보임)", half: true }, { k: "href", l: "눌렀을 때 이동할 주소", half: true, hint: "예: research.html#esg" },
+    { id: "slides", label: "메인 Research 장면", path: "home.slides", kind: "list", title: (i) => i.title || i.image, desc: "메인 첫 화면 아래의 '스크롤 고정 구간'입니다. 화면이 고정된 채 스크롤하면 그림이 차례로 바뀝니다. 화면을 꽉 채우므로 가로가 긴(2:1 ~ 16:9) 큰 그림을 권장합니다.",
+      blank: { image: "", title: "", desc: "", href: "research.html" }, fields: [
+      { k: "image", l: "그림", t: "image" }, { k: "title", l: "제목 (그림 왼쪽 아래에 크게)", half: true }, { k: "href", l: "'자세히 보기'를 눌렀을 때 이동할 주소", half: true, hint: "예: research.html#esg" },
+      { k: "desc", l: "한 줄 설명 (제목 아래, 비워도 됨)" },
     ] },
     { group: "소개" },
     { id: "greeting", label: "인사말 (Greeting)", path: "introduction.greeting", kind: "object", fields: [
