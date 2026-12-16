@@ -67,6 +67,8 @@
     return h.replace(/\u0000(\d+)\u0000/g, (m, i) => keep[+i]);
   };
   const paras = (v) => (Array.isArray(v) ? v : String(v || "").split("\n")).filter(Boolean).map((p) => `<p>${esc(p)}</p>`).join("");
+  // 관리자 페이지는 항상 실제 홈페이지 주소로 연다 (PC에 저장한 옛 사본의 관리자 페이지로 올리면 최신 내용이 지워지므로)
+  const ADMIN_URL = "https://dongjae-ux.github.io/cnc-lab/admin.html";
   const qs = new URLSearchParams(location.search);
   const page = document.body.dataset.page || "home";
   const $ = (sel, root) => (root || document).querySelector(sel);
@@ -205,7 +207,7 @@
         <div class="ft-top">
           <a class="ft-name" href="index.html">${esc(D.lab.nameEn)} / ${esc(D.lab.nameKo)}</a>
           <div class="ft-links">
-            <a href="${esc(D.privacyUrl || "#")}" target="_blank" rel="noopener">개인정보처리방침</a><span>|</span><a href="information.html">찾아오시는 길</a><span>|</span><a href="admin.html" style="color:#999;font-weight:400">관리자</a>
+            <a href="${esc(D.privacyUrl || "#")}" target="_blank" rel="noopener">개인정보처리방침</a><span>|</span><a href="information.html">찾아오시는 길</a><span>|</span><a href="${ADMIN_URL}" style="color:#999;font-weight:400">관리자</a>
           </div>
         </div>
         <div class="ft-bottom">
@@ -761,7 +763,7 @@
   if (previewMode) {
     const b = document.createElement("div");
     b.className = "preview-badge";
-    b.innerHTML = `관리자 수정본 보는 중 <a href="admin.html">편집</a><button type="button">원본으로</button>`;
+    b.innerHTML = `관리자 수정본 보는 중 <a href="${ADMIN_URL}">편집</a><button type="button">원본으로</button>`;
     b.querySelector("button").addEventListener("click", () => {
       if (confirm("이 브라우저에 저장된 수정본을 지우고 파일(data/content.js) 내용으로 되돌릴까요?\n(내려받지 않은 수정 내용은 사라집니다)")) {
         localStorage.removeItem(OVERRIDE_KEY); location.reload();

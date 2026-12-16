@@ -9014,16 +9014,12 @@ window.SITE_DATA = {
       "href": "https://www.kyonggi.ac.kr/"
     },
     {
-      "label": "대한환경공학회",
-      "href": "https://www.ksee.or.kr/"
-    },
-    {
-      "label": "한국연구재단",
-      "href": "https://www.nrf.re.kr/"
+      "label": "경기대학교 사회에너지시스템공학과",
+      "href": "https://www.kyonggi.ac.kr/cee/index.do"
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-16T12:30:00.000Z",
+  "updatedAt": "2026-12-16T13:00:00.000Z",
   "activities": [
     {
       "date": "2026-12-16",
