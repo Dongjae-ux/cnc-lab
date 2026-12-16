@@ -1,4 +1,4 @@
-/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 16. 오전 11:04:13 GitHub에 올림)
+/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 16. 오전 11:06:50 GitHub에 올림)
    직접 고치는 방법은 README.md 참고. */
 window.SITE_DATA = {
   "lab": {
@@ -302,14 +302,19 @@ window.SITE_DATA = {
         "research": []
       },
       {
-        "nameKo": "박순환",
-        "nameEn": "Sun-hwan Park",
+        "nameKo": "이지섭",
+        "nameEn": "Jiseop Lee",
         "role": "ms",
-        "photo": "",
-        "email": "student3@university.ac.kr",
-        "phone": "",
-        "since": "Since Spring 2025",
-        "topic": "혐기성 소화 공정 최적화"
+        "photo": "assets/uploads/mxphp4sm-0.png",
+        "email": "js0801@kyonggi.ac.kr",
+        "phone": "010-4029-2095",
+        "since": "Since Spring 2026",
+        "topic": "CCUS",
+        "title": "석사과정",
+        "office": "R312",
+        "research": [
+          "https://scholar.google.com/citations?view_op=list_works&hl=ko&user=OKn-5VIAAAAJ"
+        ]
       },
       {
         "nameKo": "최바이오",
