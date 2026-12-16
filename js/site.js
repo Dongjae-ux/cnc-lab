@@ -1,6 +1,6 @@
 /* =====================================================================
    C&C LAB - 공통 스크립트
-   data/site-data.js 의 내용을 읽어 헤더/푸터/각 페이지를 그립니다.
+   data/content.js 의 내용을 읽어 헤더/푸터/각 페이지를 그립니다.
    일반적인 내용 수정에는 이 파일을 건드릴 필요가 없습니다.
    ===================================================================== */
 (function () {
@@ -8,7 +8,7 @@
   /* ---------- 데이터 불러오기 ----------
      admin.html 에서 "이 브라우저에 적용"을 누르면 수정본이 이 브라우저(localStorage)에
      저장되고, 파일보다 우선해서 표시됩니다. 다른 사람에게도 보이게 하려면 admin.html 에서
-     내려받은 site-data.js 로 data/site-data.js 를 교체해야 합니다. */
+     내려받은 content.js 로 data/content.js 를 교체해야 합니다. */
   const OVERRIDE_KEY = "cnc_site_data_override";
   let D = window.SITE_DATA, previewMode = false;
   try {
@@ -22,7 +22,7 @@
       else { D = ov; window.SITE_DATA = D; previewMode = true; }
     }
   } catch (e) { /* 저장된 수정본이 깨졌으면 파일 내용을 사용 */ }
-  if (!D) { console.error("data/site-data.js 를 찾을 수 없습니다."); return; }
+  if (!D) { console.error("data/content.js 를 찾을 수 없습니다."); return; }
   // 예전 형식(professor / professors / students 로 나뉜 경우) → researchers 로 통합
   D.members = D.members || {};
   if (!D.members.researchers) {
@@ -744,7 +744,7 @@
           </div>
           <div>
             <h3 class="sub-heading">Map</h3>
-            <div class="map-box">${I.mapEmbedUrl ? `<iframe src="${esc(I.mapEmbedUrl)}" loading="lazy" allowfullscreen title="지도"></iframe>` : "data/site-data.js 의 information.mapEmbedUrl 에<br>구글지도 '지도 퍼가기' 주소를 넣으면 지도가 표시됩니다."}</div>
+            <div class="map-box">${I.mapEmbedUrl ? `<iframe src="${esc(I.mapEmbedUrl)}" loading="lazy" allowfullscreen title="지도"></iframe>` : "data/content.js 의 information.mapEmbedUrl 에<br>구글지도 '지도 퍼가기' 주소를 넣으면 지도가 표시됩니다."}</div>
           </div>
         </div>
         ${I.recruit ? `<div class="recruit-box"><b>Join Us</b><br>${esc(I.recruit)}</div>` : ""}
@@ -763,7 +763,7 @@
     b.className = "preview-badge";
     b.innerHTML = `관리자 수정본 보는 중 <a href="admin.html">편집</a><button type="button">원본으로</button>`;
     b.querySelector("button").addEventListener("click", () => {
-      if (confirm("이 브라우저에 저장된 수정본을 지우고 파일(data/site-data.js) 내용으로 되돌릴까요?\n(내려받지 않은 수정 내용은 사라집니다)")) {
+      if (confirm("이 브라우저에 저장된 수정본을 지우고 파일(data/content.js) 내용으로 되돌릴까요?\n(내려받지 않은 수정 내용은 사라집니다)")) {
         localStorage.removeItem(OVERRIDE_KEY); location.reload();
       }
     });

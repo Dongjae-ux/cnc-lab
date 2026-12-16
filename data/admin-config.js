@@ -15,7 +15,7 @@ window.ADMIN_CONFIG = {
     owner: "Dongjae-ux",          // GitHub 아이디
     repo: "cnc-lab",              // 저장소 이름
     branch: "main",
-    dataFile: "data/site-data.js",
+    dataFile: "data/content.js",
     uploadDir: "assets/uploads",  // 관리자 페이지에서 올린 사진이 저장되는 폴더
     siteUrl: "https://dongjae-ux.github.io/cnc-lab/",
   },

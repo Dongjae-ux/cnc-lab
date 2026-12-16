@@ -1,6 +1,6 @@
 /* =====================================================================
    C&C LAB - 관리자(편집) 페이지 스크립트
-   로그인 → 내용 수정 → "이 브라우저에 적용"(미리보기) / "site-data.js 내려받기"(배포)
+   로그인 → 내용 수정 → "이 브라우저에 적용"(미리보기) / "content.js 내려받기"(배포)
    ===================================================================== */
 (function () {
   "use strict";
@@ -254,7 +254,7 @@
     $("#btn-publish").addEventListener("click", publish);
     initTokenBox();
     $("#btn-reset").addEventListener("click", async () => {
-      if (!confirm("지금까지 고친 내용을 버리고 " + (ghReady() ? "GitHub에 올라가 있는 최신 내용" : "파일(data/site-data.js) 내용") + "으로 되돌릴까요?")) return;
+      if (!confirm("지금까지 고친 내용을 버리고 " + (ghReady() ? "GitHub에 올라가 있는 최신 내용" : "파일(data/content.js) 내용") + "으로 되돌릴까요?")) return;
       localStorage.removeItem(OVERRIDE_KEY); localStorage.removeItem(DRAFT_KEY);
       let base = clone(window.SITE_DATA);
       if (ghReady()) { try { const latest = await fetchLatest(); if (latest) base = latest; } catch (e) { toast(e.message, true); } }
@@ -296,11 +296,11 @@
 
   function download() {
     const blob = new Blob([serialize("내려받음")], { type: "text/javascript;charset=utf-8" });
-    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "site-data.js"; a.click();
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "content.js"; a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     try { localStorage.setItem(OVERRIDE_KEY, JSON.stringify(data)); localStorage.removeItem(DRAFT_KEY); } catch (e) { }
     setDirty(false);
-    toast("site-data.js 를 내려받았습니다. 홈페이지 폴더의 data/site-data.js 를 이 파일로 교체하세요.");
+    toast("content.js 를 내려받았습니다. 홈페이지 폴더의 data/content.js 를 이 파일로 교체하세요.");
   }
 
   function toast(msg, isErr) { const s = $("#status"); s.textContent = msg; s.classList.toggle("dirty", !!isErr); }
@@ -308,7 +308,7 @@
   /* ====================================================================
      GitHub 에 바로 저장 (GitHub Contents API)
      - 사진을 파일로 올린 경우(data URL) 먼저 assets/uploads/ 에 파일로 올리고 경로로 바꿉니다.
-     - 그 다음 data/site-data.js 를 새 내용으로 덮어씁니다.
+     - 그 다음 data/content.js 를 새 내용으로 덮어씁니다.
      ==================================================================== */
   const GH = cfg.github || {};
   const ghReady = () => !!(GH.owner && GH.repo);
@@ -335,17 +335,17 @@
   }
 
   // 토큰 없이 공개 저장소에서 파일 정보(sha)와 내용을 읽음
-  let loadedSha = null;   // 편집 시작 시점의 site-data.js 버전 (다른 사람이 그 사이 고쳤는지 확인용)
+  let loadedSha = null;   // 편집 시작 시점의 content.js 버전 (다른 사람이 그 사이 고쳤는지 확인용)
   let baseUpdatedAt = ""; // 편집 시작 시점 내용의 updatedAt (올리기 전에 GitHub 의 것과 비교)
   async function fetchLatestMeta() {
-    const file = GH.dataFile || "data/site-data.js";
+    const file = GH.dataFile || "data/content.js";
     const meta = await gh("GET", `contents/${file}?ref=${encodeURIComponent(GH.branch || "main")}&t=${Date.now()}`, null, !getToken());
     if (!meta) return null;
     let text;
     if (meta.content) text = decodeURIComponent(escape(atob(meta.content.replace(/\n/g, ""))));
     else text = await (await fetch(meta.download_url + (meta.download_url.includes("?") ? "&" : "?") + "t=" + Date.now())).text();
     const i = text.indexOf("window.SITE_DATA"); const s = text.indexOf("{", i), e = text.lastIndexOf("}");
-    if (i < 0 || s < 0 || e < 0) throw new Error("site-data.js 형식을 읽을 수 없습니다.");
+    if (i < 0 || s < 0 || e < 0) throw new Error("content.js 형식을 읽을 수 없습니다.");
     return { sha: meta.sha, data: JSON.parse(text.slice(s, e + 1)) };
   }
   async function fetchLatest() {
@@ -390,7 +390,7 @@
     if (!getToken()) { openTokenBox("먼저 GitHub 접근 토큰을 설정해야 합니다."); return; }
     const btn = $("#btn-publish"); btn.disabled = true;
     try {
-      const file = GH.dataFile || "data/site-data.js";
+      const file = GH.dataFile || "data/content.js";
       // 편집하는 동안 다른 사람이 먼저 올렸으면 막음 (그대로 올리면 그 사람의 수정이 사라짐)
       toast("GitHub의 최신 내용과 비교하는 중…");
       const cur = await fetchLatestMeta();
@@ -402,7 +402,7 @@
       }
       const n = await uploadInlineImages((m) => toast(m));
       if (n) { select(current); }  // 사진 경로가 바뀌었으니 화면 갱신
-      toast("site-data.js 저장하는 중…");
+      toast("content.js 저장하는 중…");
       const r = await putFile(file, utf8b64(serialize("GitHub에 올림")), `홈페이지 내용 수정 (${new Date().toLocaleString("ko-KR")})`);
       if (r && r.content && r.content.sha) loadedSha = r.content.sha;
       baseUpdatedAt = data.updatedAt || "";   // 방금 올린 내용이 이제 기준
@@ -444,7 +444,7 @@
         if (!info) throw new Error(`저장소 ${repo} 를 찾을 수 없습니다. 토큰의 Repository access 에 "${GH.repo}" 를 포함했는지 확인하세요.`);
         if (perm && !perm.push) throw new Error(`토큰 계정 "${login}" 은(는) 이 저장소에 쓸 권한이 없습니다. ${ownerNote()}`);
         // 3) 토큰 자체의 Contents 권한 (fine-grained 토큰은 계정 권한과 별도로 설정해야 함)
-        const file = GH.dataFile || "data/site-data.js";
+        const file = GH.dataFile || "data/content.js";
         const r = await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${file}?t=${Date.now()}`, { headers: { Authorization: "Bearer " + t, Accept: "application/vnd.github+json" } });
         if (r.status === 403 || r.status === 404) throw new Error(`토큰 계정 "${login}" 은(는) 맞지만 토큰에 Contents 권한이 없습니다. 토큰 설정 페이지에서 Permissions → Repository permissions → Contents 를 "Read and write" 로 바꾸세요 (토큰을 만든 뒤에도 Edit 에서 바꿀 수 있습니다).`);
         m.textContent = `연결되었습니다: ${repo} (계정 ${login}). 이제 'GitHub에 올리기'를 쓸 수 있습니다. ※ 토큰이 Contents 'Read-only' 로 만들어졌다면 올릴 때 403 오류가 납니다. 그때는 토큰 Edit 에서 Read and write 로 바꾸세요.`; m.className = "token-msg ok";

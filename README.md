@@ -20,7 +20,7 @@ project.html        진행중 / 완료 프로젝트
 board.html          Notice / News / Activity (블로그형 글: 제목·본문·사진 여러 장)
 information.html    연락처, 오시는 길, 지도
 
-data/site-data.js   ★ 모든 내용은 이 파일에서 수정 ★
+data/content.js   ★ 모든 내용은 이 파일에서 수정 ★
 css/style.css       디자인 (색상은 맨 위 :root 변수)
 js/site.js          화면을 그리는 공통 스크립트 (수정 불필요)
 js/hero.js          메인 상단 애니메이션
@@ -39,7 +39,7 @@ assets/album/       Activity 사진을 직접 넣을 때 쓰는 곳 (관리자 �
 
 1. 왼쪽 메뉴에서 항목을 골라 수정합니다. 사진은 파일을 선택하거나 경로를 적습니다.
 2. **이 브라우저에서 미리보기**: 이 컴퓨터에서 홈페이지를 열면 바로 수정본이 보입니다(확인용).
-3. **GitHub에 올리기 (모두에게 반영)**: GitHub 저장소의 `data/site-data.js` 가 새 내용으로 바뀌고,
+3. **GitHub에 올리기 (모두에게 반영)**: GitHub 저장소의 `data/content.js` 가 새 내용으로 바뀌고,
    1~2분 뒤 홈페이지 주소에 접속하는 모든 사람에게 반영됩니다. 파일로 올린 사진은 `assets/uploads/` 에 저장됩니다.
 4. **파일로 내려받기**: GitHub 없이 직접 파일을 교체하고 싶을 때만 씁니다.
 
@@ -64,7 +64,7 @@ assets/album/       Activity 사진을 직접 넣을 때 쓰는 곳 (관리자 �
 
 ## 내용 수정하는 법 2 — 파일 직접 편집
 
-`data/site-data.js` 를 메모장이나 VS Code로 열어 따옴표 안의 글자만 바꾸면 됩니다.
+`data/content.js` 를 메모장이나 VS Code로 열어 따옴표 안의 글자만 바꾸면 됩니다.
 파일 안에 항목마다 한국어 설명이 달려 있습니다.
 
 ### 멤버 추가
