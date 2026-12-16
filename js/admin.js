@@ -139,11 +139,12 @@
       { k: "publications", l: "Publications (논문)", t: "lines", cls: "tall", hint: "한 줄에 하나. 뒤에 주소(https://doi.org/…)를 적으면 'Link' 단추가 생깁니다. 주소를 안 적어도 Publication 에 등록된 논문과 제목이 같으면 그 논문의 링크로 자동 연결됩니다. [글자](주소) 로 쓰면 글자에 링크가 걸립니다." },
       { k: "patents", l: "Patents (특허)", t: "lines", hint: "한 줄에 하나. 뒤에 주소(특허정보 사이트 등)를 적으면 'Link' 단추가 생깁니다." },
     ] },
-    { id: "alumni", label: "졸업생", path: "members.alumni", kind: "list", title: (i) => i.nameKo, sub: (i) => i.degree,
-      blank: { nameKo: "", nameEn: "", degree: "", thesis: "", current: "" }, fields: [
-      { k: "nameKo", l: "이름(국문)", half: true }, { k: "nameEn", l: "이름(영문)", half: true },
-      { k: "degree", l: "학위/연도", half: true, hint: "예: M.S. 2025" }, { k: "current", l: "현재 소속", half: true },
-      { k: "thesis", l: "학위논문 제목" },
+    { id: "alumni", label: "졸업생 (Alumni)", path: "members.alumni", kind: "list", title: (i) => i.nameEn || i.nameKo, sub: (i) => [i.studentId, i.degree].filter(Boolean).join(" · "),
+      desc: "홈페이지에는 학번 · 이름(영문) · 학위 · 현재 소속 순으로, 학번 오름차순으로 표시됩니다. 학번이 없는 사람은 맨 뒤에 갑니다.",
+      blank: { studentId: "", nameKo: "", nameEn: "", degree: "", current: "" }, fields: [
+      { k: "studentId", l: "학번 (Student ID)", half: true, hint: "예: 2019" }, { k: "degree", l: "학위 (Degree)", half: true, hint: "예: M.S. 2025 / Ph.D. 2024" },
+      { k: "nameEn", l: "이름(영문, 홈페이지에 표시)", half: true }, { k: "nameKo", l: "이름(국문, 관리용)", half: true },
+      { k: "current", l: "현재 소속 (Current, 영문)", hint: "예: Senior Researcher, OO Institute" },
     ] },
     { group: "연구" },
     { id: "research", label: "연구 소개글", path: "research", kind: "object", fields: [{ k: "overview", l: "Research 페이지 상단 소개", t: "textarea", cls: "tall" }] },

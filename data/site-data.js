@@ -388,15 +388,15 @@ window.SITE_DATA = {
         "nameKo": "강졸업",
         "nameEn": "Jol-eop Kang",
         "degree": "Ph.D. 2024",
-        "thesis": "Enhanced ethanol production from CO₂ and H₂ by acetogenic bacteria",
-        "current": "OO 연구원 선임연구원"
+        "current": "Senior Researcher, OO Research Institute",
+        "studentId": "2018"
       },
       {
         "nameKo": "윤석사",
         "nameEn": "Seok-sa Yoon",
         "degree": "M.S. 2025",
-        "thesis": "Hydrothermal liquefaction of Chlorella sp. for biocrude production",
-        "current": "OO 엔지니어링"
+        "current": "OO Engineering Co., Ltd.",
+        "studentId": "2023"
       }
     ]
   },
@@ -8999,7 +8999,7 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-16T10:00:00.000Z",
+  "updatedAt": "2026-12-16T11:00:00.000Z",
   "activities": [
     {
       "date": "2026-12-16",

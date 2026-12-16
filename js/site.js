@@ -528,12 +528,18 @@
       }).join("");
       body = rows || `<p>등록된 구성원이 없습니다.</p>`;
     } else {
-      const list = M.alumni || [];
+      // 학번 순(오름차순). 학번이 없는 사람은 맨 뒤, 그 안에서는 관리자 순서
+      const list = (M.alumni || []).map((a, i) => ({ a, i })).sort((x, y) => {
+        const p = String(x.a.studentId || ""), q = String(y.a.studentId || "");
+        if (!p && !q) return x.i - y.i; if (!p) return 1; if (!q) return -1;
+        return p.localeCompare(q, "en", { numeric: true }) || (x.i - y.i);
+      }).map((x) => x.a);
       body = list.length ? `<table class="alumni-table">
-        <thead><tr><th>Name</th><th>Degree</th><th>Thesis</th><th>Current</th></tr></thead>
+        <thead><tr><th>Student ID</th><th>Name</th><th>Degree</th><th>Current</th></tr></thead>
         <tbody>${list.map((a) => `<tr>
-          <td>${esc(a.nameKo)}<br><span class="en">${esc(a.nameEn)}</span></td>
-          <td>${esc(a.degree)}</td><td>${esc(a.thesis)}</td><td>${esc(a.current)}</td></tr>`).join("")}</tbody>
+          <td>${esc(a.studentId || "")}</td>
+          <td>${esc(a.nameEn || a.nameKo)}</td>
+          <td>${esc(a.degree)}</td><td>${esc(a.current)}</td></tr>`).join("")}</tbody>
       </table>` : `<p>등록된 졸업생이 없습니다.</p>`;
     }
     main.innerHTML = banner("Member", crumbs) +
