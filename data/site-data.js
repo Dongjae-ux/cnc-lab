@@ -1,4 +1,4 @@
-/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 16. 오전 11:49:00 GitHub에 올림)
+/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 16. 오전 11:50:53 GitHub에 올림)
    직접 고치는 방법은 README.md 참고. */
 window.SITE_DATA = {
   "lab": {
@@ -365,20 +365,22 @@ window.SITE_DATA = {
         ]
       },
       {
-        "nameKo": "",
-        "nameEn": "",
+        "nameKo": "윤다은",
+        "nameEn": "Daeun Yoon",
         "role": "undergrad",
-        "title": "",
-        "photo": "",
-        "email": "",
-        "phone": "",
-        "office": "",
-        "since": "",
-        "topic": "",
+        "title": "학부과정",
+        "photo": "assets/uploads/mxpj9rtu-0.jpg",
+        "email": "yde0513@kyonggi.ac.kr",
+        "phone": "010-7168-8830",
+        "office": "R312",
+        "since": "Since Summer 2025",
+        "topic": "DOM Characterization",
         "profile": [],
         "interests": [],
         "activities": [],
-        "research": []
+        "research": [
+          "https://scholar.google.com/citations?user=gT7kDmEAAAAJ&hl=ko"
+        ]
       }
     ],
     "alumni": [
