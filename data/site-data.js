@@ -1,4 +1,4 @@
-/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 16. 오전 11:23:50 GitHub에 올림)
+/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 16. 오전 11:30:56 GitHub에 올림)
    직접 고치는 방법은 README.md 참고. */
 window.SITE_DATA = {
   "lab": {
@@ -335,14 +335,19 @@ window.SITE_DATA = {
         ]
       },
       {
-        "nameKo": "최바이오",
-        "nameEn": "Bio Choi",
+        "nameKo": "지태현",
+        "nameEn": "Taehyeon Ji",
         "role": "ms",
-        "photo": "",
-        "email": "student4@university.ac.kr",
-        "phone": "",
-        "since": "Since Autumn 2025",
-        "topic": "ESG 평가 지표 및 LCA"
+        "photo": "assets/uploads/mxpik42s-0.png",
+        "email": "jithn2026@kyonggi.ac.kr",
+        "phone": "010-9870-3424",
+        "since": "Since Spring 2026",
+        "topic": "ESG 평가 지표 및 LCA",
+        "research": [
+          "https://scholar.google.com/citations?hl=ko&user=VPK5fRsAAAAJ&view_op=list_works&gmla=AD5itAoFtMhd8Jz2WI9Huo-vnk_8ovhTiF05OgrvJHRWzEmBwf9J4mZQxCGjjcLYF_x64QQWXlakHVsTJlG4KYvFO_xJOs3ZyiMQQGLxwNmro6WxELPymCfpSA"
+        ],
+        "title": "석사과정",
+        "office": "R312"
       },
       {
         "nameKo": "정탄소",
