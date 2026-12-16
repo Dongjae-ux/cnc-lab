@@ -13,7 +13,14 @@
   let D = window.SITE_DATA, previewMode = false;
   try {
     const o = localStorage.getItem(OVERRIDE_KEY);
-    if (o) { D = JSON.parse(o); window.SITE_DATA = D; previewMode = true; }
+    if (o) {
+      const ov = JSON.parse(o);
+      // 파일(GitHub에 올라간 내용)이 이 브라우저의 미리보기본보다 새로우면 미리보기본은 버림
+      // (다른 사람이 올린 수정이 가려지는 것을 막기 위해). updatedAt 은 관리자 페이지가 올릴 때 적음.
+      const fileTime = (window.SITE_DATA || {}).updatedAt || "", ovTime = ov.updatedAt || "";
+      if (fileTime && fileTime >= ovTime) localStorage.removeItem(OVERRIDE_KEY);
+      else { D = ov; window.SITE_DATA = D; previewMode = true; }
+    }
   } catch (e) { /* 저장된 수정본이 깨졌으면 파일 내용을 사용 */ }
   if (!D) { console.error("data/site-data.js 를 찾을 수 없습니다."); return; }
   // 예전 형식(professor / professors / students 로 나뉜 경우) → researchers 로 통합
@@ -212,7 +219,8 @@
       : (p.link ? `<a class="pub-title" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.title)}</a>`
                 : `<span class="pub-title">${esc(p.title)}</span>`);
     return `<li class="pub-item" id="pub-${p._i}">
-      <div>${title}
+      ${p.image ? `<div class="pub-thumb"><img src="${esc(p.image)}" alt="" loading="lazy"></div>` : ""}
+      <div class="pub-main">${title}
         <div class="pub-meta"><span class="authors">${esc(p.authors)}</span><br>${esc(p.venue)}<br>${esc(p.year)}</div>
       </div>
       ${p.link ? `<a class="pdf-ico" href="${esc(p.link)}" target="_blank" rel="noopener" title="PDF / 링크">PDF</a>` : ""}
@@ -246,18 +254,20 @@
     project: `<svg viewBox="0 0 64 64" fill="none" stroke="url(#sg)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="10" width="40" height="48" rx="5"/><rect x="24" y="5" width="16" height="9" rx="2" fill="#fff"/><path d="M20 25h16M20 34h12M20 43h8"/><circle cx="42" cy="44" r="9" fill="#fff"/><path d="M38 44l3 3 5-6"/></svg>`,
     pub: `<svg viewBox="0 0 64 64" fill="none" stroke="url(#sg)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10h24v14a12 12 0 0 1-24 0z"/><path d="M20 14h-7a7 7 0 0 0 7 11M44 14h7a7 7 0 0 1-7 11"/><path d="M32 36v8M24 50h16M26 44h12v6H26z"/><path d="M32 16l2 4 4 .5-3 3 .8 4-3.8-2-3.8 2 .8-4-3-3 4-.5z" fill="url(#sg)" stroke="none"/><path d="M12 40c-2 6 0 12 4 14M52 40c2 6 0 12-4 14"/></svg>`,
     member: `<svg viewBox="0 0 64 64" fill="none" stroke="url(#sg)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 16c-6-5-14-5-22-3v36c8-2 16-2 22 3 6-5 14-5 22-3V13c-8-2-16-2-22 3z"/><path d="M32 16v36"/><path d="M15 24c4-1 8-1 12 1M15 32c4-1 8-1 12 1M37 24c4-1 8-1 12 1M37 32c4-1 8-1 12 1"/></svg>`,
+    award: `<svg viewBox="0 0 64 64" fill="none" stroke="url(#sg)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="18" r="8" fill="url(#sg)" stroke="none"/><circle cx="15" cy="24" r="6" fill="url(#sg)" stroke="none"/><circle cx="49" cy="24" r="6" fill="url(#sg)" stroke="none"/><path d="M20 46a12 12 0 0 1 24 0v6H20z" fill="url(#sg)" stroke="none"/><path d="M8 48a8 8 0 0 1 10-8M56 48a8 8 0 0 0-10-8"/><circle cx="50" cy="52" r="5"/><path d="M46 56l-6 4"/></svg>`,
   };
   function statPanel(stats) {
     if (!stats || !stats.length) return "";
     const auto = {
-      project: (D.projects || []).filter((p) => p.status === "current").length,
+      project: (D.projects || []).filter((p) => p.status === "previous").length,   // 완료 과제
+      ongoing: (D.projects || []).filter((p) => p.status === "current").length,    // 진행중 과제
       pub: (D.publications || []).length,
       member: ((D.members || {}).researchers || []).length,
     };
     return `<div class="stat-panel">
       <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f7a3a"/><stop offset="1" stop-color="#2fb3a3"/></linearGradient></defs></svg>
       ${stats.map((s) => `<div class="stat">
-        <div class="ico">${STAT_ICONS[s.icon] || STAT_ICONS.pub}</div>
+        <div class="ico">${STAT_ICONS[s.icon] || STAT_ICONS[s.icon === "ongoing" ? "project" : "pub"]}</div>
         <div class="num">${esc(s.value !== "" && s.value != null ? s.value : (auto[s.icon] != null ? auto[s.icon] : ""))}</div>
         <div class="lbl">${esc(s.label)}</div>
       </div>`).join("")}
@@ -320,10 +330,10 @@
       </div></section>
 
       <section class="section"><div class="container">
+        ${statPanel(H.stats)}
         <div class="section-head"><h2 class="section-title">${esc(H.recentPapersTitle || "Publications")}</h2><a class="more-link" href="publication.html">+ more</a></div>
         <div class="pub-cards">
-          ${statPanel(H.stats)}
-          ${sortedPubs().slice(0, H.recentPapersCount || 3).map(pubCard).join("")}
+          ${sortedPubs().slice(0, H.recentPapersCount || 4).map(pubCard).join("")}
         </div>
       </div></section>
 

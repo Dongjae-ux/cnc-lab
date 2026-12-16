@@ -87,15 +87,15 @@
     ] },
     { id: "home", label: "메인 화면 문구", path: "home", kind: "object", desc: "첫 화면의 인사말과 각 구역 제목", fields: [
       { k: "heroSmall", l: "상단 작은 글씨" }, { k: "heroTitle", l: "상단 큰 제목" }, { k: "heroText", l: "상단 소개문", t: "textarea" },
-      { k: "recentPapersTitle", l: "논문 카드 구역 제목", half: true }, { k: "recentPapersCount", l: "논문 카드 개수 (기본 3)", t: "number", half: true },
+      { k: "recentPapersTitle", l: "논문 카드 구역 제목", half: true }, { k: "recentPapersCount", l: "논문 카드 개수 (기본 4)", t: "number", half: true },
       { k: "noticeTitle", l: "공지 제목", half: true }, { k: "noticeCount", l: "공지 개수", t: "number", half: true },
       { k: "slideInterval", l: "Research 슬라이드 넘어가는 간격(초)", t: "number" },
     ] },
     { id: "stats", label: "메인 숫자 패널", path: "home.stats", kind: "list", title: (i) => i.label, sub: (i) => (i.value === "" || i.value == null) ? "자동" : String(i.value),
-      desc: "논문 카드 왼쪽의 숫자 패널입니다. 숫자를 비우면 사이트 내용에서 자동으로 셉니다(진행중 프로젝트 수 / 논문·특허·저서 전체 수 / 구성원 수). 직접 적으면 그 값이 보입니다.",
-      blank: { label: "", value: "", icon: "pub" }, fields: [
+      desc: "논문 카드 위의 숫자 패널입니다. 숫자를 비우면 아이콘 종류에 따라 사이트 내용에서 자동으로 셉니다(완료/진행중 과제 수, 논문·특허·저서 전체 수, 구성원 수). 수상은 직접 적습니다. 직접 적으면 그 값이 보입니다.",
+      blank: { label: "", value: "", icon: "award" }, fields: [
       { k: "label", l: "이름 (영문 권장)", half: true }, { k: "value", l: "숫자 (비우면 자동)", half: true },
-      { k: "icon", l: "아이콘", t: "select", opts: [["project", "과제 (클립보드)"], ["pub", "논문 (트로피)"], ["member", "구성원 (책)"]] },
+      { k: "icon", l: "아이콘 (자동 계산 기준)", t: "select", opts: [["project", "완료 과제 (클립보드)"], ["ongoing", "진행중 과제 (클립보드)"], ["pub", "논문 (트로피)"], ["member", "구성원 (책)"], ["award", "수상 (사람들) — 숫자 직접 입력"]] },
     ] },
     { id: "slides", label: "메인 Research 슬라이드", path: "home.slides", kind: "list", title: (i) => i.title || i.image, desc: "메인 Research Areas 에 자동으로 넘어가는 그림입니다. 16:9 비율 그림을 권장합니다. 넘어가는 시간은 '메인 화면 문구'의 슬라이드 간격에서 바꿉니다.",
       blank: { image: "", title: "", href: "research.html" }, fields: [
@@ -150,7 +150,7 @@
     ] },
     { group: "성과" },
     { id: "publications", label: "논문·특허·저서", path: "publications", kind: "list", title: (i) => i.title, sub: (i) => i.year,
-      desc: "연도가 최신인 논문 3개(같은 연도면 나중에 등록한 것부터)가 메인 화면에 카드로 자동 표시됩니다. 카드를 누르면 '원문 링크'로 이동합니다.",
+      desc: "연도가 최신인 논문 4개(같은 연도면 나중에 등록한 것부터)가 메인 화면에 카드로 자동 표시됩니다. 카드를 누르면 '원문 링크'로 이동합니다. 그림은 맨 아래 '메인 카드 그림'에 파일을 올리면 되고, 논문 목록 페이지에도 함께 보입니다.",
       blank: { type: "int_journal", year: new Date().getFullYear(), title: "", authors: "", venue: "", journal: "", image: "", link: "" }, fields: [
       { k: "type", l: "분류", t: "select", opts: PUB_OPTS, half: true }, { k: "year", l: "연도", t: "number", half: true },
       { k: "title", l: "제목" }, { k: "authors", l: "저자" }, { k: "venue", l: "학술지/학회, 권, 쪽" },
@@ -221,7 +221,7 @@
     setDirty(false);
 
     $("#btn-apply").addEventListener("click", () => {
-      try { localStorage.setItem(OVERRIDE_KEY, JSON.stringify(data)); localStorage.removeItem(DRAFT_KEY); setDirty(false); toast("이 브라우저에 적용했습니다. '사이트 보기'로 확인하세요. 다른 사람에게 보이려면 'GitHub에 올리기'를 누르세요."); }
+      try { data.updatedAt = new Date().toISOString(); localStorage.setItem(OVERRIDE_KEY, JSON.stringify(data)); localStorage.removeItem(DRAFT_KEY); setDirty(false); toast("이 브라우저에 적용했습니다. '사이트 보기'로 확인하세요. 다른 사람에게 보이려면 'GitHub에 올리기'를 누르세요."); }
       catch (e) { alert("저장 용량을 초과했습니다. 사진을 줄이거나 파일 경로 방식으로 바꿔 주세요."); }
     });
     $("#btn-download").addEventListener("click", download);
@@ -250,13 +250,14 @@
     d.introduction = d.introduction || { greeting: {}, vision: { values: [] }, history: [] };
     d.home = d.home || {}; d.home.slides = d.home.slides || [];
     delete d.home.aboutTitle; delete d.home.aboutText; delete d.home.quickLinks;
-    if (!d.home.stats) d.home.stats = [{ label: "Ongoing Projects", value: "", icon: "project" }, { label: "Publications", value: "", icon: "pub" }, { label: "Research Members", value: "", icon: "member" }];
+    if (!d.home.stats) d.home.stats = [{ label: "Completed Projects", value: "", icon: "project" }, { label: "Publications", value: "", icon: "pub" }, { label: "Research Members", value: "", icon: "member" }, { label: "Winning Awards", value: "0", icon: "award" }];
     return d;
   }
 
   // 저장용 파일 내용 만들기 (구성원은 교수 → 박사 → 석사 → 학부 순으로 정렬)
   function serialize(how) {
     data.members.researchers.sort((a, b) => ROLE_ORDER.indexOf(a.role) - ROLE_ORDER.indexOf(b.role));
+    data.updatedAt = new Date().toISOString();   // 사이트가 오래된 미리보기본을 알아보는 데 씀
     const header = `/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 ${new Date().toLocaleString("ko-KR")} ${how})\n   직접 고치는 방법은 README.md 참고. */\n`;
     return header + "window.SITE_DATA = " + JSON.stringify(data, null, 2) + ";\n";
   }
@@ -364,9 +365,10 @@
       toast("site-data.js 저장하는 중…");
       const r = await putFile(file, utf8b64(serialize("GitHub에 올림")), `홈페이지 내용 수정 (${new Date().toLocaleString("ko-KR")})`);
       if (r && r.content && r.content.sha) loadedSha = r.content.sha;
-      try { localStorage.setItem(OVERRIDE_KEY, JSON.stringify(data)); localStorage.removeItem(DRAFT_KEY); } catch (e) { }
+      // GitHub에 올렸으면 이 브라우저의 미리보기본은 지움 (다른 사람의 수정이 가려지지 않도록)
+      try { localStorage.removeItem(OVERRIDE_KEY); localStorage.removeItem(DRAFT_KEY); } catch (e) { }
       setDirty(false);
-      toast(`GitHub에 저장했습니다. 1~2분 뒤 ${GH.siteUrl || "홈페이지"} 에 반영됩니다.`);
+      toast(`GitHub에 저장했습니다. 1~2분 뒤 ${GH.siteUrl || "홈페이지"} 에 반영됩니다 (안 보이면 Ctrl+F5 로 새로고침).`);
     } catch (e) {
       toast(e.message, true);
       if (/401/.test(e.message)) openTokenBox(e.message);

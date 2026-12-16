@@ -47,12 +47,12 @@ window.SITE_DATA = {
       }
     ],
     "recentPapersTitle": "Publications",
-    "recentPapersCount": 3,
+    "recentPapersCount": 4,
     "noticeTitle": "공지사항",
     "noticeCount": 3,
     "stats": [
       {
-        "label": "Ongoing Projects",
+        "label": "Completed Projects",
         "value": "",
         "icon": "project"
       },
@@ -65,6 +65,11 @@ window.SITE_DATA = {
         "label": "Research Members",
         "value": "",
         "icon": "member"
+      },
+      {
+        "label": "Winning Awards",
+        "value": "0",
+        "icon": "award"
       }
     ]
   },
@@ -578,5 +583,6 @@ window.SITE_DATA = {
       "href": "https://www.nrf.re.kr/"
     }
   ],
-  "privacyUrl": "https://www.kyonggi.ac.kr/"
+  "privacyUrl": "https://www.kyonggi.ac.kr/",
+  "updatedAt": "2026-12-16T00:30:00.000Z"
 };
