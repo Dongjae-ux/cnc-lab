@@ -1,4 +1,4 @@
-/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 16. 오전 11:50:53 GitHub에 올림)
+/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 16. 오후 12:47:10 GitHub에 올림)
    직접 고치는 방법은 README.md 참고. */
 window.SITE_DATA = {
   "lab": {
@@ -299,7 +299,9 @@ window.SITE_DATA = {
         "profile": [],
         "interests": [],
         "activities": [],
-        "research": []
+        "research": [
+          "https://scholar.google.com/citations?hl=ko&user=NgbixYsAAAAJ&view_op=list_works&gmla=AD5itApBq1MBb-ms30-CyI3Nbbhk2f9zaewOvEzzV0oqiVYG4DpLiEelkLNrJjp5UbO1oqToN-Wvqp9hwwytZaYyG042HkTxn4wMxi4KVv58UI3WoePWV8Z56g"
+        ]
       },
       {
         "nameKo": "임동재",
@@ -357,7 +359,7 @@ window.SITE_DATA = {
         "email": "gunholee0215@kyonggi.ac.kr",
         "phone": "010-9968-5946",
         "since": "Since Spring 2025",
-        "topic": "학부연구생",
+        "topic": "Bio-oil",
         "title": "학부과정",
         "office": "R312",
         "research": [
