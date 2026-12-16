@@ -15,7 +15,7 @@ introduction.html   연구실 소개 (인사말 / Vision / History)
 member.html         Researcher(Professor 줄 + Researcher 줄, 한 줄 4명 카드, 클릭 시 상세) / Alumni
 admin.html          로그인 후 내용 편집 (data/admin-config.js 에 계정)
 research.html       연구 분야 4개
-publication.html    논문·특허·저서 (Journals/Conference/Patents/Books 탭, 각 탭에 국내·해외 구역, 연도·키워드 검색)
+publication.html    논문·특허·저서 (Journals/Conference/Patents/Books 탭. 요약 화면은 국내·해외 최근 5건씩, ?region=dom|int 로 전체 목록 + 연도·키워드 검색)
 project.html        진행중 / 완료 프로젝트
 board.html          공지사항 / Activity (블로그형 글: 제목·본문·사진 여러 장)
 information.html    연락처, 오시는 길, 지도

@@ -351,7 +351,7 @@
         ${statPanel(H.stats)}
         <div class="section-head"><h2 class="section-title">${esc(H.recentPapersTitle || "Publications")}</h2><a class="more-link" href="publication.html">+ more</a></div>
         <div class="pub-cards">
-          ${sortedPubs().slice(0, H.recentPapersCount || 4).map(pubCard).join("")}
+          ${sortedPubs().filter((p) => pubCat(p.type) === "journal").slice(0, H.recentPapersCount || 4).map(pubCard).join("")}
         </div>
       </div></section>
 
@@ -541,40 +541,71 @@
     const tab = PUB_CATS.some((c) => c.id === raw) ? raw : pubCat(raw);
     const label = catLabel(tab);
     const all = sortedPubs().filter((p) => pubCat(p.type) === tab);
-    const years = [...new Set(all.map((p) => p.year))].sort((a, b) => b - a);
+    const RECENT = 5;   // 요약 화면에서 국내/해외 각각 보여주는 개수
+    // region 이 있으면 그 구분(국내/해외)의 전체 목록 화면. 메인·검색에서 #pub-N 으로 들어오면 그 항목이 있는 구분의 전체 목록으로
+    let region = qs.get("region");
+    if (!region && location.hash.startsWith("#pub-")) {
+      const hit = all.find((p) => "#pub-" + p._i === location.hash);
+      if (hit) region = pubRegion(hit.type);
+    }
+    const base = `publication.html?tab=${tab}`;
+
+    if (region) {
+      /* ---- 전체 목록 (한 구분) ---- */
+      const reg = PUB_REGIONS.find((r) => r.id === region) || PUB_REGIONS[0];
+      const mine = all.filter((p) => pubRegion(p.type) === reg.id);
+      const years = [...new Set(mine.map((p) => p.year))].sort((a, b) => b - a);
+      main.innerHTML = banner("Publication", ["PUBLICATION", label, reg.label]) + `
+        <div class="page-body"><div class="container">
+          ${tabsHtml(PUB_CATS, tab, "publication.html")}
+          <div class="region-switch">
+            <a class="back" href="${base}">&larr; ${esc(label)} 요약</a>
+            ${PUB_REGIONS.map((r) => `<a class="${r.id === reg.id ? "active" : ""}" href="${base}&region=${r.id}">${r.label} <small>${r.ko}</small></a>`).join("")}
+          </div>
+          <form class="filter-bar">
+            <select name="year" aria-label="연도"><option value="">전체 연도</option>${years.map((y) => `<option value="${y}">${y}</option>`).join("")}</select>
+            <input type="search" name="q" placeholder="제목, 저자, 학술지 검색" aria-label="검색어" value="${esc(qs.get("q") || "")}">
+            <button type="reset">초기화</button><button type="submit" class="primary">검색</button>
+          </form>
+          <section class="pub-region" data-region="${reg.id}">
+            <h3 class="sub-heading region-heading">${reg.label} ${label}<small>${reg.ko}</small><span class="count-note"></span></h3>
+            <ul class="pub-list"></ul>
+          </section>
+        </div></div>`;
+      const form = $(".filter-bar", main), sec = $(".pub-region", main);
+      const apply = () => {
+        const y = form.year.value, k = form.q.value.trim().toLowerCase();
+        const r = mine.filter((p) => (!y || String(p.year) === y) && (!k || [p.title, p.authors, p.venue].join(" ").toLowerCase().includes(k)));
+        $(".pub-list", sec).innerHTML = r.length ? r.map(pubItem).join("") : `<li class="pub-item"><span style="color:#888">등록된 항목이 없습니다.</span></li>`;
+        $(".count-note", sec).textContent = (y || k) ? `${r.length}건 / 전체 ${mine.length}건` : `총 ${mine.length}건`;
+      };
+      form.addEventListener("submit", (e) => { e.preventDefault(); apply(); });
+      form.addEventListener("reset", () => setTimeout(apply, 0));
+      form.year.addEventListener("change", apply);
+      apply();
+      // 메인 "최근 논문"에서 눌러 들어온 경우: 해당 항목으로 이동하고 강조
+      if (location.hash.startsWith("#pub-")) {
+        const t = $(location.hash, main);
+        if (t) { t.classList.add("highlight"); setTimeout(() => t.scrollIntoView({ block: "center" }), 50); }
+      }
+      return;
+    }
+
+    /* ---- 요약: 국내 / 해외 각각 최근 RECENT 건 + 전체보기 ---- */
     main.innerHTML = banner("Publication", ["PUBLICATION", label]) + `
       <div class="page-body"><div class="container">
         ${tabsHtml(PUB_CATS, tab, "publication.html")}
-        <form class="filter-bar">
-          <select name="year" aria-label="연도"><option value="">전체 연도</option>${years.map((y) => `<option value="${y}">${y}</option>`).join("")}</select>
-          <input type="search" name="q" placeholder="제목, 저자, 학술지 검색" aria-label="검색어" value="${esc(qs.get("q") || "")}">
-          <button type="reset">초기화</button><button type="submit" class="primary">검색</button>
-        </form>
-        ${PUB_REGIONS.map((r) => `
+        ${PUB_REGIONS.map((r) => {
+          const mine = all.filter((p) => pubRegion(p.type) === r.id);
+          const more = `${base}&region=${r.id}`;
+          return `
           <section class="pub-region" data-region="${r.id}">
-            <h3 class="sub-heading region-heading">${r.label} ${label}<small>${r.ko}</small><span class="count-note"></span></h3>
-            <ul class="pub-list"></ul>
-          </section>`).join("")}
+            <h3 class="sub-heading region-heading">${r.label} ${label}<small>${r.ko}</small>
+              <span class="count-note">총 ${mine.length}건</span>${mine.length ? `<a class="view-all" href="${more}">전체보기 &rarr;</a>` : ""}</h3>
+            <ul class="pub-list">${mine.length ? mine.slice(0, RECENT).map(pubItem).join("") : `<li class="pub-item"><span style="color:#888">등록된 항목이 없습니다.</span></li>`}</ul>
+            ${mine.length > RECENT ? `<div class="more-row"><a class="btn-more" href="${more}">전체 ${mine.length}건 보기</a></div>` : ""}
+          </section>`; }).join("")}
       </div></div>`;
-    const form = $(".filter-bar", main);
-    const apply = () => {
-      const y = form.year.value, k = form.q.value.trim().toLowerCase();
-      PUB_REGIONS.forEach((reg) => {
-        const sec = $(`.pub-region[data-region="${reg.id}"]`, main);
-        const r = all.filter((p) => pubRegion(p.type) === reg.id && (!y || String(p.year) === y) && (!k || [p.title, p.authors, p.venue].join(" ").toLowerCase().includes(k)));
-        $(".pub-list", sec).innerHTML = r.length ? r.map(pubItem).join("") : `<li class="pub-item"><span style="color:#888">등록된 항목이 없습니다.</span></li>`;
-        $(".count-note", sec).textContent = `총 ${r.length}건`;
-      });
-    };
-    form.addEventListener("submit", (e) => { e.preventDefault(); apply(); });
-    form.addEventListener("reset", () => setTimeout(apply, 0));
-    form.year.addEventListener("change", apply);
-    apply();
-    // 메인 "최근 논문"에서 눌러 들어온 경우: 해당 항목으로 이동하고 강조
-    if (location.hash.startsWith("#pub-")) {
-      const t = $(location.hash, main);
-      if (t) { t.classList.add("highlight"); setTimeout(() => t.scrollIntoView({ block: "center" }), 50); }
-    }
   };
 
   /* ---- 프로젝트 ---- */

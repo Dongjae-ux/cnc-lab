@@ -474,6 +474,19 @@ a.pub-title:hover { color: var(--green-700); }
 .region-heading { display: flex; align-items: baseline; gap: 10px; border-bottom: 2px solid var(--green-700); padding-bottom: 8px; }
 .region-heading small { font-size: 14px; color: var(--muted); font-weight: 400; }
 .region-heading .count-note { margin-left: auto; font-size: 13px; color: var(--muted); font-weight: 400; }
+.region-heading .view-all { font-size: 13px; font-weight: 700; color: var(--green-700); margin-left: 14px; white-space: nowrap; }
+.region-heading .view-all:hover { text-decoration: underline; }
+.more-row { text-align: center; padding: 18px 0 4px; }
+.btn-more { display: inline-block; font-size: 13px; padding: 9px 26px; border: 1px solid var(--green-700); color: var(--green-700); border-radius: 3px; }
+.btn-more:hover { background: var(--green-700); color: #fff; }
+/* 전체 목록 화면: 요약으로 / 국내·해외 전환 */
+.region-switch { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: -6px 0 18px; }
+.region-switch a { font-size: 13px; padding: 7px 16px; border: 1px solid var(--line); border-radius: 20px; color: #444; }
+.region-switch a small { color: var(--muted); }
+.region-switch a.active { background: var(--green-900); border-color: var(--green-900); color: #fff; }
+.region-switch a.active small { color: rgba(255,255,255,.7); }
+.region-switch a.back { border: 0; color: var(--muted); padding-left: 0; margin-right: auto; }
+.region-switch a.back:hover { color: var(--green-700); }
 
 /* ---------------------------------------------------------------------
    Information
