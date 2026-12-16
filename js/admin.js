@@ -213,7 +213,7 @@
     const s = $("#status");
     s.textContent = v ? "● 수정됨 — 아직 GitHub에 올리지 않았습니다" : "저장된 상태";
     s.classList.toggle("dirty", v);
-    if (v) { try { localStorage.setItem(DRAFT_KEY, JSON.stringify(data)); } catch (e) { /* 용량 초과 등 */ } }
+    if (v) { try { localStorage.setItem(DRAFT_KEY, JSON.stringify(data)); localStorage.setItem(DRAFT_KEY + "_base", baseUpdatedAt); } catch (e) { /* 용량 초과 등 */ } }
   }
   window.addEventListener("beforeunload", (e) => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
 
@@ -226,15 +226,22 @@
       try { const latest = await fetchLatest(); if (latest) base = latest; }
       catch (e) { toast("GitHub에서 최신 내용을 못 가져와 이 브라우저의 내용으로 시작합니다: " + e.message, true); }
     }
+    let staleDraft = false;
     try {
       const d = localStorage.getItem(DRAFT_KEY);
-      if (d && d !== JSON.stringify(base) && confirm("저장하지 않은 작업 중이던 내용이 있습니다. 이어서 편집할까요?\n(취소하면 버리고 GitHub의 최신 내용으로 시작합니다)")) base = JSON.parse(d);
+      const draft = d ? JSON.parse(d) : null;
+      // 초안이 만들어진 뒤에 다른 사람이 GitHub에 올렸으면(updatedAt 이 다름) 초안을 이어서 쓸 수 없음 — 올리면 그 사람의 수정이 지워지므로
+      const draftBase = localStorage.getItem(DRAFT_KEY + "_base");
+      if (draft && (draftBase != null ? draftBase : (draft.updatedAt || "")) !== (base.updatedAt || "")) { staleDraft = true; localStorage.removeItem(DRAFT_KEY); }
+      else if (d && d !== JSON.stringify(base) && confirm("저장하지 않은 작업 중이던 내용이 있습니다. 이어서 편집할까요?\n(취소하면 버리고 GitHub의 최신 내용으로 시작합니다)")) base = JSON.parse(d);
       else localStorage.removeItem(DRAFT_KEY);
     } catch (e) { }
+    baseUpdatedAt = base.updatedAt || "";
     data = normalize(base);
     renderSide();
     select(SECTIONS.find((s) => s.id));
     setDirty(false);
+    if (staleDraft) alert("작업 중이던 임시 저장본이 있었지만, 그 사이 다른 사람이 GitHub에 새 내용을 올려서 버렸습니다.\n(그 초안을 올리면 다른 사람이 고친 내용이 지워지기 때문입니다)\n\n최신 내용으로 시작하니 다시 고쳐 주세요.");
 
     $("#btn-apply").addEventListener("click", () => {
       try { data.updatedAt = new Date().toISOString(); localStorage.setItem(OVERRIDE_KEY, JSON.stringify(data)); localStorage.removeItem(DRAFT_KEY); setDirty(false); toast("이 브라우저에 적용했습니다. '사이트 보기'로 확인하세요. 다른 사람에게 보이려면 'GitHub에 올리기'를 누르세요."); }
@@ -248,6 +255,7 @@
       localStorage.removeItem(OVERRIDE_KEY); localStorage.removeItem(DRAFT_KEY);
       let base = clone(window.SITE_DATA);
       if (ghReady()) { try { const latest = await fetchLatest(); if (latest) base = latest; } catch (e) { toast(e.message, true); } }
+      baseUpdatedAt = base.updatedAt || "";
       data = normalize(base);
       select(current); setDirty(false);
     });
@@ -325,7 +333,8 @@
 
   // 토큰 없이 공개 저장소에서 파일 정보(sha)와 내용을 읽음
   let loadedSha = null;   // 편집 시작 시점의 site-data.js 버전 (다른 사람이 그 사이 고쳤는지 확인용)
-  async function fetchLatest() {
+  let baseUpdatedAt = ""; // 편집 시작 시점 내용의 updatedAt (올리기 전에 GitHub 의 것과 비교)
+  async function fetchLatestMeta() {
     const file = GH.dataFile || "data/site-data.js";
     const meta = await gh("GET", `contents/${file}?ref=${encodeURIComponent(GH.branch || "main")}&t=${Date.now()}`, null, !getToken());
     if (!meta) return null;
@@ -334,9 +343,13 @@
     else text = await (await fetch(meta.download_url + (meta.download_url.includes("?") ? "&" : "?") + "t=" + Date.now())).text();
     const i = text.indexOf("window.SITE_DATA"); const s = text.indexOf("{", i), e = text.lastIndexOf("}");
     if (i < 0 || s < 0 || e < 0) throw new Error("site-data.js 형식을 읽을 수 없습니다.");
-    const parsed = JSON.parse(text.slice(s, e + 1));
-    loadedSha = meta.sha;
-    return parsed;
+    return { sha: meta.sha, data: JSON.parse(text.slice(s, e + 1)) };
+  }
+  async function fetchLatest() {
+    const r = await fetchLatestMeta();
+    if (!r) return null;
+    loadedSha = r.sha;
+    return r.data;
   }
 
   async function putFile(path, base64, message) {
@@ -375,17 +388,21 @@
     const btn = $("#btn-publish"); btn.disabled = true;
     try {
       const file = GH.dataFile || "data/site-data.js";
-      // 편집하는 동안 다른 사람이 먼저 올렸으면 경고 (그대로 올리면 그 사람의 수정이 사라짐)
-      const cur = await gh("GET", `contents/${file}?ref=${encodeURIComponent(GH.branch || "main")}&t=${Date.now()}`);
-      if (cur && loadedSha && cur.sha !== loadedSha) {
-        const ok = confirm("주의: 편집을 시작한 뒤에 다른 사람이 먼저 GitHub에 올렸습니다.\n지금 올리면 그 사람이 고친 내용이 지워지고 이 화면의 내용으로 바뀝니다.\n\n그래도 올릴까요?\n(취소 → '되돌리기'로 최신 내용을 불러온 뒤 다시 고치는 것을 권장)");
-        if (!ok) { toast("올리지 않았습니다. '되돌리기'로 최신 내용을 불러올 수 있습니다.", true); return; }
+      // 편집하는 동안 다른 사람이 먼저 올렸으면 막음 (그대로 올리면 그 사람의 수정이 사라짐)
+      toast("GitHub의 최신 내용과 비교하는 중…");
+      const cur = await fetchLatestMeta();
+      const remoteAt = cur ? (cur.data.updatedAt || "") : "";
+      if (cur && ((loadedSha && cur.sha !== loadedSha) || remoteAt !== baseUpdatedAt)) {
+        alert("편집을 시작한 뒤에 다른 사람이 먼저 GitHub에 올렸습니다.\n지금 올리면 그 사람이 고친 내용이 지워지므로 올리지 않았습니다.\n\n고친 내용을 메모해 두고 '되돌리기'로 최신 내용을 불러온 뒤 다시 고쳐서 올려 주세요.");
+        toast("올리지 않았습니다. 다른 사람이 먼저 올린 내용이 있습니다 → '되돌리기' 후 다시 고쳐 주세요.", true);
+        return;
       }
       const n = await uploadInlineImages((m) => toast(m));
       if (n) { select(current); }  // 사진 경로가 바뀌었으니 화면 갱신
       toast("site-data.js 저장하는 중…");
       const r = await putFile(file, utf8b64(serialize("GitHub에 올림")), `홈페이지 내용 수정 (${new Date().toLocaleString("ko-KR")})`);
       if (r && r.content && r.content.sha) loadedSha = r.content.sha;
+      baseUpdatedAt = data.updatedAt || "";   // 방금 올린 내용이 이제 기준
       // GitHub에 올렸으면 이 브라우저의 미리보기본은 지움 (다른 사람의 수정이 가려지지 않도록)
       try { localStorage.removeItem(OVERRIDE_KEY); localStorage.removeItem(DRAFT_KEY); } catch (e) { }
       setDirty(false);

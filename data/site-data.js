@@ -1,4 +1,4 @@
-/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 16. 오후 5:58:40 GitHub에 올림)
+/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 16. 오후 4:38:14 GitHub에 올림)
    직접 고치는 방법은 README.md 참고. */
 window.SITE_DATA = {
   "lab": {
@@ -492,11 +492,11 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2026,
       "title": "폴리락트산(PLA)-음폐수 병합 혐기성 소화를 위한 열-알칼리 전처리 조건 및 최적 투입비 결정: RSM과 동역학 분석의 통합적 접근",
-      "authors": "",
-      "venue": "Clean Technology",
-      "journal": "",
+      "authors": "N. K. Kim, S. W. Chang",
+      "venue": "Clean Technology, vol. 32(3), pp. 249-260",
+      "journal": "Clean Technology",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.7464/ksct.2026.32.3.249"
     },
     {
       "type": "dom_conf",
@@ -1602,11 +1602,11 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2024,
       "title": "생분해성 코팅 요소 종류별 질소 용출 및 온실가스 발생량에 미치는 영향",
-      "authors": "",
-      "venue": "유기물자원화",
-      "journal": "",
+      "authors": "J. Choi, J. D. Shin, H. J. Cho, W. J. Chung, S. B. Lee, S. I. Yun",
+      "venue": "Journal of the Korea Organic Resources Recycling Association, vol. 32(1), pp. 49-59",
+      "journal": "Journal of the Korea Organic Resources Recycling Association",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.17137/korrae.2024.32.1.49"
     },
     {
       "type": "int_journal",
@@ -2452,21 +2452,21 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2022,
       "title": "유기물부하량 증가에 따른 음폐수 혐기성소화의 특성 분석",
-      "authors": "",
-      "venue": "한국환경과학회지",
-      "journal": "",
+      "authors": "J. H. Jeung, W. J. Chung, S. W. Chang, J. T. Kim, S. Y. Jeong, S. Y. Yang",
+      "venue": "Journal of Environmental Science International, vol. 31(12), pp. 1127-1134",
+      "journal": "Journal of Environmental Science International",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.5322/JESI.2022.31.12.1127"
     },
     {
       "type": "dom_journal",
       "year": 2022,
       "title": "생물학적 탈질공정에서 외부탄소원으로 음식물류 폐기물 건조응축수의 적용성 평가",
-      "authors": "",
-      "venue": "대한환경공학회지",
-      "journal": "",
+      "authors": "J. H. Jeung, T. Y. Kim, Y. K. Kim, J. J. Song, S. W. Chang, W. J. Chung",
+      "venue": "Journal of Korean Society of Environmental Engineers, vol. 44(7), pp. 235-241",
+      "journal": "Journal of Korean Society of Environmental Engineers",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.4491/ksee.2022.44.7.235"
     },
     {
       "type": "int_journal",
@@ -3202,11 +3202,11 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2021,
       "title": "황화수소 상온 산화를 위한 바나듐계 촉매의 제조 조건 최적화 연구",
-      "authors": "",
-      "venue": "공업화학",
-      "journal": "",
+      "authors": "H. Kang, Y. H. Lee, S. C. Kim, S. W. Chang, S. S. Kim",
+      "venue": "Applied Chemistry for Engineering, vol. 32(3), pp. 326-331",
+      "journal": "Applied Chemistry for Engineering",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.14478/ace.2021.1028"
     },
     {
       "type": "int_journal",
@@ -3782,21 +3782,21 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2020,
       "title": "전기분해공정을 이용한 유기물저감 및 수소 생산을 위한 최적 조건에 관한 연구",
-      "authors": "",
-      "venue": "한국수소및신에너지학회논문집",
-      "journal": "",
+      "authors": "J. AHN, Y. RO, S. CHANG",
+      "venue": "Transctions of the Korean Hydrogen and New Energy Society, vol. 31(6), pp. 546-552",
+      "journal": "Transctions of the Korean Hydrogen and New Energy Society",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.7316/KHNES.2020.31.6.546"
     },
     {
       "type": "dom_journal",
       "year": 2020,
       "title": "전기방사로 제작된 재이용 가능한 PAN/제올라이트 섬유의 암모니아 흡착 특성",
-      "authors": "",
-      "venue": "한국환경농학회지",
-      "journal": "",
+      "authors": "Y. H. Ro, W. J. Chung, S. W. Chang",
+      "venue": "Korean Journal of Environmental Agriculture, vol. 39(4), pp. 281-288",
+      "journal": "Korean Journal of Environmental Agriculture",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.5338/KJEA.2020.39.4.33"
     },
     {
       "type": "dom_conf",
@@ -3852,31 +3852,31 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2020,
       "title": "호기 퇴비화 시 바이오차 혼합 비율에 따른 계분 및 우분 퇴비의 이화학적 특성에 미치는 영향",
-      "authors": "",
-      "venue": "한국폐기물자원순환학회지",
-      "journal": "",
+      "authors": "Y. H. Ro, W. J. Chung, R. Balasubramani, S. W. Chang, H. Kim, J. D. Shin",
+      "venue": "Journal of Korea Society of Waste Management, vol. 37(07), pp. 443-450",
+      "journal": "Journal of Korea Society of Waste Management",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.9786/kswm.2020.37.7.443"
     },
     {
       "type": "dom_journal",
       "year": 2020,
       "title": "폐콘크리트를 매립가스(LFG) 배제층으로 활용한 황화수소(H2S)의 저감 특성 연구",
-      "authors": "",
-      "venue": "한국폐기물자원순환학회지",
-      "journal": "",
+      "authors": "H. S. Oh, H. S. Kim, J. Y. Lee, Y. H. Ro, W. J. Chung",
+      "venue": "Journal of Korea Society of Waste Management, vol. 37(07), pp. 502-511",
+      "journal": "Journal of Korea Society of Waste Management",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.9786/kswm.2020.37.7.502"
     },
     {
       "type": "dom_journal",
       "year": 2020,
       "title": "왕겨 활성 바이오차 혼합 비율에 따른 우분 호기소화 시 온실가스 발생 특성",
-      "authors": "",
-      "venue": "한국환경농학회지",
-      "journal": "",
+      "authors": "Y. Ro, W. Chung, S. Chung, I. Jung, H. Na, M. Kim, J. Shin",
+      "venue": "Korean Journal of Environmental Agriculture, vol. 39(3), pp. 222-227",
+      "journal": "Korean Journal of Environmental Agriculture",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.5338/KJEA.2020.39.3.26"
     },
     {
       "type": "dom_conf",
@@ -4512,21 +4512,21 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2019,
       "title": "Box-Behnken Design 기반 반류수 응집처리 시 최적인자 도출에 관한 연구",
-      "authors": "",
-      "venue": "한국폐기물자원순환학회지",
-      "journal": "",
+      "authors": "T. Y. Kim, J. J. Lee, S. W. Chang",
+      "venue": "Journal of Korea Society of Waste Management, vol. 36(01), pp. 73-81",
+      "journal": "Journal of Korea Society of Waste Management",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.9786/kswm.2019.36.1.73"
     },
     {
       "type": "dom_journal",
       "year": 2019,
       "title": "CO2 메탄화 반응을 위한 Ni 기반 Disk Type 촉매의 제조최적화에 관한 연구",
-      "authors": "",
-      "venue": "한국환경과학회지",
-      "journal": "",
+      "authors": "J. J. Lee, D. H. Moon, S. W. Chang",
+      "venue": "Journal of Environmental Science International, vol. 28(1), pp. 65-73",
+      "journal": "Journal of Environmental Science International",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.5322/JESI.2019.28.1.65"
     },
     {
       "type": "int_journal",
@@ -5152,11 +5152,11 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2018,
       "title": "축산 및 농업폐기물의 동시 혐기소화공정 적용성 평가 연구",
-      "authors": "",
-      "venue": "한국폐기물자원순환학회지",
-      "journal": "",
+      "authors": "S. W. Chang",
+      "venue": "Journal of Korea Society of Waste Management, vol. 35(02), pp. 1-8",
+      "journal": "Journal of Korea Society of Waste Management",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.9786/kswm.2018.35.1.1"
     },
     {
       "type": "int_journal",
@@ -5512,31 +5512,31 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2017,
       "title": "바이오갈대와 바이오여재를 적용한 인공습지의 효율성 및 독 성평가",
-      "authors": "",
-      "venue": "환경생물",
-      "journal": "",
+      "authors": "D. K. Park, S. W. Chang, H. Choi",
+      "venue": "Environmental Biology Research, vol. 35(4), pp. 654-661",
+      "journal": "Environmental Biology Research",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.11626/KJEB.2017.35.4.654"
     },
     {
       "type": "dom_journal",
       "year": 2017,
       "title": "파일럿 규모의 LID공법을 적용한 축산폐수 처리수에 대한 생태독성 평가",
-      "authors": "",
-      "venue": "환경생물",
-      "journal": "",
+      "authors": "D. K. Park, S. W. Chang, H. Choi",
+      "venue": "Environmental Biology Research, vol. 35(4), pp. 662-669",
+      "journal": "Environmental Biology Research",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.11626/KJEB.2017.35.4.662"
     },
     {
       "type": "dom_journal",
       "year": 2017,
       "title": "전기방사법을 이용한 수처리용 막 제조 조건 최적화 연구",
-      "authors": "",
-      "venue": "대한환경공학회지",
-      "journal": "",
+      "authors": "S. H. Lee, S. Y. Choi, S. W. Chang, S. S. Kim",
+      "venue": "Journal of Korean Society of Environmental Engineers, vol. 39(8), pp. 456-461",
+      "journal": "Journal of Korean Society of Environmental Engineers",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.4491/KSEE.2017.39.8.456"
     },
     {
       "type": "int_journal",
@@ -5652,21 +5652,21 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2016,
       "title": "토착 미생물을 이용한 MTBE와 BTEX의 혐기성 생분해 연구",
-      "authors": "",
-      "venue": "지하수토양환경",
-      "journal": "",
+      "authors": "W. J. Chung, S. W. Chang",
+      "venue": "Journal of Soil and Groundwater Environment, vol. 21(3), pp. 88-94",
+      "journal": "Journal of Soil and Groundwater Environment",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.7857/JSGE.2016.21.3.088"
     },
     {
       "type": "dom_journal",
       "year": 2016,
       "title": "광학을 이용한 SV30 자동측정장치개발 및 신뢰도 평가 연구",
-      "authors": "",
-      "venue": "한국폐기물자원순환학회지",
-      "journal": "",
+      "authors": "W. J. Chung, S. M. Hong, H. L. Kim, S. W. Chang",
+      "venue": "Journal of Korea Society of Waste Management, vol. 33(4), pp. 391-397",
+      "journal": "Journal of Korea Society of Waste Management",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.9786/kswm.2016.33.4.391"
     },
     {
       "type": "dom_journal",
@@ -5732,11 +5732,11 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2016,
       "title": "습식산화법을 이용한 제강분진 내 아연회수에 관한 연구",
-      "authors": "",
-      "venue": "한국환경과학회지",
-      "journal": "",
+      "authors": "D. H. Moon, J. H. Jeung, S. W. Chang",
+      "venue": "Journal of Environmental Science International, vol. 25(2), pp. 331-336",
+      "journal": "Journal of Environmental Science International",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.5322/JESI.2016.25.2.331"
     },
     {
       "type": "int_journal",
@@ -5892,11 +5892,11 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2015,
       "title": "습식산화법을 이용한 제강분진 내 아연회수를 위한최적조건 도출에 관한 연구(Part I; 침출공정)",
-      "authors": "",
-      "venue": "자원리싸이클링",
-      "journal": "",
+      "authors": "D. H. Moon, S. W. Ahn, H. L. Kim, J. T. Kim, S. W. Chang",
+      "venue": "Journal of the Korean Institute of Resources Recycling, vol. 24(3), pp. 27-33",
+      "journal": "Journal of the Korean Institute of Resources Recycling",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.7844/kirr.2015.24.3.27"
     },
     {
       "type": "dom_conf",
@@ -5932,21 +5932,21 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2015,
       "title": "열적가용화공정을 이용한 하수슬러지의 가용화 특성 및바이오가스 생산량 평가",
-      "authors": "",
-      "venue": "자원리싸이클링",
-      "journal": "",
+      "authors": "S. Y. Jeong, H. S. Yeon, C. Y. Lee, J. I. Lee, S. W. Chang",
+      "venue": "Journal of the Korean Institute of Resources Recycling, vol. 24(2), pp. 46-54",
+      "journal": "Journal of the Korean Institute of Resources Recycling",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.7844/kirr.2015.24.2.46"
     },
     {
       "type": "dom_journal",
       "year": 2015,
       "title": "국내 생물 종 유글레나(Euglena agilis)를 이용한5종 유기용매의 독성평가",
-      "authors": "",
-      "venue": "환경생물",
-      "journal": "",
+      "authors": "Department of Environmental Energy Engineering, Kyonggi University, Suwon 443-760, Korea, J. Lee, S. W. Chang, J. T. Kim, D. W. Kim",
+      "venue": "Korean Journal of Environmental Biology, vol. 33(1), pp. 45-52",
+      "journal": "Korean Journal of Environmental Biology",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.11626/KJEB.2015.33.1.045"
     },
     {
       "type": "int_conf",
@@ -6032,81 +6032,81 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2014,
       "title": "구제역 가축 매몰지 침출수 독성영향평가",
-      "authors": "",
-      "venue": "한국지반환경공학회 논문집",
-      "journal": "",
+      "authors": "D. Kim, S. Yu, S. Chang, J. Lee",
+      "venue": "Journal of the Korean Geoenvironmental Society, vol. 15(8), pp. 5-11",
+      "journal": "Journal of the Korean Geoenvironmental Society",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.14481/jkges.2014.15.8.5"
     },
     {
       "type": "dom_journal",
       "year": 2014,
       "title": "건설폐기물, 생활폐끼물의 용출특성 분석과 BMP test를 통한 최종메탄(CH4) 및 황화수소(H2S) 수율 산정",
-      "authors": "",
-      "venue": "신재생에너지",
-      "journal": "",
+      "authors": "S. Jung, S. Jeong, S. Chang",
+      "venue": "Journal of the Korean society for New and Renewable Energy, vol. 10(1), pp. 30-40",
+      "journal": "Journal of the Korean society for New and Renewable Energy",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.7849/ksnre.2014.10.1.030"
     },
     {
       "type": "dom_journal",
       "year": 2014,
       "title": "잉여슬러지의 열적가용화를 통한가용화 및 혐기성소화 생분해도 향상",
-      "authors": "",
-      "venue": "신재생에너지",
-      "journal": "",
+      "authors": "S. Jeong, S. Jung, S. Chang",
+      "venue": "Journal of the Korean society for New and Renewable Energy, vol. 10(1), pp. 20-29",
+      "journal": "Journal of the Korean society for New and Renewable Energy",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.7849/ksnre.2014.10.1.020"
     },
     {
       "type": "dom_journal",
       "year": 2014,
       "title": "월문천 인공습지의 강우특성에 따른 비점오염원 제거효율 평가",
-      "authors": "",
-      "venue": "한국방재학회논문집",
-      "journal": "",
+      "authors": "W. J. Chung, I. K. Lee, S. J. Lee, S. W. Chang",
+      "venue": "Journal of Korean Society of Hazard Mitigation, vol. 14(1), pp. 327-332",
+      "journal": "Journal of Korean Society of Hazard Mitigation",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.9798/kosham.2014.14.1.327"
     },
     {
       "type": "dom_journal",
       "year": 2014,
       "title": "도시지역 비점오염물질 저감을 위한 인공습지의 효율평가",
-      "authors": "",
-      "venue": "한국방재학회논문집",
-      "journal": "",
+      "authors": "D. Moon, I. Lee, J. Kim, S. Chang",
+      "venue": "Journal of Korean Society of Hazard Mitigation, vol. 14(1), pp. 333-339",
+      "journal": "Journal of Korean Society of Hazard Mitigation",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.9798/KOSHAM.2014.14.1.333"
     },
     {
       "type": "dom_journal",
       "year": 2014,
       "title": "대장균 성장 억제에 대한 TiO 2/HAP/Ge의 항균능 평가",
-      "authors": "",
-      "venue": "한국방재학회논문집",
-      "journal": "",
+      "authors": "S. Chang, H. Kim, I. Lee, S. Lee",
+      "venue": "Journal of Korean Society of Hazard Mitigation, vol. 14(1), pp. 341-346",
+      "journal": "Journal of Korean Society of Hazard Mitigation",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.9798/KOSHAM.2014.14.1.341"
     },
     {
       "type": "dom_journal",
       "year": 2014,
       "title": "빗물펌프장에 설치된 인공습지의 비점오염원 저감효율 연구",
-      "authors": "",
-      "venue": "환경영향평가",
-      "journal": "",
+      "authors": "S. Y. Chun, J. T. Kim, I. K. Lee, S. W. Chang",
+      "venue": "Journal of Environmental Impact Assessment, vol. 23(1), pp. 67-74",
+      "journal": "Journal of Environmental Impact Assessment",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.14249/eia.2014.23.1.67"
     },
     {
       "type": "dom_journal",
       "year": 2014,
       "title": "혼합물분석을 통해 최적화된 TiO2/HAP/Ge 촉매를 이용한 Lincomycin 제거특성 연구",
-      "authors": "",
-      "venue": "한국지반환경공학회 논문집",
-      "journal": "",
+      "authors": "D. Kim, S. Chang",
+      "venue": "Journal of the Korean geoenvironmental society, vol. 15(1), pp. 63-68",
+      "journal": "Journal of the Korean geoenvironmental society",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.14481/jkges.2014.15.1.63"
     },
     {
       "type": "int_journal",
@@ -6342,9 +6342,9 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2012,
       "title": "Box-Behnken법을 이용한 Geobacter lovleyi의 TCE 탈염소화 공정 최적화 연구",
-      "authors": "",
-      "venue": "한국지반환경공학회 논문집",
-      "journal": "",
+      "authors": "J. H. Cha, S. W. An, S. Y. Chun, J. W. Park, S. W. Chang",
+      "venue": "Journal of the Korean Geoenvironmental Society, vol. 13(11), pp. 37-42",
+      "journal": "Journal of the Korean Geoenvironmental Society",
       "image": "",
       "link": ""
     },
@@ -6362,9 +6362,9 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2012,
       "title": "Slow Release Substrate를 이용한 Geobacter lovleyi의 TCE 탈염소화 연구",
-      "authors": "",
-      "venue": "한국지반환경공학회 논문집",
-      "journal": "",
+      "authors": "J. H. Cha, S. W. An, J. W. Park, S. W. Chang",
+      "venue": "Journal of the Korean Geoenvironmental Society, vol. 13(9), pp. 53-59",
+      "journal": "Journal of the Korean Geoenvironmental Society",
       "image": "",
       "link": ""
     },
@@ -6392,9 +6392,9 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2012,
       "title": "UV/TiO2/HAP 시스템에서 Sulfamethoxazole의 흡착과 광촉매반응에 대한 동역학적 및 통계적 해석",
-      "authors": "",
-      "venue": "한국지반환경공학회 논문집",
-      "journal": "",
+      "authors": "S. Y. Chun, S. W. Chang",
+      "venue": "Journal of the Korean Geoenvironmental Society, vol. 13(5), pp. 5-12",
+      "journal": "Journal of the Korean Geoenvironmental Society",
       "image": "",
       "link": ""
     },
@@ -6472,9 +6472,9 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2012,
       "title": "전자빔 공정을 적용한 Triclosan의 제거특성 및 독성평가",
-      "authors": "",
-      "venue": "한국지반환경공학회 논문집",
-      "journal": "",
+      "authors": "T. B. Chang, S. W. Chang, S. J. Lee, I. H. Cho",
+      "venue": "Journal of the Korean Geoenvironmental Society, vol. 13(3), pp. 5-11",
+      "journal": "Journal of the Korean Geoenvironmental Society",
       "image": "",
       "link": ""
     },
@@ -6542,9 +6542,9 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2011,
       "title": "HAP/TiO2 여재를 이용한 Reactive Black 5(RB5)의 광촉매 반응과 흡착",
-      "authors": "",
-      "venue": "한국지반환경공학회 논문집",
-      "journal": "",
+      "authors": "S. Y. Chun, S. W. Chang",
+      "venue": "Journal of the Korean Geoenvironmental Society, vol. 12(11), pp. 31-37",
+      "journal": "Journal of the Korean Geoenvironmental Society",
       "image": "",
       "link": ""
     },
@@ -6552,9 +6552,9 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2011,
       "title": "광분해반응을 통한 MTBE 분해 시 음이온 영향의 통계적 분석",
-      "authors": "",
-      "venue": "한국지반환경공학회 논문집",
-      "journal": "",
+      "authors": "S. Y. Chun, S. W. Chang",
+      "venue": "Journal of the Korean Geoenvironmental Society, vol. 12(10), pp. 57-62",
+      "journal": "Journal of the Korean Geoenvironmental Society",
       "image": "",
       "link": ""
     },
@@ -6562,9 +6562,9 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2011,
       "title": "광분해반응을 통한 MTBE 제거에 대한 통계적 최적화 연구",
-      "authors": "",
-      "venue": "한국지반환경공학회 논문집",
-      "journal": "",
+      "authors": "S. Y. Chun, S. W. Chang",
+      "venue": "Journal of the Korean Geoenvironmental Society, vol. 12(9), pp. 55-61",
+      "journal": "Journal of the Korean Geoenvironmental Society",
       "image": "",
       "link": ""
     },
@@ -6632,9 +6632,9 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2011,
       "title": "전자빔 공정을 이용한 1,4-Dioxane 처리의 통계적 최적화 연구",
-      "authors": "",
-      "venue": "한국지반환경공학회 논문집",
-      "journal": "",
+      "authors": "H. Y. Hwang, S. W. Chang",
+      "venue": "Journal of the Korean Geoenvironmental Society, vol. 12(4), pp. 25-31",
+      "journal": "Journal of the Korean Geoenvironmental Society",
       "image": "",
       "link": ""
     },
@@ -6642,9 +6642,9 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2011,
       "title": "전자빔 공정을 적용한 1,4-dioxane의 제거특성 및 독성평가",
-      "authors": "",
-      "venue": "한국지반환경공학회 논문집",
-      "journal": "",
+      "authors": "H. Y. Hwang, S. W. Chang",
+      "venue": "Journal of the Korean Geoenvironmental Society, vol. 12(2), pp. 63-68",
+      "journal": "Journal of the Korean Geoenvironmental Society",
       "image": "",
       "link": ""
     },
@@ -6712,9 +6712,9 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2010,
       "title": "DBM(DiButyl Maleate)을 포함한 잠재적 디젤첨가제 생분해특성",
-      "authors": "",
-      "venue": "한국지반환경공학회 논문집",
-      "journal": "",
+      "authors": "S. W. Chang",
+      "venue": "Journal of the Korean Geoenvironmental Society, vol. 11(8), pp. 65-71",
+      "journal": "Journal of the Korean Geoenvironmental Society",
       "image": "",
       "link": ""
     },
@@ -6722,9 +6722,9 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2010,
       "title": "고체상미량추출법을 이용한 BTEX와 MTBE의 경쟁적 추출효과 및 미량분석에 관한 연구",
-      "authors": "",
-      "venue": "수질보전 한국물환경학회지",
-      "journal": "",
+      "authors": "S. W. An, S. Y. Chun, S. J. Lee, J. W. Park, S. W. Chang",
+      "venue": "Journal of Korean Society on Water Quality, vol. 26(4), pp. 622-628",
+      "journal": "Journal of Korean Society on Water Quality",
       "image": "",
       "link": ""
     },
@@ -6732,9 +6732,9 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2010,
       "title": "Headspace SPME GC/FID를 이용한 Chlorinated Solvents의 경쟁적 추출효과에 관한 연구",
-      "authors": "",
-      "venue": "한국지반환경공학회 논문집",
-      "journal": "",
+      "authors": "S. W. An, Y. J. Kim, S. Y. Chun, S. J. Lee, J. W. Park, S. W. Chang",
+      "venue": "Journal of the Korean Geoenvironmental Society, vol. 11(5), pp. 61-67",
+      "journal": "Journal of the Korean Geoenvironmental Society",
       "image": "",
       "link": ""
     },
@@ -6762,9 +6762,9 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2010,
       "title": "유류오염토양에서 분리된 MTBE(Methyl Tertiary Butyl Ether) 이용 균주의 MTBE 분해특성",
-      "authors": "",
-      "venue": "한국지반환경공학회 논문집",
-      "journal": "",
+      "authors": "S. W. An, S. J. Lee, J. W. Park, S. W. Chang",
+      "venue": "Journal of the Korean Geoenvironmental Society, vol. 11(4), pp. 43-50",
+      "journal": "Journal of the Korean Geoenvironmental Society",
       "image": "",
       "link": ""
     },
@@ -6803,8 +6803,8 @@ window.SITE_DATA = {
       "year": 2010,
       "title": "UV공정을 이용한 N-Nitrosodimethylamine 광분해 및 부산물 생성 연구",
       "authors": "",
-      "venue": "대한환경공학회지",
-      "journal": "",
+      "venue": "Journal of Korean Society of Environmental Engineers, vol. 32(12), pp. 1201-1214",
+      "journal": "Journal of Korean Society of Environmental Engineers",
       "image": "",
       "link": ""
     },
@@ -6852,9 +6852,9 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2009,
       "title": "고도산화공정(UV공정)을 이용한 NDMA의 효율적인 처리와 독성 평가",
-      "authors": "",
-      "venue": "수질보전한국물환경학회지",
-      "journal": "",
+      "authors": "W. Y. Song, S. W. Chang",
+      "venue": "Journal of Korean Society on Water Quality, vol. 25(1), pp. 90-95",
+      "journal": "Journal of Korean Society on Water Quality",
       "image": "",
       "link": ""
     },
@@ -6862,9 +6862,9 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2009,
       "title": "UV공정을 이용한 NDMA처리 통계적 최적화 연구",
-      "authors": "",
-      "venue": "수질보전 한국물환경학회지",
-      "journal": "",
+      "authors": "W. Y. Song, S. W. Chang",
+      "venue": "Journal of Korean Society on Water Quality, vol. 25(1), pp. 96-101",
+      "journal": "Journal of Korean Society on Water Quality",
       "image": "",
       "link": ""
     },
@@ -6872,11 +6872,11 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2008,
       "title": "실규모의 고도처리공정에서 NADH 변화유형과 이를 활용한 공정 제어",
-      "authors": "",
-      "venue": "한국환경보건학회지",
-      "journal": "",
+      "authors": "H. L. Kim, J. B. Cho, I. H. Cho, J. W. Lee, S. W. Chang, S. J. Lee",
+      "venue": "Korean Journal of Environmental Health Sciences, vol. 34(6), pp. 423-432",
+      "journal": "Korean Journal of Environmental Health Sciences",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.5668/jehs.2008.34.6.423"
     },
     {
       "type": "dom_conf",
@@ -6902,9 +6902,9 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2008,
       "title": "전자빔 공정에서 실험계획법을 이용한 살균제 Benomyl의 제거특성 및 독성평가",
-      "authors": "",
-      "venue": "대한환경공학회지",
-      "journal": "",
+      "authors": "S. H. Yu, I. H. Cho, S. W. Chang, S. J. Lee, S. Y. Chun, H. L. Kim",
+      "venue": "Journal of Korean Society of Environmental Engineers, vol. 30(9), pp. 955-960",
+      "journal": "Journal of Korean Society of Environmental Engineers",
       "image": "",
       "link": ""
     },
@@ -6912,9 +6912,9 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2008,
       "title": "Photo-Fenton 산화공정에서 반응표면분석법을 이용한 축산폐수의COD 처리조건 최적화",
-      "authors": "",
-      "venue": "대한환경공학회지",
-      "journal": "",
+      "authors": "I. H. Cho, S. W. Chang, S. J. Lee",
+      "venue": "Journal of Korean Society of Environmental Engineers, vol. 30(6), pp. 642-652",
+      "journal": "Journal of Korean Society of Environmental Engineers",
       "image": "",
       "link": ""
     },
@@ -7052,21 +7052,21 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2007,
       "title": "폐광산지역 토양 중금속원소들에 대한 통계학적 환경오염 특성평가",
-      "authors": "",
-      "venue": "한국환경과학회지",
-      "journal": "",
+      "authors": "I. H. Cho, S. Y. Chun, S. W. Chang",
+      "venue": "Journal of Environmental Science International, vol. 16(12), pp. 1451-1462",
+      "journal": "Journal of Environmental Science International",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.5322/JES.2007.16.12.1451"
     },
     {
       "type": "dom_journal",
       "year": 2007,
       "title": "국내 단지도로에서 도로교통소음에 대한 통계적 특성 연구",
-      "authors": "",
-      "venue": "한국환경과학회지",
-      "journal": "",
+      "authors": "I. H. Cho, S. W. Chang, S. W. Kang, S. K. Kim, J. Y. Ko",
+      "venue": "Journal of Environmental Science International, vol. 16(10), pp. 1179-1187",
+      "journal": "Journal of Environmental Science International",
       "image": "",
-      "link": ""
+      "link": "https://doi.org/10.5322/JES.2007.16.10.1179"
     },
     {
       "type": "dom_conf",
@@ -7192,9 +7192,9 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2007,
       "title": "고체상미량분석법에서 요인배치법을 이용한 디젤첨가젱의 미량분석의 특성 평가",
-      "authors": "",
-      "venue": "분석과학",
-      "journal": "",
+      "authors": "J. S. Park, S. W. Chang",
+      "venue": "Analytical Science and Technology, vol. 20(5), pp. 370-382",
+      "journal": "Analytical Science and Technology",
       "image": "",
       "link": ""
     },
@@ -7202,9 +7202,9 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2007,
       "title": "고체상미량분석법에서 실험계획법을 이용한 디젤첨가제 미량분석의 최적화 연구",
-      "authors": "",
-      "venue": "지하수토양환경",
-      "journal": "",
+      "authors": "J. S. Park, S. W. Chang",
+      "venue": "Journal of Soil and Groundwater Environment, vol. 12(5), pp. 73-85",
+      "journal": "Journal of Soil and Groundwater Environment",
       "image": "",
       "link": ""
     },
@@ -7252,9 +7252,9 @@ window.SITE_DATA = {
       "type": "dom_journal",
       "year": 2007,
       "title": "고체상미량분석법에 의한 NDMA 최적 분석법 개발",
-      "authors": "",
-      "venue": "한국환경분석학회지",
-      "journal": "",
+      "authors": "S. W. Chang",
+      "venue": "Journal of the Korean Society for Environmental Analysis, vol. 10(1), pp. 1-7",
+      "journal": "Journal of the Korean Society for Environmental Analysis",
       "image": "",
       "link": ""
     },
@@ -8969,92 +8969,7 @@ window.SITE_DATA = {
       "period": "2023.03 ~ 2024.12"
     }
   ],
-  "notices": [
-    {
-      "date": "2026-11-11",
-      "title": "[행사] 한양에너지환경연구원 주최 및 주관 바이오차 국제 포럼 개최",
-      "content": "한양에너지환경연구원이 11월 19일 바이오차 국제 포럼을 개최했으며, 정우진 교수가 연사로 참여했다. 포럼에서는 바이오차 탄소제거 기술, 국제 탄소시장 및 해외 실증·사업화 방안을 다뤘다.",
-      "link": "https://iee.hanyang.ac.kr/community/notice.php?category=11&code=notice&idx=212&ptype=view"
-    },
-    {
-      "date": "2026-11-06",
-      "title": "경기대, 연구산학협력 성과 공유…우수 연구자 시상",
-      "content": "경기대학교가 우수 연구자 시상식과 연구혁신 비전 선포식을 개최했다. 응웬띤득 교수는 연구혁신 및 산학협력 분야 Luminary Award 수상자로 선정됐다.",
-      "link": "https://mobile.newsis.com/view_amp.html?ar_id=NISX20261106_0003858531"
-    },
-    {
-      "date": "2026-08-26",
-      "title": "[세미나]미세조류에서 연료료: HTL 조건이 바이오크루드의 품질과 조성을 어떻게 변화시키는가",
-      "content": "정우진 교수는 6월 26일 한양대학교에서 미세조류 수열액화(HTL) 공정조건이 바이오크루드의 수율과 품질·조성에 미치는 영향을 설명했다. 연료 품질 개선과 후속 정제공정 연계 가능성을 소개했다.",
-      "link": "https://bk21foureree.hanyang.ac.kr/front/support/view?id=678"
-    },
-    {
-      "date": "2026-07-28",
-      "title": "[인사] 경기대",
-      "content": "경기대학교의 주요 보직 인사발령을 보도했다. 장순웅 교수는 공학대학원장으로 임명됐다.",
-      "link": "https://www.yna.co.kr/view/AKR20260728119000061?section=local%2Fgyeonggi%2Fbulletin"
-    },
-    {
-      "date": "2026-06-18",
-      "title": "수원특례시·경기대학교, '지구로운 캠퍼스 조성 추진단' 위촉",
-      "content": "수원시와 경기대학교가 학생 41명을 지구로운 캠퍼스 조성 추진단으로 위촉했다. 장순웅 창의공과대학장이 참석했으며 추진단은 탄소중립 실천과 친환경 교육·체험 등을 추진한다.",
-      "link": "https://www.dailian.co.kr/news/view/1657171/%EC%88%98%EC%9B%90%ED%8A%B9%EB%A1%80%EC%8B%9C%EA%B2%BD%EA%B8%B0%EB%8C%80%ED%95%99%EA%B5%90-%EC%A7%80%EA%B5%AC%EB%A1%9C%EC%9A%B4-%EC%BA%A0%ED%8D%BC%EC%8A%A4-2026"
-    },
-    {
-      "date": "2025-11-17",
-      "title": "[문화더하기] 저기 혹시, 리필되나요?",
-      "content": "경기대뉴스가 리필스테이션의 친환경 소비 효과를 취재했다. 정우진 교수는 다회용기 사용에 따른 플라스틱 폐기물 및 탄소발자국 저감 효과를 설명했다.",
-      "link": "https://kgunews.com/skin/news/basic/view_pop.php?v_idx=5893"
-    },
-    {
-      "date": "2025-07-22",
-      "title": "[인사] 경기대학교",
-      "content": "경기대학교의 주요 보직 인사발령을 보도했다. 장순웅 교수는 창의공과대학장으로 임명됐다.",
-      "link": "https://www.pressian.com/pages/articles/2025072213591371885"
-    },
-    {
-      "date": "2025-04-23",
-      "title": "수원특례시-경기대, 지구로운 캠퍼스 조성 추진단 위촉",
-      "content": "수원시와 경기대학교가 학생 36명을 지구로운 캠퍼스 조성 추진단으로 위촉했다. 장순웅 창의공과대학장이 위촉식에 참석했으며 학생들은 탄소중립 캠페인 및 환경교육 등을 수행할 예정이다.",
-      "link": "https://www.dailian.co.kr/news/view/1489307/%EC%88%98%EC%9B%90%ED%8A%B9%EB%A1%80%EC%8B%9C-%EA%B2%BD%EA%B8%B0%EB%8C%80-%EC%A7%80%EA%B5%AC%EB%A1%9C%EC%9A%B4-%EC%BA%A0%ED%8D%BC%EC%8A%A4-%EC%A1%B0-2025"
-    },
-    {
-      "date": "2024-08-28",
-      "title": "[세미나] 환경산업과 RE100",
-      "content": "정우진 교수는 7월 5일 한양대학교 세미나에서 퇴비화 공정의 부숙 모니터링 시스템을 소개했다. 온도·습도·pH 등 핵심 인자의 자동 수집과 분석을 통한 부숙도 평가 및 공정 최적화 방안을 설명했다.",
-      "link": "https://bk21foureree.hanyang.ac.kr/front/support/view?id=347&page=5"
-    },
-    {
-      "date": "2024-07-22",
-      "title": "[인사] 경기대학교",
-      "content": "경기대학교의 주요 교내 보직 인사발령을 보도했다. 장순웅 교수는 창의공과대학장으로 임명됐다.",
-      "link": "https://www.kyeonggi.com/article/20240722580071"
-    },
-    {
-      "date": "2023-09-07",
-      "title": "이재준 수원시장, \"모든 부서가 '탄소중립 그린도시' 조성에 힘 모아야\"",
-      "content": "수원시의 탄소중립 그린도시 사업 시행계획 중간보고회와 부서 간 협력 방안을 보도했다. 장순웅 교수가 자원순환 분야 총괄계획단 위원으로 위촉된 사실을 함께 언급했다.",
-      "link": "https://www.ajunews.com/view/20230907164054025"
-    },
-    {
-      "date": "2023-02-20",
-      "title": "수원시,시민과 함께‘탄소중립 그린도시’만들어간다",
-      "content": "수원시가 탄소중립 그린도시 시행계획 수립용역 착수보고회를 열었다. 기사에는 장순웅 교수가 자원순환 분야 총괄계획단 위원으로 위촉됐다는 내용이 포함됐다.",
-      "link": "https://news.suwon.go.kr/?p=71&reqIdx=202302201802484665&viewMode=view"
-    },
-    {
-      "date": "2023-02-07",
-      "title": "수원시, 2023년도 제1회 통합물관리위원회 개최",
-      "content": "장순웅 교수는 제5기 수원시 통합물관리위원회 부위원장으로서 제1회 위원회 회의를 주재했다. 회의에서는 물 재이용, 지하수 수질검사, 하수처리수 재이용 등 물관리 실천계획을 논의했다.",
-      "link": "https://www.suwon.go.kr/web/board/BD_board.view.do?bbsCd=1043&seq=20230207100042309"
-    },
-    {
-      "date": "2023-01-26",
-      "title": "수원시, ‘탄소중립 그린도시 조성사업 총괄계획단(MP)’위촉",
-      "content": "수원시 탄소중립 그린도시 조성사업 총괄계획단 위촉식 소식을 게재했다. 장순웅 교수는 자원순환 분야 위원으로 선정돼 사업 전 과정의 전문 자문을 맡는다.",
-      "link": "https://news.suwon.go.kr/?mode=blog&p=71&page=22&reqIdx=202301261627582069&viewMode=view"
-    }
-  ],
+  "notices": [],
   "information": {
     "addressKo": "(16227) 경기도 수원시 영통구 광교산로 154-42 경기대학교 공학관 000호",
     "addressEn": "154-42 Gwanggyosan-ro, Yeongtong-gu, Suwon-si, Gyeonggi-do, Republic of Korea",
@@ -9084,7 +8999,7 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-16T08:58:40.450Z",
+  "updatedAt": "2026-12-16T09:00:00.000Z",
   "activities": [
     {
       "date": "2026-12-16",
@@ -9195,6 +9110,92 @@ window.SITE_DATA = {
       "title": "한국청정기술학회 '제5회 청정기술강좌'",
       "content": "",
       "images": []
+    }
+  ],
+  "news": [
+    {
+      "date": "2026-11-11",
+      "title": "[행사] 한양에너지환경연구원 주최 및 주관 바이오차 국제 포럼 개최",
+      "content": "한양에너지환경연구원이 11월 19일 바이오차 국제 포럼을 개최했으며, 정우진 교수가 연사로 참여했다. 포럼에서는 바이오차 탄소제거 기술, 국제 탄소시장 및 해외 실증·사업화 방안을 다뤘다.",
+      "link": "https://iee.hanyang.ac.kr/community/notice.php?category=11&code=notice&idx=212&ptype=view"
+    },
+    {
+      "date": "2026-11-06",
+      "title": "경기대, 연구산학협력 성과 공유…우수 연구자 시상",
+      "content": "경기대학교가 우수 연구자 시상식과 연구혁신 비전 선포식을 개최했다. 응웬띤득 교수는 연구혁신 및 산학협력 분야 Luminary Award 수상자로 선정됐다.",
+      "link": "https://mobile.newsis.com/view_amp.html?ar_id=NISX20261106_0003858531"
+    },
+    {
+      "date": "2026-08-26",
+      "title": "[세미나]미세조류에서 연료료: HTL 조건이 바이오크루드의 품질과 조성을 어떻게 변화시키는가",
+      "content": "정우진 교수는 6월 26일 한양대학교에서 미세조류 수열액화(HTL) 공정조건이 바이오크루드의 수율과 품질·조성에 미치는 영향을 설명했다. 연료 품질 개선과 후속 정제공정 연계 가능성을 소개했다.",
+      "link": "https://bk21foureree.hanyang.ac.kr/front/support/view?id=678"
+    },
+    {
+      "date": "2026-07-28",
+      "title": "[인사] 경기대",
+      "content": "경기대학교의 주요 보직 인사발령을 보도했다. 장순웅 교수는 공학대학원장으로 임명됐다.",
+      "link": "https://www.yna.co.kr/view/AKR20260728119000061?section=local%2Fgyeonggi%2Fbulletin"
+    },
+    {
+      "date": "2026-06-18",
+      "title": "수원특례시·경기대학교, '지구로운 캠퍼스 조성 추진단' 위촉",
+      "content": "수원시와 경기대학교가 학생 41명을 지구로운 캠퍼스 조성 추진단으로 위촉했다. 장순웅 창의공과대학장이 참석했으며 추진단은 탄소중립 실천과 친환경 교육·체험 등을 추진한다.",
+      "link": "https://www.dailian.co.kr/news/view/1657171/%EC%88%98%EC%9B%90%ED%8A%B9%EB%A1%80%EC%8B%9C%EA%B2%BD%EA%B8%B0%EB%8C%80%ED%95%99%EA%B5%90-%EC%A7%80%EA%B5%AC%EB%A1%9C%EC%9A%B4-%EC%BA%A0%ED%8D%BC%EC%8A%A4-2026"
+    },
+    {
+      "date": "2025-11-17",
+      "title": "[문화더하기] 저기 혹시, 리필되나요?",
+      "content": "경기대뉴스가 리필스테이션의 친환경 소비 효과를 취재했다. 정우진 교수는 다회용기 사용에 따른 플라스틱 폐기물 및 탄소발자국 저감 효과를 설명했다.",
+      "link": "https://kgunews.com/skin/news/basic/view_pop.php?v_idx=5893"
+    },
+    {
+      "date": "2025-07-22",
+      "title": "[인사] 경기대학교",
+      "content": "경기대학교의 주요 보직 인사발령을 보도했다. 장순웅 교수는 창의공과대학장으로 임명됐다.",
+      "link": "https://www.pressian.com/pages/articles/2025072213591371885"
+    },
+    {
+      "date": "2025-04-23",
+      "title": "수원특례시-경기대, 지구로운 캠퍼스 조성 추진단 위촉",
+      "content": "수원시와 경기대학교가 학생 36명을 지구로운 캠퍼스 조성 추진단으로 위촉했다. 장순웅 창의공과대학장이 위촉식에 참석했으며 학생들은 탄소중립 캠페인 및 환경교육 등을 수행할 예정이다.",
+      "link": "https://www.dailian.co.kr/news/view/1489307/%EC%88%98%EC%9B%90%ED%8A%B9%EB%A1%80%EC%8B%9C-%EA%B2%BD%EA%B8%B0%EB%8C%80-%EC%A7%80%EA%B5%AC%EB%A1%9C%EC%9A%B4-%EC%BA%A0%ED%8D%BC%EC%8A%A4-%EC%A1%B0-2025"
+    },
+    {
+      "date": "2024-08-28",
+      "title": "[세미나] 환경산업과 RE100",
+      "content": "정우진 교수는 7월 5일 한양대학교 세미나에서 퇴비화 공정의 부숙 모니터링 시스템을 소개했다. 온도·습도·pH 등 핵심 인자의 자동 수집과 분석을 통한 부숙도 평가 및 공정 최적화 방안을 설명했다.",
+      "link": "https://bk21foureree.hanyang.ac.kr/front/support/view?id=347&page=5"
+    },
+    {
+      "date": "2024-07-22",
+      "title": "[인사] 경기대학교",
+      "content": "경기대학교의 주요 교내 보직 인사발령을 보도했다. 장순웅 교수는 창의공과대학장으로 임명됐다.",
+      "link": "https://www.kyeonggi.com/article/20240722580071"
+    },
+    {
+      "date": "2023-09-07",
+      "title": "이재준 수원시장, \"모든 부서가 '탄소중립 그린도시' 조성에 힘 모아야\"",
+      "content": "수원시의 탄소중립 그린도시 사업 시행계획 중간보고회와 부서 간 협력 방안을 보도했다. 장순웅 교수가 자원순환 분야 총괄계획단 위원으로 위촉된 사실을 함께 언급했다.",
+      "link": "https://www.ajunews.com/view/20230907164054025"
+    },
+    {
+      "date": "2023-02-20",
+      "title": "수원시,시민과 함께‘탄소중립 그린도시’만들어간다",
+      "content": "수원시가 탄소중립 그린도시 시행계획 수립용역 착수보고회를 열었다. 기사에는 장순웅 교수가 자원순환 분야 총괄계획단 위원으로 위촉됐다는 내용이 포함됐다.",
+      "link": "https://news.suwon.go.kr/?p=71&reqIdx=202302201802484665&viewMode=view"
+    },
+    {
+      "date": "2023-02-07",
+      "title": "수원시, 2023년도 제1회 통합물관리위원회 개최",
+      "content": "장순웅 교수는 제5기 수원시 통합물관리위원회 부위원장으로서 제1회 위원회 회의를 주재했다. 회의에서는 물 재이용, 지하수 수질검사, 하수처리수 재이용 등 물관리 실천계획을 논의했다.",
+      "link": "https://www.suwon.go.kr/web/board/BD_board.view.do?bbsCd=1043&seq=20230207100042309"
+    },
+    {
+      "date": "2023-01-26",
+      "title": "수원시, ‘탄소중립 그린도시 조성사업 총괄계획단(MP)’위촉",
+      "content": "수원시 탄소중립 그린도시 조성사업 총괄계획단 위촉식 소식을 게재했다. 장순웅 교수는 자원순환 분야 위원으로 선정돼 사업 전 과정의 전문 자문을 맡는다.",
+      "link": "https://news.suwon.go.kr/?mode=blog&p=71&page=22&reqIdx=202301261627582069&viewMode=view"
     }
   ]
 };
