@@ -202,7 +202,8 @@ button { font-family: inherit; cursor: pointer; }
 
 /* 메인 Research Areas 슬라이드 */
 .research-strip { background: var(--bg-soft); }
-.slider { position: relative; overflow: hidden; border-radius: 6px; background: #dfe8e2; aspect-ratio: 16 / 9; max-height: 560px; box-shadow: 0 10px 30px rgba(0,0,0,.08); }
+/* 가로는 본문 폭(좌우 라인)에 꽉 차게, 높이는 가로의 절반 (max-height 를 두면 폭이 줄어 왼쪽으로 치우침) */
+.slider { position: relative; overflow: hidden; border-radius: 6px; background: #dfe8e2; width: 100%; aspect-ratio: 2 / 1; box-shadow: 0 10px 30px rgba(0,0,0,.08); }
 .slider .slide { position: absolute; inset: 0; opacity: 0; transition: opacity .8s ease; display: block; }
 .slider .slide.active { opacity: 1; z-index: 1; }
 .slider .slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
