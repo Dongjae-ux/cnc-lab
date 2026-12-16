@@ -1,4 +1,4 @@
-/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 16. 오전 11:06:50 GitHub에 올림)
+/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 16. 오전 11:23:50 GitHub에 올림)
    직접 고치는 방법은 README.md 참고. */
 window.SITE_DATA = {
   "lab": {
@@ -286,6 +286,22 @@ window.SITE_DATA = {
         "office": "R312"
       },
       {
+        "nameKo": "김남규",
+        "nameEn": "NamKyu Kim",
+        "role": "ms",
+        "title": "석사 과정",
+        "photo": "assets/uploads/mxpib02k-0.jpg",
+        "email": "roykim0924@naver.com",
+        "phone": "010-5911-7005",
+        "office": "R312",
+        "since": "",
+        "topic": "Anaerobic digestion",
+        "profile": [],
+        "interests": [],
+        "activities": [],
+        "research": []
+      },
+      {
         "nameKo": "임동재",
         "nameEn": "Dongjae Yim",
         "role": "ms",
@@ -299,7 +315,9 @@ window.SITE_DATA = {
         "profile": [],
         "interests": [],
         "activities": [],
-        "research": []
+        "research": [
+          "https://scholar.google.com/citations?user=EVMArqkAAAAJ&hl=ko"
+        ]
       },
       {
         "nameKo": "이지섭",
