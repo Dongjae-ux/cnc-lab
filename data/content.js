@@ -1,4 +1,5 @@
-/* C&C LAB 홈페이지 콘텐츠 파일. 관리자 페이지(admin.html)에서 수정하거나 README.md 를 참고해 직접 고칩니다. */
+/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 17. 오후 10:07:01 GitHub에 올림)
+   직접 고치는 방법은 README.md 참고. */
 window.SITE_DATA = {
   "lab": {
     "nameEn": "C&C Laboratory",
@@ -69,23 +70,23 @@ window.SITE_DATA = {
     },
     "history": [
       {
-        "year": "2026",
-        "text": "연구실 홈페이지 개설"
+        "year": "2027",
+        "text": "이건호, 윤다은 석사과정 입학"
       },
       {
         "year": "2025",
-        "text": "CO₂·H₂ 가스 발효 바이오 에탄올 생산 기술 개발 과제 착수 (한국연구재단)"
+        "text": "김남규, 임동재, 이지섭, 지태현 석사과정 입학"
       },
       {
-        "year": "2024",
-        "text": "수열액화 기반 미세조류 바이오크루드 생산 과제 착수 (산업통상자원부)"
+        "year": "2025",
+        "text": "차재훈 박사과정 입학"
       },
       {
-        "year": "2023",
-        "text": "중소기업 ESG 경영 진단 모델 개발 과제 수행"
+        "year": "2018",
+        "text": "정우진 교수 임용"
       },
       {
-        "year": "2010",
+        "year": "1998",
         "text": "C&C 연구실 설립 (경기대학교 환경공학과)"
       }
     ]
@@ -9046,13 +9047,13 @@ window.SITE_DATA = {
     "phone": "031-000-0000",
     "fax": "",
     "email": "cnclab@university.ac.kr",
-    "mapEmbedUrl": "",
+    "mapEmbedUrl": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m5!3m3!1m2!1s0x357b5b12ca0f034b%3A0x3231c261abc3fd89!2z6rK96riw64yA7ZWZ6rWQIOumrOyEnOy5mOyEvO2EsA!5e0!3m2!1sko!2skr!4v1797512697656!5m2!1sko!2skr\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\"></iframe>",
     "directions": [
       "지하철: 신분당선 광교중앙역 하차 후 버스 환승 (경기대학교 정문 방면)",
       "버스: 경기대학교 정문/후문 정류장 하차",
       "자가용: 경기대학교 정문 진입 후 공학관 주차장 이용"
     ],
-    "recruit": "C&C 연구실은 탄소중립과 자원순환 기술에 관심 있는 대학원생(석사·박사) 및 학부연구생을 상시 모집하고 있습니다. 이메일로 간단한 자기소개와 이력서를 보내주세요."
+    "recruit": "C&C 연구실은 탄소중립과 자원순환 기술에 관심 있는 대학원생(석사·박사) 및 학부연구생을 상시 모집하고 있습니다. 이메일로 간단한 자기소개와 이력서를 보내주세요.\n차재훈 Lab manager(010-3540-1896) 으로 연락 많이 부탁드립니다."
   },
   "familySites": [
     {
@@ -9065,7 +9066,7 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-17T15:40:00.000Z",
+  "updatedAt": "2026-12-17T13:07:01.212Z",
   "activities": [
     {
       "date": "2026-12-16",
