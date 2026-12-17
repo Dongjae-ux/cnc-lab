@@ -430,7 +430,7 @@ window.SITE_DATA = {
         "id": "carbon-neutral",
         "titleKo": "탄소중립 & 에너지",
         "titleEn": "Carbon Neutral Energy",
-        "image": "assets/themes/carbon-neutral.svg",
+        "image": "assets/themes/carbon-neutral.jpg",
         "summary": "CO₂와 폐자원을 바이오연료·에너지로 바꿔 탄소 배출 '0'에 도전합니다.",
         "description": [
           "탄소중립은 배출하는 탄소만큼 다시 흡수하거나 자원으로 되돌려 순배출을 0으로 만드는 것입니다. C&C 연구실은 버려지는 탄소를 연료와 에너지로 바꾸는 생물·열화학 공정을 연구합니다.",
@@ -9028,7 +9028,7 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-17T07:40:00.000Z",
+  "updatedAt": "2026-12-17T07:55:00.000Z",
   "activities": [
     {
       "date": "2026-12-16",

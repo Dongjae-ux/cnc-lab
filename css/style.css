@@ -169,8 +169,8 @@ button { font-family: inherit; cursor: pointer; }
    .reveal 이 트랙(화면 높이 + 100vh), .reveal-stage 가 화면에 붙어 있음. 재생은 시간 기준(자동)이고
    트랙의 여분 100vh 는 재생되는 약 2초 동안 사용자가 스크롤해도 구간이 밀려 올라가지 않게 하는 여유.
    --------------------------------------------------------------------- */
-.reveal { position: relative; height: calc(100vh + 100vh); height: calc(100svh + 100svh); background: #06150e; }
-.reveal-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: radial-gradient(ellipse at 50% 50%, #113f2a 0%, #06150e 70%); }
+.reveal { position: relative; height: calc(100vh + 100vh); height: calc(100svh + 100svh); background: #fff; }
+.reveal-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: radial-gradient(ellipse at 50% 50%, #f3f8f4 0%, #ffffff 70%); }
 /* 한 번 다 본 뒤: 고정 없이 화면 한 장 높이의 보통 구간 (높이가 같아서 바뀌는 순간 화면이 튀지 않음) */
 .reveal.done { height: auto; }
 /* 트랙 높이를 줄일 때 스크립트가 위치를 직접 맞추므로 브라우저의 자동 보정(scroll anchoring)은 끔 */
@@ -179,13 +179,13 @@ html:has(.reveal) { overflow-anchor: none; }
 .reveal.done .rv-cover { display: none; }
 /* 뒤에 깔린 연구 테마 4개: 왼쪽 위·아래, 오른쪽 위·아래, 한가운데 로고 원 */
 .themes-wrap { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 3.5vh 3vw 4vh; transform-origin: 50% 50%; will-change: transform; }
-.themes-head { display: flex; justify-content: space-between; align-items: center; color: #fff; margin-bottom: 2.2vh; opacity: 0; transform: translateY(10px); transition: opacity .6s, transform .6s; }
+.themes-head { display: flex; justify-content: space-between; align-items: center; color: var(--green-900); margin-bottom: 2.2vh; opacity: 0; transform: translateY(10px); transition: opacity .6s, transform .6s; }
 .themes-wrap.in .themes-head { opacity: 1; transform: none; }
 .themes-label { font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; padding-left: 14px; border-left: 3px solid var(--green-500); }
-.themes-more { color: rgba(255,255,255,.8); font-size: 13px; font-weight: 700; }
-.themes-more:hover { color: #fff; }
+.themes-more { color: var(--green-700); font-size: 13px; font-weight: 700; }
+.themes-more:hover { color: var(--green-900); }
 .themes { position: relative; flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; }
-.theme { position: relative; display: block; border-radius: 12px; overflow: hidden; background: #0f2a1c; color: #fff; isolation: isolate; box-shadow: 0 12px 30px rgba(0,0,0,.35);
+.theme { position: relative; display: block; border-radius: 12px; overflow: hidden; background: #0f2a1c; color: #fff; isolation: isolate; box-shadow: 0 12px 30px rgba(15,61,34,.18);
   transition: transform .9s cubic-bezier(.22,.9,.3,1), opacity .5s ease; }
 /* 펼침 애니메이션: 네 박스가 한가운데 로고 원 자리(각 박스의 안쪽 모서리)에서 제자리로 커져 나옴 */
 .theme:nth-of-type(1) { transform-origin: calc(100% + 7px) calc(100% + 7px); }
@@ -205,13 +205,13 @@ html:has(.reveal) { overflow-anchor: none; }
 .theme:nth-of-type(-n+2) .tb { bottom: auto; top: 0; padding: 22px 22px 20px; }
 /* 한가운데 로고 원: 반투명 흰 유리 + 가는 바깥 고리 + 천천히 도는 초록 호 */
 .themes-logo { position: absolute; left: 50%; top: 50%; width: 200px; height: 200px; transform: translate(-50%, -50%); z-index: 3; border-radius: 50%;
-  background: rgba(255,255,255,.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 24px 70px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.7), inset 0 -20px 40px rgba(31,122,58,.08);
+  background: rgba(255,255,255,.96); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 24px 60px rgba(15,61,34,.28), 0 0 0 1px rgba(15,61,34,.08), inset 0 -20px 40px rgba(31,122,58,.08);
   display: flex; align-items: center; justify-content: center; pointer-events: none;
   transition: transform .8s cubic-bezier(.22,.9,.3,1), opacity .5s ease; }
 .themes-wrap:not(.in) .themes-logo { transform: translate(-50%, -50%) scale(.55); opacity: 0; }
 .themes-logo img { width: 68%; height: auto; display: block; }
-.themes-logo::before { content: ""; position: absolute; inset: -14px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); }
+.themes-logo::before { content: ""; position: absolute; inset: -14px; border-radius: 50%; border: 1px solid rgba(15,61,34,.22); }
 .themes-logo::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; padding: 2px; box-sizing: border-box;
   background: conic-gradient(from 0deg, transparent 0 68%, var(--green-500) 86%, #2fb3a3 100%);
   -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px)); mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
