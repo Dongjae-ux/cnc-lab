@@ -354,6 +354,7 @@
           <div class="themes-wrap">
             <div class="themes-head"><span class="themes-label">Research Areas</span><a class="themes-more" href="research.html">전체 보기 &rarr;</a></div>
             <div class="themes">
+              <div class="themes-logo" aria-hidden="true"><img src="${esc(D.lab.logo)}" alt=""></div>
               ${themes.map((t) => `
               <a class="theme" href="${esc(t.href || "research.html")}">
                 ${t.image ? `<img src="${esc(t.image)}" alt="">` : ""}
@@ -403,6 +404,23 @@
     if (!root) return;
     const stage = $(".reveal-stage", root), cover = $(".rv-cover", root), svg = $(".rv-mask", root), text = $("#rv-text", root);
     const caption = $(".rv-caption", root), hint = $(".rv-hint", root), themes = $(".themes-wrap", root);
+    // 확대 효과는 한 번만: 끝까지 본 뒤에는(같은 브라우저 탭에서는 다시 와도) 덮개 없이
+    // 머리띠 + 연구 테마가 한 화면에 들어오는 보통 구간으로 바뀜
+    const DONE_KEY = "cnc_home_revealed";
+    let done = false;
+    const finish = (adjustScroll) => {
+      if (done) return;
+      done = true;
+      try { sessionStorage.setItem(DONE_KEY, "1"); } catch (e) { /* 저장 못 해도 동작 */ }
+      const before = root.offsetTop + range();               // 덮개가 완전히 걷힌 스크롤 위치
+      const delta = adjustScroll ? window.scrollY - before : 0;
+      root.classList.add("done");
+      cover.classList.add("gone");
+      themes.classList.add("in");
+      themes.style.transform = "";
+      window.removeEventListener("scroll", onScroll);
+      if (adjustScroll) window.scrollTo(0, root.offsetTop + delta); // 구간이 짧아진 만큼 보정해 화면이 튀지 않게
+    };
     let ox = 0, oy = 0, fs = 100, W = 0, H = 0, lastP = -1;
     const layout = () => {
       W = stage.clientWidth; H = stage.clientHeight;
@@ -422,8 +440,10 @@
     };
     const range = () => root.offsetHeight - stage.offsetHeight;
     const update = () => {
+      if (done) return;
       const top = root.getBoundingClientRect().top;
       const p = Math.min(1, Math.max(0, -top / Math.max(1, range())));
+      if (p >= 1) { finish(true); return; }
       if (p === lastP) return; lastP = p;
       const q = Math.min(1, p / 0.8);                       // 0~0.8 구간 동안 확대
       const target = Math.min(130, (1.2 * Math.max(W, H)) / (0.13 * fs)); // 글자 획(약 0.13em)이 화면을 덮는 배율
@@ -440,10 +460,13 @@
     };
     let ticking = false;
     const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; update(); }); } };
+    let seen = false;
+    try { seen = sessionStorage.getItem(DONE_KEY) === "1"; } catch (e) { /* 비공개 모드 등 */ }
+    if (seen) { finish(false); return; }
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", layout);
+    window.addEventListener("resize", () => { if (!done) layout(); });
     layout();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!done) layout(); });
   }
 
   /* ---- Introduction ---- */

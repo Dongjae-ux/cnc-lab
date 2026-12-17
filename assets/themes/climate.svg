@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 720">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450">
   <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4ea8de"/><stop offset=".55" stop-color="#9fd3f5"/><stop offset="1" stop-color="#e3f4ff"/></linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4ea8de"/><stop offset=".6" stop-color="#9fd3f5"/><stop offset="1" stop-color="#e3f4ff"/></linearGradient>
     <radialGradient id="earth" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#5fb4ff"/><stop offset="1" stop-color="#1f6fd1"/></radialGradient>
     <linearGradient id="hill1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#52b788"/><stop offset="1" stop-color="#2d6a4f"/></linearGradient>
     <linearGradient id="hill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#40916c"/><stop offset="1" stop-color="#1b4332"/></linearGradient>
   </defs>
-  <rect width="400" height="720" fill="url(#sky)"/>
+  <rect width="800" height="450" fill="url(#sky)"/>
 
   <!-- sun -->
-  <g transform="translate(320 95)">
+  <g transform="translate(690 90)">
     <g stroke="#ffd166" stroke-width="6" stroke-linecap="round" opacity=".9">
       <line x1="0" y1="-62" x2="0" y2="-48"/><line x1="0" y1="48" x2="0" y2="62"/><line x1="-62" y1="0" x2="-48" y2="0"/><line x1="48" y1="0" x2="62" y2="0"/>
       <line x1="-44" y1="-44" x2="-34" y2="-34"/><line x1="34" y1="34" x2="44" y2="44"/><line x1="44" y1="-44" x2="34" y2="-34"/><line x1="-34" y1="34" x2="-44" y2="44"/>
@@ -18,19 +18,19 @@
 
   <!-- clouds -->
   <g fill="#fff" opacity=".95">
-    <ellipse cx="90" cy="120" rx="46" ry="22"/><ellipse cx="120" cy="108" rx="34" ry="26"/><ellipse cx="60" cy="112" rx="30" ry="20"/>
-    <ellipse cx="300" cy="200" rx="36" ry="16"/><ellipse cx="322" cy="192" rx="26" ry="20"/>
+    <ellipse cx="120" cy="90" rx="46" ry="22"/><ellipse cx="150" cy="78" rx="34" ry="26"/><ellipse cx="90" cy="82" rx="30" ry="20"/>
+    <ellipse cx="520" cy="70" rx="36" ry="16"/><ellipse cx="542" cy="62" rx="26" ry="20"/>
   </g>
 
   <!-- CO2 cloud with falling arrow -->
-  <g transform="translate(78 250)">
+  <g transform="translate(560 170)">
     <ellipse cx="0" cy="0" rx="48" ry="24" fill="#cfd8dc"/><ellipse cx="22" cy="-12" rx="30" ry="24" fill="#cfd8dc"/><ellipse cx="-24" cy="-8" rx="26" ry="20" fill="#cfd8dc"/>
     <text x="0" y="6" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="20" fill="#455a64">CO₂</text>
     <path d="M0 34 v44" stroke="#2d6a4f" stroke-width="7" stroke-linecap="round"/><path d="M-13 66 L0 82 L13 66" fill="none" stroke="#2d6a4f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 
   <!-- earth -->
-  <g transform="translate(210 360)">
+  <g transform="translate(300 230)">
     <circle r="124" fill="#0d3b66" opacity=".18" transform="translate(6 10)"/>
     <circle r="120" fill="url(#earth)"/>
     <g fill="#43aa8b">
@@ -44,7 +44,7 @@
   </g>
 
   <!-- thermometer -->
-  <g transform="translate(330 420)">
+  <g transform="translate(700 300)">
     <rect x="-14" y="-110" width="28" height="140" rx="14" fill="#fff" stroke="#b0bec5" stroke-width="3"/>
     <rect x="-5" y="-40" width="10" height="60" rx="5" fill="#ef476f"/>
     <circle cy="36" r="22" fill="#fff" stroke="#b0bec5" stroke-width="3"/><circle cy="36" r="14" fill="#ef476f"/>
@@ -52,15 +52,15 @@
   </g>
 
   <!-- hills and trees -->
-  <path d="M0 560 C80 510 160 530 240 500 C300 480 360 500 400 480 L400 720 L0 720z" fill="url(#hill1)"/>
-  <path d="M0 620 C70 580 150 600 220 590 C300 580 350 600 400 570 L400 720 L0 720z" fill="url(#hill2)"/>
+  <path d="M0 370 C120 330 260 350 400 330 C520 312 650 335 800 310 L800 450 L0 450z" fill="url(#hill1)"/>
+  <path d="M0 410 C140 385 300 405 460 392 C600 382 700 400 800 380 L800 450 L0 450z" fill="url(#hill2)"/>
   <g fill="#1b4332">
-    <path d="M60 575 l22 -50 l22 50z M60 595 l22 -50 l22 50z"/><rect x="78" y="595" width="8" height="20"/>
-    <path d="M250 545 l18 -42 l18 42z M250 562 l18 -42 l18 42z"/><rect x="264" y="562" width="8" height="18"/>
-    <path d="M330 535 l20 -46 l20 46z M330 553 l20 -46 l20 46z"/><rect x="346" y="553" width="8" height="18"/>
+    <path d="M60 385 l22 -50 l22 50z M60 405 l22 -50 l22 50z"/><rect x="78" y="405" width="8" height="20"/>
+    <path d="M470 365 l18 -42 l18 42z M470 382 l18 -42 l18 42z"/><rect x="484" y="382" width="8" height="18"/>
+    <path d="M560 372 l20 -46 l20 46z M560 390 l20 -46 l20 46z"/><rect x="576" y="390" width="8" height="18"/>
   </g>
   <!-- small wind turbine -->
-  <g transform="translate(160 520)" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none">
+  <g transform="translate(160 330)" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none">
     <line x1="0" y1="0" x2="0" y2="60"/><line x1="0" y1="0" x2="0" y2="-34"/><line x1="0" y1="0" x2="30" y2="17"/><line x1="0" y1="0" x2="-30" y2="17"/>
   </g>
 </svg>
