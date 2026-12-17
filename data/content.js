@@ -459,7 +459,7 @@ window.SITE_DATA = {
         "id": "esg",
         "titleKo": "기업 맞춤 ESG",
         "titleEn": "ESG for Industry",
-        "image": "assets/themes/esg.svg",
+        "image": "assets/themes/esg.jpg",
         "summary": "기업이 실제로 필요로 하는 ESG 전략과 탄소배출 평가(LCA)를 수행합니다.",
         "description": [
           "ESG는 기업을 환경(Environment)·사회(Social)·지배구조(Governance) 관점에서 평가하는 기준입니다. 이제 기업은 제품을 만들 때 탄소를 얼마나 배출했는지, 폐기물을 어떻게 줄였는지 숫자로 보여 주어야 합니다.",
@@ -9028,7 +9028,7 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-17T08:10:00.000Z",
+  "updatedAt": "2026-12-17T08:40:00.000Z",
   "activities": [
     {
       "date": "2026-12-16",

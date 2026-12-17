@@ -198,10 +198,11 @@ html:has(.reveal) { overflow-anchor: none; }
 .themes-wrap.in .theme:nth-of-type(4) { transition-delay: .21s; }
 .theme img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .7s ease; }
 .theme:hover img { transform: scale(1.05); }
-.theme::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.78) 0%, rgba(0,0,0,.35) 42%, rgba(0,0,0,0) 70%); }
+/* 글이 올라가는 쪽을 조금 더 어둡게 해 사진 위에서도 글이 또렷하게 (아래 두 박스: 아래쪽, 위 두 박스: 위쪽) */
+.theme::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.84) 0%, rgba(0,0,0,.6) 30%, rgba(0,0,0,.28) 55%, rgba(0,0,0,0) 80%); }
 .theme .tb { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; width: 72%; box-sizing: border-box; padding: 22px 22px 24px; opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; }
 /* 위쪽 두 박스는 글을 위에 두어 가운데 로고 원과 겹치지 않게 */
-.theme:nth-of-type(-n+2)::after { background: linear-gradient(to bottom, rgba(0,0,0,.78) 0%, rgba(0,0,0,.35) 42%, rgba(0,0,0,0) 70%); }
+.theme:nth-of-type(-n+2)::after { background: linear-gradient(to bottom, rgba(0,0,0,.84) 0%, rgba(0,0,0,.6) 30%, rgba(0,0,0,.28) 55%, rgba(0,0,0,0) 80%); }
 .theme:nth-of-type(-n+2) .tb { bottom: auto; top: 0; padding: 22px 22px 20px; }
 /* 한가운데 로고 원: 반투명 흰 유리 + 가는 바깥 고리 + 천천히 도는 초록 호 */
 .themes-logo { position: absolute; left: 50%; top: 50%; width: 200px; height: 200px; transform: translate(-50%, -50%); z-index: 3; border-radius: 50%;
