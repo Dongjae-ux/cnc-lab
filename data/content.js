@@ -9047,7 +9047,7 @@ window.SITE_DATA = {
     "phone": "010-6417-2289",
     "fax": "",
     "email": "cine23@kyonggi.ac.kr",
-    "mapEmbedUrl": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m5!3m3!1m2!1s0x357b5b12ca0f034b%3A0x3231c261abc3fd89!2z6rK96riw64yA7ZWZ6rWQIOumrOyEnOy5mOyEvO2EsA!5e0!3m2!1sko!2skr!4v1797512697656!5m2!1sko!2skr\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\"></iframe>",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m5!3m3!1m2!1s0x357b5b12ca0f034b%3A0x3231c261abc3fd89!2z6rK96riw64yA7ZWZ6rWQIOumrOyEnOy5mOyEvO2EsA!5e0!3m2!1sko!2skr!4v1797512697656!5m2!1sko!2skr",
     "directions": [
       "지하철: 신분당선 광교중앙역 하차 후 버스 환승 (경기대학교 정문 방면)",
       "버스: 경기대학교 정문/후문 정류장 하차",
@@ -9066,7 +9066,7 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-17T13:18:33.766Z",
+  "updatedAt": "2026-12-17T13:20:54.000Z",
   "activities": [
     {
       "date": "2026-12-16",

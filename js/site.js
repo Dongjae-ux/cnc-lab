@@ -905,8 +905,16 @@
   }
 
   /* ---- Information ---- */
+  // 구글지도 '지도 퍼가기'는 <iframe src="..."></iframe> 전체를 붙여넣는 경우가 많으므로 src 주소만 뽑아 씀
+  const embedSrc = (v) => {
+    const s = String(v || "").trim();
+    const m = s.match(/<iframe[^>]*\ssrc\s*=\s*["']([^"']+)["']/i);
+    return (m ? m[1] : s).replace(/&amp;/g, "&");
+  };
+
   PAGES.information = (main) => {
     const I = D.information;
+    const mapUrl = embedSrc(I.mapEmbedUrl);
     main.innerHTML = banner("Information", ["INFORMATION"]) + `
       <div class="page-body"><div class="container">
         <div class="info-grid">
@@ -922,7 +930,7 @@
           </div>
           <div>
             <h3 class="sub-heading">Map</h3>
-            <div class="map-box">${I.mapEmbedUrl ? `<iframe src="${esc(I.mapEmbedUrl)}" loading="lazy" allowfullscreen title="지도"></iframe>` : "data/content.js 의 information.mapEmbedUrl 에<br>구글지도 '지도 퍼가기' 주소를 넣으면 지도가 표시됩니다."}</div>
+            <div class="map-box">${mapUrl ? `<iframe src="${esc(mapUrl)}" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" title="지도"></iframe>` : "관리자 페이지 → 연락처/오시는 길 → '구글지도 퍼가기' 에<br>구글지도 '지도 퍼가기' 코드를 넣으면 지도가 표시됩니다."}</div>
           </div>
         </div>
         ${I.recruit ? `<div class="recruit-box"><b>Join Us</b><br>${esc(I.recruit)}</div>` : ""}

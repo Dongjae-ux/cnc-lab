@@ -199,7 +199,7 @@
       { k: "addressKo", l: "주소(국문)" }, { k: "addressEn", l: "주소(영문)" },
       { k: "phone", l: "전화", half: true }, { k: "fax", l: "팩스", half: true },
       { k: "email", l: "이메일" },
-      { k: "mapEmbedUrl", l: "구글지도 퍼가기 주소", hint: "구글지도 → 공유 → 지도 퍼가기 → iframe 의 src=\"...\" 안의 주소만" },
+      { k: "mapEmbedUrl", l: "구글지도 퍼가기", hint: "구글지도 → 공유 → 지도 퍼가기 → 'HTML 복사' 한 내용을 그대로 붙여넣으세요 (<iframe …> 전체를 넣어도 주소만 자동으로 남깁니다)" },
       { k: "directions", l: "찾아오시는 길 (한 줄에 하나)", t: "lines" },
       { k: "recruit", l: "Join Us 안내문", t: "textarea" },
     ] },
@@ -595,6 +595,12 @@
         if (t === "lines") obj[k] = el.value.split("\n").map((s) => s.trim()).filter(Boolean);
         else if (t === "csv") obj[k] = el.value.split(",").map((s) => s.trim()).filter(Boolean);
         else if (t === "number") obj[k] = el.value === "" ? "" : Number(el.value);
+        else if (k === "mapEmbedUrl") {
+          // <iframe src="..."> 전체를 붙여넣으면 src 주소만 남김
+          const m = el.value.match(/<iframe[^>]*\ssrc\s*=\s*["']([^"']+)["']/i);
+          if (m) el.value = m[1].replace(/&amp;/g, "&");
+          obj[k] = el.value.trim();
+        }
         else obj[k] = el.value;
         if (el.type === "text" && el.parentElement.parentElement.classList.contains("img-field")) {
           el.parentElement.parentElement.querySelector(".thumb").style.backgroundImage = `url('${el.value}')`;
