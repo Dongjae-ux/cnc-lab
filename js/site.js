@@ -648,8 +648,8 @@
     if (idx >= 0) {
       /* ---- 연구 분야 하나의 상세 페이지 ---- */
       const a = areas[idx], prev = areas[idx - 1], next = areas[idx + 1];
-      // 세부 연구 주제: "주제 | 설명" 또는 "주제: 설명" 한 줄씩
-      const topics = (a.topics || []).map((t) => { const m = String(t).match(/^(.+?)\s*(?:\||:\s)\s*(.+)$/); return m ? { h: m[1], d: m[2] } : { h: t, d: "" }; });
+      // 세부 연구 주제: "주제 | 설명" 또는 "주제: 설명" 한 줄씩 (빈 줄은 카드로 만들지 않음)
+      const topics = (a.topics || []).filter((t) => String(t || "").trim()).map((t) => { const m = String(t).match(/^(.+?)\s*(?:\||:\s)\s*(.+)$/); return m ? { h: m[1], d: m[2] } : { h: t, d: "" }; });
       main.innerHTML = banner("Research", ["RESEARCH", a.titleKo || a.titleEn]) + `
         <div class="page-body"><div class="container">
           <a class="back-link" href="research.html">&larr; Research 목록</a>
