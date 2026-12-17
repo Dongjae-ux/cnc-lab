@@ -9028,7 +9028,7 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-17T07:55:00.000Z",
+  "updatedAt": "2026-12-17T08:10:00.000Z",
   "activities": [
     {
       "date": "2026-12-16",
