@@ -380,7 +380,7 @@
           <div class="rv-cover" aria-hidden="true">
             <svg class="rv-mask" xmlns="http://www.w3.org/2000/svg">
               <defs><mask id="rv-m"><rect width="100%" height="100%" fill="#fff"/><text id="rv-text" fill="#000" text-anchor="middle" dominant-baseline="central" font-weight="700">${esc(revealText)}</text></mask></defs>
-              <rect width="100%" height="100%" fill="#fff" mask="url(#rv-m)"/>
+              <rect width="100%" height="100%" fill="#f4f6f5" mask="url(#rv-m)"/>
             </svg>
             <div class="rv-hint">Scroll <span class="arrow">&#8595;</span></div>
           </div>
@@ -389,9 +389,9 @@
 
       <section class="section"><div class="container">
         ${statPanel(H.stats)}
-        <div class="section-head"><h2 class="section-title">${esc(H.recentPapersTitle || "Publications")}</h2><a class="more-link" href="publication.html">+ more</a></div>
+        <div class="section-head"><h2 class="section-title">${esc(H.recentPapersTitle || "Publications")}</h2><a class="more-link" href="publication.html?tab=journal&region=int">+ more</a></div>
         <div class="pub-cards">
-          ${sortedPubs().filter((p) => pubCat(p.type) === "journal").slice(0, H.recentPapersCount || 4).map(pubCard).join("")}
+          ${sortedPubs().filter((p) => pubCat(p.type) === "journal" && pubRegion(p.type) === "int").slice(0, H.recentPapersCount || 4).map(pubCard).join("")}
         </div>
       </div></section>
 
@@ -418,7 +418,7 @@
     // 스크롤과 상관없이 약 2초 동안 저절로 재생됨. 페이지를 연 뒤 한 번만(새로고침하면 다시 나옴).
     // 끝난 뒤에는 덮개 없이 화면 한 장 높이의 보통 구간으로 바뀌어, 위로 올려도 글씨가 다시 나오지 않음
     let done = false, playing = false, collapsed = false, idleTimer = 0, touching = false;
-    const DURATION = 1900;                                   // 자동 재생 시간(ms)
+    const DURATION = 2400;                                   // 자동 재생 시간(ms)
     // 끝난 순간에는 보이는 것만 고정하고(덮개 제거, 박스 펼침) 트랙 높이는 건드리지 않음.
     const finish = () => {
       if (done) return;
@@ -476,18 +476,23 @@
     };
     const range = () => root.offsetHeight - stage.offsetHeight;
     // p: 0(흰 덮개에 글자) → 1(덮개 없이 박스 4개). 시간에 따라 play() 가 0→1 로 올림
+    // 확대는 천천히 시작해 가운데에서 가장 빠르고 끝에서 다시 느려지는 곡선(ease-in-out).
+    // 덮개는 글자가 가장 빨리 움직이는 중간 구간에 맞춰 일찍부터 천천히 투명해져서,
+    // 글자 사이의 흰 부분이 화면을 휙휙 지나가며 번쩍이는 일이 없음.
+    const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+    const smooth = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
     const render = (p) => {
-      const q = Math.min(1, p / 0.8);                       // 0~0.8 구간 동안 확대
-      const target = Math.min(130, (1.2 * Math.max(W, H)) / (0.13 * fs)); // 글자 획(약 0.13em)이 화면을 덮는 배율
-      const s = 1 + q * q * (target - 1);
+      const q = Math.min(1, p / 0.85);                      // 0~0.85 구간 동안 확대
+      const target = Math.min(48, (0.9 * Math.max(W, H)) / (0.13 * fs)); // 덮개가 먼저 사라지므로 적당한 배율이면 충분
+      const s = 1 + easeInOut(q) * (target - 1);
       text.setAttribute("transform", `translate(${ox} ${oy}) scale(${s}) translate(${-ox} ${-oy})`);
-      const fade = p < 0.55 ? 1 : Math.max(0, 1 - (p - 0.55) / 0.25); // 0.55~0.8 사이 덮개 투명
+      const fade = 1 - smooth((p - 0.28) / 0.44);            // 0.28~0.72 사이 덮개가 부드럽게 투명
       cover.style.opacity = fade;
-      cover.classList.toggle("gone", fade <= 0);
+      cover.classList.toggle("gone", fade <= 0.001);
       hint.style.opacity = Math.max(0, 1 - p / 0.1);
-      const k = Math.min(1, p / 0.8);
-      themes.style.transform = `scale(${1.06 - 0.06 * k})`;
-      themes.classList.toggle("in", p > 0.45);               // 로고 원에서 박스 4개가 펼쳐짐
+      const k = smooth(p / 0.85);
+      themes.style.transform = `scale(${1.05 - 0.05 * k})`;
+      themes.classList.toggle("in", p > 0.4);                // 로고 원에서 박스 4개가 펼쳐짐
     };
     // 자동 재생: 스크롤을 계속 하지 않아도 끝까지 감. 그 사이 사용자가 구간 끝을 지나치면 바로 마무리
     const play = () => {

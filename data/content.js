@@ -19,7 +19,7 @@ window.SITE_DATA = {
     "heroText": "C&C Laboratory is an environmental engineering research group working on carbon-negative biotechnology and circular resource systems. Our current research covers gas fermentation of CO₂ and H₂ into ethanol, hydrothermal liquefaction of microalgae into biocrude, anaerobic digestion of organic waste, and ESG management for sustainable industry.",
     "revealText": "Welcome to C&C",
     "recentPapersTitle": "Publications",
-    "recentPapersCount": 3,
+    "recentPapersCount": 4,
     "noticeTitle": "공지사항",
     "noticeCount": 3,
     "stats": [
@@ -9028,7 +9028,7 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-17T07:20:00.000Z",
+  "updatedAt": "2026-12-17T07:40:00.000Z",
   "activities": [
     {
       "date": "2026-12-16",
