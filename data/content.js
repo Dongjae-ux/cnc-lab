@@ -14,35 +14,36 @@ window.SITE_DATA = {
     "copyright": "COPYRIGHT (C) 2026 C&C LABORATORY. ALL RIGHTS RESERVED."
   },
   "home": {
-    "heroSmall": "Welcome to",
-    "heroTitle": "C&C Laboratory",
+    "revealText": "Welcome to C&C",
     "heroText": "C&C Laboratory is an environmental engineering research group working on carbon-negative biotechnology and circular resource systems. Our current research covers gas fermentation of CO₂ and H₂ into ethanol, hydrothermal liquefaction of microalgae into biocrude, anaerobic digestion of organic waste, and ESG management for sustainable industry.",
-    "slideInterval": 5,
-    "slides": [
+    "themes": [
       {
-        "image": "assets/slides/esg.webp",
-        "title": "ESG",
-        "href": "research.html#esg"
-      },
-      {
-        "image": "assets/slides/water-treatment.webp",
-        "title": "Water Treatment",
+        "title": "기후변화 대응",
+        "titleEn": "Climate Action",
+        "desc": "온실가스를 줄이고 기후변화에 적응하는 환경기술을 연구합니다.",
+        "image": "assets/themes/climate.svg",
         "href": "research.html"
       },
       {
-        "image": "assets/slides/resource-circulation.webp",
-        "title": "Resource Circulation",
-        "href": "research.html#anaerobic-digestion"
-      },
-      {
-        "image": "assets/slides/renewable-energy.webp",
-        "title": "Renewable Energy",
+        "title": "탄소중립 & 에너지",
+        "titleEn": "Carbon Neutral Energy",
+        "desc": "CO₂와 폐자원을 바이오연료·에너지로 바꿔 탄소 배출 '0'에 도전합니다.",
+        "image": "assets/themes/carbon-neutral.svg",
         "href": "research.html#gas-fermentation"
       },
       {
-        "image": "assets/slides/ccus.webp",
-        "title": "CCUS",
-        "href": "research.html#gas-fermentation"
+        "title": "기업 맞춤 ESG",
+        "titleEn": "ESG for Industry",
+        "desc": "기업이 실제로 필요로 하는 ESG 전략과 탄소배출 평가(LCA)를 수행합니다.",
+        "image": "assets/themes/esg.svg",
+        "href": "research.html#esg"
+      },
+      {
+        "title": "AI 공정 최적화",
+        "titleEn": "AI for Energy Process",
+        "desc": "인공지능으로 에너지·환경 공정 데이터를 분석해 최적의 운전 조건을 찾습니다.",
+        "image": "assets/themes/ai.svg",
+        "href": "research.html"
       }
     ],
     "recentPapersTitle": "Publications",
@@ -9019,7 +9020,7 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-16T13:30:00.000Z",
+  "updatedAt": "2026-12-17T00:30:00.000Z",
   "activities": [
     {
       "date": "2026-12-16",

@@ -91,8 +91,9 @@
       { k: "logo", l: "연구실 로고", t: "image" }, { k: "logo2", l: "대학 로고 (비우면 표시 안 함)", t: "image" }, { k: "logo2Alt", l: "대학 로고 설명(alt)" },
       { k: "siteTitle", l: "브라우저 탭 제목" }, { k: "copyright", l: "저작권 문구" },
     ] },
-    { id: "home", label: "메인 화면 문구", path: "home", kind: "object", desc: "첫 화면의 인사말과 각 구역 제목", fields: [
-      { k: "heroSmall", l: "상단 작은 글씨" }, { k: "heroTitle", l: "상단 큰 제목" }, { k: "heroText", l: "상단 소개문", t: "textarea" },
+    { id: "home", label: "메인 화면 문구", path: "home", kind: "object", desc: "첫 화면의 인사말과 각 구역 제목. 첫 화면은 흰 바탕에 큰 글씨가 글자 모양으로 뚫려 있고, 스크롤하면 글자가 커지면서 뒤의 연구 테마 4개가 드러납니다.", fields: [
+      { k: "revealText", l: "첫 화면 큰 글씨 (영문 한 줄 권장)", hint: "글자 안에 'o'가 있으면 그 글자 속으로 확대됩니다. 예: Welcome to C&C" },
+      { k: "heroText", l: "첫 화면 소개문 (큰 글씨 아래, 스크롤하면 사라짐)", t: "textarea" },
       { k: "recentPapersTitle", l: "논문 카드 구역 제목", half: true }, { k: "recentPapersCount", l: "논문 카드 개수 (기본 4)", t: "number", half: true },
       { k: "noticeTitle", l: "공지 제목", half: true }, { k: "noticeCount", l: "공지 개수", t: "number", half: true },
     ] },
@@ -102,10 +103,12 @@
       { k: "label", l: "이름 (영문 권장)", half: true }, { k: "value", l: "숫자 (비우면 자동)", half: true },
       { k: "icon", l: "아이콘 (자동 계산 기준)", t: "select", opts: [["project", "완료 과제 (클립보드)"], ["ongoing", "진행중 과제 (클립보드)"], ["pub", "논문 (트로피)"], ["member", "구성원 (책)"], ["award", "수상 (사람들) — 숫자 직접 입력"]] },
     ] },
-    { id: "slides", label: "메인 Research 장면", path: "home.slides", kind: "list", title: (i) => i.title || i.image, desc: "메인 첫 화면 아래의 '스크롤 고정 구간'입니다. 화면이 고정된 채 스크롤하면 그림이 차례로 바뀝니다. 화면을 꽉 채우므로 가로가 긴(2:1 ~ 16:9) 큰 그림을 권장합니다.",
-      blank: { image: "", title: "", desc: "", href: "research.html" }, fields: [
-      { k: "image", l: "그림", t: "image" }, { k: "title", l: "제목 (그림 왼쪽 아래에 크게)", half: true }, { k: "href", l: "'자세히 보기'를 눌렀을 때 이동할 주소", half: true, hint: "예: research.html#esg" },
-      { k: "desc", l: "한 줄 설명 (제목 아래, 비워도 됨)" },
+    { id: "themes", label: "메인 연구 테마 (4개)", path: "home.themes", kind: "list", title: (i) => i.title || i.titleEn, sub: (i) => i.desc, desc: "첫 화면의 큰 글씨 뒤에서 드러나는 세로 박스 4개입니다. 4개가 한 줄에 놓이므로 4개를 권장합니다. 그림은 세로로 긴 그림(약 1:2)을 권장하며, 비우면 어두운 녹색 바탕만 보입니다.",
+      blank: { title: "", titleEn: "", desc: "", image: "", href: "research.html" }, fields: [
+      { k: "title", l: "테마 이름 (국문, 크게)", half: true }, { k: "titleEn", l: "영문 이름 (작게, 위에)", half: true },
+      { k: "desc", l: "한 줄 설명" },
+      { k: "image", l: "그림 (세로로 긴 그림 권장)", t: "image" },
+      { k: "href", l: "눌렀을 때 이동할 주소", hint: "예: research.html#esg" },
     ] },
     { group: "소개" },
     { id: "greeting", label: "인사말 (Greeting)", path: "introduction.greeting", kind: "object", fields: [
@@ -280,8 +283,17 @@
     d.notices = d.notices || []; d.news = d.news || [];
     delete d.album;
     (d.publications || []).forEach((p) => { if (LEGACY_PUB[p.type]) p.type = LEGACY_PUB[p.type]; });
-    d.home = d.home || {}; d.home.slides = d.home.slides || [];
+    d.home = d.home || {};
     delete d.home.aboutTitle; delete d.home.aboutText; delete d.home.quickLinks;
+    // 예전 첫 화면(큰 제목 + 스크롤 장면) → 글자 확대 첫 화면 + 연구 테마 4개
+    if (!d.home.revealText) d.home.revealText = "Welcome to C&C";
+    delete d.home.heroSmall; delete d.home.heroTitle; delete d.home.slides; delete d.home.slideInterval;
+    if (!d.home.themes || !d.home.themes.length) d.home.themes = [
+      { title: "기후변화 대응", titleEn: "Climate Action", desc: "온실가스를 줄이고 기후변화에 적응하는 환경기술을 연구합니다.", image: "assets/themes/climate.svg", href: "research.html" },
+      { title: "탄소중립 & 에너지", titleEn: "Carbon Neutral Energy", desc: "CO₂와 폐자원을 바이오연료·에너지로 바꿔 탄소 배출 '0'에 도전합니다.", image: "assets/themes/carbon-neutral.svg", href: "research.html#gas-fermentation" },
+      { title: "기업 맞춤 ESG", titleEn: "ESG for Industry", desc: "기업이 실제로 필요로 하는 ESG 전략과 탄소배출 평가(LCA)를 수행합니다.", image: "assets/themes/esg.svg", href: "research.html#esg" },
+      { title: "AI 공정 최적화", titleEn: "AI for Energy Process", desc: "인공지능으로 에너지·환경 공정 데이터를 분석해 최적의 운전 조건을 찾습니다.", image: "assets/themes/ai.svg", href: "research.html" },
+    ];
     if (!d.home.stats) d.home.stats = [{ label: "Completed Projects", value: "", icon: "project" }, { label: "Publications", value: "", icon: "pub" }, { label: "Research Members", value: "", icon: "member" }, { label: "Winning Awards", value: "0", icon: "award" }];
     return d;
   }

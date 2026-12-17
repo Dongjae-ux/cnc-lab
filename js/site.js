@@ -336,48 +336,46 @@
   const PAGES = {};
 
   /* ---- 메인 ---- */
+  // 첫 화면 연구 테마 기본값 (관리자에서 비어 있으면 이것을 보여줌)
+  const DEFAULT_THEMES = [
+    { title: "기후변화 대응", titleEn: "Climate Action", desc: "온실가스를 줄이고 기후변화에 적응하는 환경기술을 연구합니다.", image: "assets/themes/climate.svg", href: "research.html" },
+    { title: "탄소중립 & 에너지", titleEn: "Carbon Neutral Energy", desc: "CO₂와 폐자원을 바이오연료·에너지로 바꿔 탄소 배출 '0'에 도전합니다.", image: "assets/themes/carbon-neutral.svg", href: "research.html#gas-fermentation" },
+    { title: "기업 맞춤 ESG", titleEn: "ESG for Industry", desc: "기업이 실제로 필요로 하는 ESG 전략과 탄소배출 평가(LCA)를 수행합니다.", image: "assets/themes/esg.svg", href: "research.html#esg" },
+    { title: "AI 공정 최적화", titleEn: "AI for Energy Process", desc: "인공지능으로 에너지·환경 공정 데이터를 분석해 최적의 운전 조건을 찾습니다.", image: "assets/themes/ai.svg", href: "research.html" },
+  ];
   PAGES.home = (main) => {
     const H = D.home;
+    const themes = (H.themes && H.themes.length) ? H.themes : DEFAULT_THEMES;
+    const revealText = H.revealText || "Welcome to C&C";
     main.innerHTML = `
-      <section class="hero" id="hero">
-        <canvas id="hero-canvas" aria-hidden="true"></canvas>
-        <div class="hero-content">
-          <div class="hero-small">${esc(H.heroSmall)}</div>
-          <h1 class="hero-title">${esc(H.heroTitle)}</h1>
-          <p class="hero-text">${esc(H.heroText)}</p>
-        </div>
-      </section>
-
-      ${(H.slides && H.slides.length) ? `
-      <section class="scrolly" id="scrolly" style="--n:${H.slides.length}">
-        <div class="scrolly-sticky">
-          <div class="sc-slides">
-            ${H.slides.map((s, i) => `<div class="sc-slide ${i === 0 ? "active" : ""}"><img src="${esc(s.image)}" alt="${esc(s.title || "")}" ${i === 0 ? "" : 'loading="lazy"'}></div>`).join("")}
-          </div>
-          <div class="sc-ui">
-            <div class="sc-top"><span class="sc-label">Research Areas</span><span class="sc-hint">Scroll <span class="arrow">&#8595;</span></span></div>
-            <div class="sc-bottom">
-              <div class="sc-text">
-                <div class="sc-num"><b>01</b> / ${String(H.slides.length).padStart(2, "0")}</div>
-                <h2 class="sc-title">${esc(H.slides[0].title || "")}</h2>
-                <p class="sc-desc">${esc(H.slides[0].desc || "")}</p>
-                <a class="sc-link" href="${esc(H.slides[0].href || "research.html")}">자세히 보기 &rarr;</a>
-              </div>
-              <div class="sc-steps">${H.slides.map((s, i) => `<button type="button" data-i="${i}" class="${i === 0 ? "active" : ""}" aria-label="${esc(s.title || (i + 1) + "번")}"><i></i>${esc(s.title || "")}</button>`).join("")}</div>
+      <section class="reveal" id="reveal">
+        <h1 class="sr-only">${esc(revealText)}</h1>
+        <div class="reveal-stage">
+          <div class="themes-wrap">
+            <div class="themes-head"><span class="themes-label">Research Areas</span><a class="themes-more" href="research.html">전체 보기 &rarr;</a></div>
+            <div class="themes">
+              ${themes.map((t) => `
+              <a class="theme" href="${esc(t.href || "research.html")}">
+                ${t.image ? `<img src="${esc(t.image)}" alt="">` : ""}
+                <div class="tb">
+                  <span class="en">${esc(t.titleEn || "")}</span>
+                  <h2>${esc(t.title || "")}</h2>
+                  <p>${esc(t.desc || "")}</p>
+                  <span class="go">자세히 보기 &rarr;</span>
+                </div>
+              </a>`).join("")}
             </div>
           </div>
+          <div class="rv-cover" aria-hidden="true">
+            <svg class="rv-mask" xmlns="http://www.w3.org/2000/svg">
+              <defs><mask id="rv-m"><rect width="100%" height="100%" fill="#fff"/><text id="rv-text" fill="#000" text-anchor="middle" dominant-baseline="central" font-weight="700">${esc(revealText)}</text></mask></defs>
+              <rect width="100%" height="100%" fill="#fff" mask="url(#rv-m)"/>
+            </svg>
+            <p class="rv-caption">${esc(H.heroText || "")}</p>
+            <div class="rv-hint">Scroll <span class="arrow">&#8595;</span></div>
+          </div>
         </div>
-      </section>` : `
-      <section class="section research-strip"><div class="container">
-        <h2 class="section-title">Research Areas</h2>
-        <div class="area-grid">
-          ${D.research.areas.map((a) => `
-            <a class="area-card" href="research.html#${esc(a.id)}">
-              <div class="thumb"><img src="${esc(a.image)}" alt="${esc(a.titleEn)}"></div>
-              <div class="body"><h3>${esc(a.titleEn)}</h3><div class="ko">${esc(a.titleKo)}</div><p>${esc(a.summary)}</p></div>
-            </a>`).join("")}
-        </div>
-      </div></section>`}
+      </section>
 
       <section class="section"><div class="container">
         ${statPanel(H.stats)}
@@ -393,49 +391,59 @@
         <a class="more-link" href="board.html?tab=${D.notices.length ? "notice" : "news"}">더보기 &rarr;</a>
       </div></section>`;
     bindNotices(main);
-    if (window.initHero) window.initHero();
-    initScrolly($("#scrolly", main), H.slides || []);
+    initReveal($("#reveal", main));
   };
 
-  /* 스크롤 고정 구간: 구간이 화면에 고정된 채로, 스크롤한 만큼 그림이 차례로 바뀜.
-     구간 전체 높이는 CSS 의 --n(그림 수)로 정해지고, 지나온 비율로 몇 번째 그림인지 계산 */
-  function initScrolly(root, slides) {
+  /* 첫 화면 '확대되며 드러나는' 구간 (SK하이닉스 메인과 같은 방식)
+     .reveal 이 긴 트랙이고 그 안의 .reveal-stage 가 화면에 고정됩니다.
+     흰 덮개(.rv-cover)에 글자 모양으로 구멍이 뚫려 있고(SVG mask), 스크롤한 만큼 글자를 키우면
+     구멍이 커지면서 뒤의 연구 테마 4개가 드러납니다. 글자 중 첫 'o' 안으로 확대되므로
+     마지막에는 화면 전체가 구멍 안에 들어가고, 덮개는 그 즈음 서서히 투명해집니다. */
+  function initReveal(root) {
     if (!root) return;
-    const imgs = [...root.querySelectorAll(".sc-slide")], steps = [...root.querySelectorAll(".sc-steps button")];
-    const num = $(".sc-num b", root), title = $(".sc-title", root), desc = $(".sc-desc", root), link = $(".sc-link", root);
-    const n = imgs.length;
-    let cur = -1;
-    const show = (i) => {
-      if (i === cur) return;
-      cur = i;
-      imgs.forEach((s, k) => { s.classList.toggle("active", k === i); s.classList.toggle("past", k < i); });
-      steps.forEach((b, k) => b.classList.toggle("active", k === i));
-      const s = slides[i] || {};
-      num.textContent = String(i + 1).padStart(2, "0");
-      title.textContent = s.title || "";
-      desc.textContent = s.desc || "";
-      link.href = s.href || "research.html";
-      $(".sc-text", root).classList.remove("swap"); void $(".sc-text", root).offsetWidth; $(".sc-text", root).classList.add("swap");
+    const stage = $(".reveal-stage", root), cover = $(".rv-cover", root), svg = $(".rv-mask", root), text = $("#rv-text", root);
+    const caption = $(".rv-caption", root), hint = $(".rv-hint", root), themes = $(".themes-wrap", root);
+    let ox = 0, oy = 0, fs = 100, W = 0, H = 0, lastP = -1;
+    const layout = () => {
+      W = stage.clientWidth; H = stage.clientHeight;
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      text.removeAttribute("transform");
+      text.setAttribute("x", W / 2); text.setAttribute("y", H * 0.46);
+      text.setAttribute("font-size", 100);
+      const w = text.getComputedTextLength() || 1;
+      fs = Math.max(28, Math.min(H * 0.26, 100 * (W * 0.84) / w));
+      text.setAttribute("font-size", fs);
+      // 확대 중심: 글자 부분이 구멍이므로, 첫 'o' 의 왼쪽 획(두꺼운 부분) 한가운데로 확대해야
+      // 마지막에 화면 전체가 구멍 안에 들어감. (소문자 높이 중심은 글자 칸 중심보다 조금 아래)
+      const s = text.textContent, i = s.search(/[oO]/);
+      ox = W / 2; oy = H * 0.46;
+      if (i >= 0) { try { const e = text.getExtentOfChar(i); ox = e.x + e.width * 0.17; oy = e.y + e.height * (s[i] === "o" ? 0.6 : 0.5); } catch (err) { /* 글꼴 로딩 전이면 가운데 */ } }
+      lastP = -1; update();
     };
-    // 구간의 어디까지 왔는지 0~1 로 계산 → 그림 번호
-    const range = () => root.offsetHeight - root.querySelector(".scrolly-sticky").offsetHeight;
+    const range = () => root.offsetHeight - stage.offsetHeight;
     const update = () => {
       const top = root.getBoundingClientRect().top;
       const p = Math.min(1, Math.max(0, -top / Math.max(1, range())));
-      show(Math.min(n - 1, Math.floor(p * n)));
-      root.classList.toggle("at-end", p >= 1);
+      if (p === lastP) return; lastP = p;
+      const q = Math.min(1, p / 0.8);                       // 0~0.8 구간 동안 확대
+      const target = Math.min(130, (1.2 * Math.max(W, H)) / (0.13 * fs)); // 글자 획(약 0.13em)이 화면을 덮는 배율
+      const s = 1 + q * q * (target - 1);
+      text.setAttribute("transform", `translate(${ox} ${oy}) scale(${s}) translate(${-ox} ${-oy})`);
+      const fade = p < 0.55 ? 1 : Math.max(0, 1 - (p - 0.55) / 0.25); // 0.55~0.8 사이 덮개 투명
+      cover.style.opacity = fade;
+      cover.classList.toggle("gone", fade <= 0);
+      caption.style.opacity = Math.max(0, 1 - p / 0.18);
+      hint.style.opacity = Math.max(0, 1 - p / 0.1);
+      const k = Math.min(1, p / 0.8);
+      themes.style.transform = `scale(${1.06 - 0.06 * k})`;
+      themes.classList.toggle("in", p > 0.35);
     };
     let ticking = false;
     const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; update(); }); } };
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", update);
-    // 아래 이름을 누르면 그 그림 위치로 스크롤
-    steps.forEach((b) => b.addEventListener("click", () => {
-      const i = +b.dataset.i;
-      const y = window.scrollY + root.getBoundingClientRect().top + ((i + 0.5) / n) * range();
-      window.scrollTo({ top: y, behavior: "smooth" });
-    }));
-    update();
+    window.addEventListener("resize", layout);
+    layout();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
   }
 
   /* ---- Introduction ---- */

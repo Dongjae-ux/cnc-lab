@@ -141,25 +141,42 @@ button { font-family: inherit; cursor: pointer; }
 .search-results .empty { color: var(--muted); padding: 20px 0; }
 
 /* ---------------------------------------------------------------------
-   메인 히어로
+   메인 첫 화면: 글자 모양 구멍이 커지며 연구 테마 4개가 드러나는 구간
+   .reveal 이 긴 트랙(화면 높이 + 150vh), .reveal-stage 가 화면에 붙어 있음.
    --------------------------------------------------------------------- */
-.hero {
-  position: relative;
-  height: 540px;
-  background: #061a11;
-  color: #fff;
-  overflow: hidden;
-}
-.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.hero-content {
-  position: relative; z-index: 2;
-  max-width: var(--container); margin: 0 auto; padding: 0 30px;
-  height: 100%;
-  display: flex; flex-direction: column; justify-content: center;
-}
-.hero-small { font-size: 34px; font-weight: 300; letter-spacing: -0.01em; text-shadow: 0 2px 12px rgba(0,0,0,.4); }
-.hero-title { font-size: 46px; font-weight: 700; line-height: 1.15; margin-bottom: 26px; text-shadow: 0 2px 16px rgba(0,0,0,.4); }
-.hero-text { max-width: 620px; font-size: 16px; line-height: 1.7; color: #e6efe9; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+.reveal { position: relative; height: calc(100vh + 150vh); height: calc(100svh + 150svh); background: #06150e; }
+.reveal-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #06150e; }
+/* 뒤에 깔린 연구 테마 4개 */
+.themes-wrap { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 4vh 3vw 5vh; transform-origin: 50% 50%; will-change: transform; }
+.themes-head { display: flex; justify-content: space-between; align-items: center; color: #fff; margin-bottom: 2.2vh; opacity: 0; transform: translateY(10px); transition: opacity .6s, transform .6s; }
+.themes-wrap.in .themes-head { opacity: 1; transform: none; }
+.themes-label { font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; padding-left: 14px; border-left: 3px solid var(--green-500); }
+.themes-more { color: rgba(255,255,255,.8); font-size: 13px; font-weight: 700; }
+.themes-more:hover { color: #fff; }
+.themes { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.theme { position: relative; display: block; border-radius: 12px; overflow: hidden; background: #0f2a1c; color: #fff; isolation: isolate; box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+.theme img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .7s ease; }
+.theme:hover img { transform: scale(1.05); }
+.theme::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.78) 0%, rgba(0,0,0,.35) 42%, rgba(0,0,0,0) 70%); }
+.theme .tb { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 22px 22px 24px; opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; }
+.themes-wrap.in .theme .tb { opacity: 1; transform: none; }
+.themes-wrap.in .theme:nth-child(2) .tb { transition-delay: .08s; }
+.themes-wrap.in .theme:nth-child(3) .tb { transition-delay: .16s; }
+.themes-wrap.in .theme:nth-child(4) .tb { transition-delay: .24s; }
+.theme .en { display: block; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--green-500); font-weight: 700; margin-bottom: 6px; }
+.theme h2 { font-size: 26px; font-weight: 700; line-height: 1.2; margin: 0 0 10px; text-shadow: 0 2px 12px rgba(0,0,0,.5); }
+.theme p { font-size: 14px; line-height: 1.65; color: #e6efe9; margin: 0 0 14px; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+.theme .go { display: inline-block; font-size: 13px; font-weight: 700; border-bottom: 1px solid rgba(255,255,255,.6); padding-bottom: 2px; transition: color .2s, border-color .2s; }
+.theme:hover .go { color: var(--green-500); border-color: var(--green-500); }
+/* 흰 덮개: 글자 모양으로 뚫린 SVG */
+.rv-cover { position: absolute; inset: 0; z-index: 3; will-change: opacity; }
+.rv-cover.gone { visibility: hidden; pointer-events: none; }
+.rv-mask { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.rv-mask text { font-family: var(--font); letter-spacing: -0.02em; }
+.rv-caption { position: absolute; left: 50%; bottom: 17vh; transform: translateX(-50%); width: min(680px, 86vw); margin: 0; text-align: center; font-size: 15px; line-height: 1.75; color: #555; }
+.rv-hint { position: absolute; left: 50%; bottom: 5vh; transform: translateX(-50%); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #777; }
+.rv-hint .arrow { display: inline-block; animation: sc-bounce 1.6s infinite; }
+@keyframes sc-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
 
 /* ---------------------------------------------------------------------
    메인 섹션 공통
@@ -200,46 +217,6 @@ button { font-family: inherit; cursor: pointer; }
 .pub-item .pub-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .pub-item .pub-main { flex: 1; min-width: 0; }
 
-/* 메인 Research Areas: 스크롤 고정 구간
-   .scrolly 가 긴 트랙(그림 수 × 80vh + 화면 높이)이고, 그 안의 .scrolly-sticky 가 화면에 붙어 있는 동안
-   스크롤한 만큼 그림이 바뀝니다. 좌우 여백 없이 화면 전체 폭을 씁니다. */
-.research-strip { background: var(--bg-soft); }
-.scrolly { position: relative; height: calc(100vh + (var(--n, 5) - 1) * 80vh); height: calc(100svh + (var(--n, 5) - 1) * 80svh); background: #061a11; }
-.scrolly-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
-.sc-slides { position: absolute; inset: 0; }
-.sc-slide { position: absolute; inset: 0; opacity: 0; transition: opacity .9s ease; }
-.sc-slide img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.08); transition: transform 6s ease-out; }
-.sc-slide.active { opacity: 1; z-index: 1; }
-.sc-slide.active img { transform: scale(1); }
-.sc-slide.past img { transform: scale(1); }
-/* 글자가 잘 보이도록 위아래에 살짝 어두운 띠 */
-.sc-ui { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: space-between; color: #fff; padding: 36px 5vw 44px; pointer-events: none;
-  background: linear-gradient(to bottom, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 55%, rgba(0,0,0,.6) 100%); }
-.sc-ui a, .sc-ui button { pointer-events: auto; }
-.sc-top { display: flex; justify-content: space-between; align-items: center; }
-.sc-label { font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; padding-left: 14px; border-left: 3px solid var(--green-500); }
-.sc-hint { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
-.sc-hint .arrow { display: inline-block; animation: sc-bounce 1.6s infinite; }
-.scrolly.at-end .sc-hint { opacity: 0; transition: opacity .4s; }
-@keyframes sc-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
-.sc-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
-.sc-text { max-width: 560px; }
-.sc-text.swap { animation: sc-rise .6s ease both; }
-@keyframes sc-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-.sc-num { font-size: 13px; letter-spacing: .1em; opacity: .8; margin-bottom: 8px; }
-.sc-num b { font-size: 22px; color: var(--green-500); }
-.sc-title { font-size: 44px; font-weight: 700; line-height: 1.15; margin: 0 0 10px; text-shadow: 0 2px 16px rgba(0,0,0,.5); }
-.sc-desc { font-size: 15px; line-height: 1.7; color: #e6efe9; margin: 0 0 16px; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
-.sc-desc:empty { display: none; }
-.sc-link { display: inline-block; color: #fff; font-size: 14px; font-weight: 700; border-bottom: 1px solid rgba(255,255,255,.6); padding-bottom: 2px; }
-.sc-link:hover { color: var(--green-500); border-color: var(--green-500); }
-/* 오른쪽 아래: 그림 이름 목록 (현재 것이 밝게) */
-.sc-steps { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
-.sc-steps button { background: none; border: 0; color: rgba(255,255,255,.55); font: inherit; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 2px 0; transition: color .3s; }
-.sc-steps button i { width: 18px; height: 2px; background: currentColor; transition: width .3s; order: 2; }
-.sc-steps button.active { color: #fff; font-weight: 700; }
-.sc-steps button.active i { width: 44px; background: var(--green-500); }
-.sc-steps button:hover { color: #fff; }
 .area-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
 .area-card {
   background: #fff; border: 1px solid var(--line);
@@ -567,9 +544,12 @@ a.pub-title:hover { color: var(--green-700); }
   .top-nav > ul > li > a { height: auto; line-height: 1.4; padding: 14px 24px; font-size: 16px; border-bottom: 1px solid var(--header-line); }
   .top-nav .sub { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; border: 0; background: #f7f9f8; padding: 4px 0 8px; }
   .top-nav .sub a { padding: 8px 40px; }
-  .hero { height: 480px; }
-  .hero-small { font-size: 26px; }
-  .hero-title { font-size: 34px; }
+  .themes { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .theme .tb { padding: 14px 14px 16px; }
+  .theme h2 { font-size: 20px; margin-bottom: 6px; }
+  .theme p { font-size: 12px; margin-bottom: 8px; }
+  .theme .en { font-size: 10px; margin-bottom: 4px; }
+  .rv-caption { font-size: 13px; bottom: 14vh; }
   .member-grid, .info-grid, .area-detail, .person-detail, .intro-greeting, .value-grid { grid-template-columns: 1fr; }
   .timeline li { grid-template-columns: 1fr; gap: 2px; }
   .vision-box .slogan { font-size: 22px; }
@@ -583,14 +563,13 @@ a.pub-title:hover { color: var(--green-700); }
   .filter-bar input { width: 100%; }
 }
 @media (max-width: 520px) {
-  .container, .hdr-inner, .hero-content { padding-left: 18px; padding-right: 18px; }
+  .container, .hdr-inner { padding-left: 18px; padding-right: 18px; }
   .area-grid, .post-grid, .post-gallery { grid-template-columns: 1fr; }
   .post-nav { grid-template-columns: 1fr; text-align: center; }
   .post-nav .pn.next { text-align: center; }
-  .sc-slide img { object-fit: contain; background: #061a11; }
-  .sc-steps { display: none; }
-  .sc-title { font-size: 28px; }
-  .sc-ui { padding: 24px 18px 30px; }
+  .themes-wrap { padding: 3vh 12px 4vh; }
+  .theme .go { display: none; }
+  .theme p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .member-card { padding: 20px; }
   .mc-photo { width: 90px; height: 115px; }
   .btn-row { flex-direction: column; }
