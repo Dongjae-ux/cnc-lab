@@ -1,4 +1,4 @@
-/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 17. 오후 10:25:05 GitHub에 올림)
+/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 17. 오후 10:30:18 GitHub에 올림)
    직접 고치는 방법은 README.md 참고. */
 window.SITE_DATA = {
   "lab": {
@@ -428,8 +428,8 @@ window.SITE_DATA = {
       },
       {
         "id": "carbon-neutral",
-        "titleKo": "자원순환 & 바이오에너지",
-        "titleEn": "Resource Recovery & Bioenergy",
+        "titleKo": "자원순환 & 신재생에너지",
+        "titleEn": "Resource Recovery & Renewable Energy",
         "image": "assets/themes/carbon-neutral.jpg",
         "summary": "폐수와 폐기물에서 유용한 자원을 회수하고 바이오매스를 지속가능한 에너지로 전환합니다.",
         "description": [
@@ -453,7 +453,7 @@ window.SITE_DATA = {
       },
       {
         "id": "esg",
-        "titleKo": "ESG & 환경영향평가",
+        "titleKo": "ESG & 전과정평가",
         "titleEn": "ESG & Life Cycle Assessment",
         "image": "assets/themes/esg.jpg",
         "summary": "기업의 환경영향과 탄소배출량을 분석하고 산업별 특성에 맞는 ESG 전략을 제시합니다.",
@@ -9066,7 +9066,7 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-17T13:25:05.605Z",
+  "updatedAt": "2026-12-17T13:30:18.591Z",
   "activities": [
     {
       "date": "2026-12-16",
