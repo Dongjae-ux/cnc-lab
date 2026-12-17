@@ -122,7 +122,7 @@
     ] },
     { id: "research", label: "Research", href: "research.html", sub: [
       { label: "Overview", href: "research.html" },
-      ...D.research.areas.map((a) => ({ label: a.titleEn, href: "research.html#" + a.id })),
+      ...D.research.areas.map((a) => ({ label: a.titleKo || a.titleEn, href: "research.html?area=" + encodeURIComponent(a.id) })),
     ] },
     { id: "publication", label: "Publication", href: "publication.html", sub:
       PUB_CATS.map((t) => ({ label: t.label, href: "publication.html?tab=" + t.id })) },
@@ -183,7 +183,7 @@
     m.researchers.forEach((p, i) => hit(p.nameKo, p.nameEn, p.topic, (p.interests || []).join(" "), (p.research || []).join(" "))
       && r.push({ tag: roleLabel(p.role), t: p.nameKo + " " + p.nameEn, href: "member.html?tab=researcher&id=" + i }));
     (m.alumni || []).forEach((s) => hit(s.nameKo, s.nameEn, s.thesis) && r.push({ tag: "Alumni", t: s.nameKo + " " + s.nameEn, href: "member.html?tab=alumni" }));
-    D.research.areas.forEach((a) => hit(a.titleEn, a.titleKo, a.summary, (a.keywords || []).join(" ")) && r.push({ tag: "Research", t: a.titleEn + " / " + a.titleKo, href: "research.html#" + a.id }));
+    D.research.areas.forEach((a) => hit(a.titleEn, a.titleKo, a.summary, a.content, (a.topics || []).join(" "), (a.keywords || []).join(" ")) && r.push({ tag: "Research", t: a.titleKo + " / " + a.titleEn, href: "research.html?area=" + encodeURIComponent(a.id) }));
     D.publications.forEach((p, i) => hit(p.title, p.authors, p.venue, p.year) && r.push({ tag: pubLabel(p.type), t: p.title, href: "publication.html?tab=" + pubCat(p.type) + "#pub-" + i }));
     D.activities.forEach((a, i) => hit(a.title, a.content, a.date) && r.push({ tag: "Activity", t: a.title, href: "board.html?tab=activity&id=" + i }));
     const I = D.introduction || {};
@@ -345,11 +345,22 @@
   ];
   PAGES.home = (main) => {
     const H = D.home;
-    const themes = (H.themes && H.themes.length) ? H.themes : DEFAULT_THEMES;
+    // 첫 화면 박스 4개 = Research 페이지의 연구 분야(위에서 4개). 한 곳에서만 고치면 둘 다 바뀜
+    const areas = ((D.research || {}).areas || []).slice(0, 4);
+    const themes = areas.length ? areas.map((a) => ({ title: a.titleKo, titleEn: a.titleEn, desc: a.summary, image: a.image, href: "research.html?area=" + encodeURIComponent(a.id) })) : DEFAULT_THEMES;
     const revealText = H.revealText || "Welcome to C&C";
     main.innerHTML = `
+      <section class="hero" id="hero">
+        <canvas id="hero-canvas" aria-hidden="true"></canvas>
+        <div class="hero-content">
+          <div class="hero-small">${esc(H.heroSmall)}</div>
+          <h1 class="hero-title">${esc(H.heroTitle)}</h1>
+          <p class="hero-text">${esc(H.heroText)}</p>
+        </div>
+      </section>
+
       <section class="reveal" id="reveal">
-        <h1 class="sr-only">${esc(revealText)}</h1>
+        <h2 class="sr-only">${esc(revealText)}</h2>
         <div class="reveal-stage">
           <div class="themes-wrap">
             <div class="themes-head"><span class="themes-label">Research Areas</span><a class="themes-more" href="research.html">전체 보기 &rarr;</a></div>
@@ -372,7 +383,6 @@
               <defs><mask id="rv-m"><rect width="100%" height="100%" fill="#fff"/><text id="rv-text" fill="#000" text-anchor="middle" dominant-baseline="central" font-weight="700">${esc(revealText)}</text></mask></defs>
               <rect width="100%" height="100%" fill="#fff" mask="url(#rv-m)"/>
             </svg>
-            <p class="rv-caption">${esc(H.heroText || "")}</p>
             <div class="rv-hint">Scroll <span class="arrow">&#8595;</span></div>
           </div>
         </div>
@@ -392,6 +402,7 @@
         <a class="more-link" href="board.html?tab=${D.notices.length ? "notice" : "news"}">더보기 &rarr;</a>
       </div></section>`;
     bindNotices(main);
+    if (window.initHero) window.initHero();
     initReveal($("#reveal", main));
   };
 
@@ -403,23 +414,23 @@
   function initReveal(root) {
     if (!root) return;
     const stage = $(".reveal-stage", root), cover = $(".rv-cover", root), svg = $(".rv-mask", root), text = $("#rv-text", root);
-    const caption = $(".rv-caption", root), hint = $(".rv-hint", root), themes = $(".themes-wrap", root);
-    // 확대 효과는 한 번만: 끝까지 본 뒤에는(같은 브라우저 탭에서는 다시 와도) 덮개 없이
-    // 머리띠 + 연구 테마가 한 화면에 들어오는 보통 구간으로 바뀜
-    const DONE_KEY = "cnc_home_revealed";
+    const hint = $(".rv-hint", root), themes = $(".themes-wrap", root);
+    // 확대 효과는 페이지를 연 뒤 한 번만(새로고침하면 다시 나옴). 끝까지 본 뒤에는 덮개 없이
+    // 화면 한 장 높이의 보통 구간으로 바뀌어, 위로 올려도 글씨가 다시 나오지 않음
     let done = false;
-    const finish = (adjustScroll) => {
+    const finish = () => {
       if (done) return;
       done = true;
-      try { sessionStorage.setItem(DONE_KEY, "1"); } catch (e) { /* 저장 못 해도 동작 */ }
+      // 긴 트랙을 화면 한 장 높이로 줄이면서, 줄어든 만큼 스크롤 위치를 같은 프레임에 옮겨 화면이 그대로 보이게 함
+      // (구간 높이는 그대로 100vh 라서 보이는 것은 아무것도 안 바뀜 → 끊김 없음)
       const before = root.offsetTop + range();               // 덮개가 완전히 걷힌 스크롤 위치
-      const delta = adjustScroll ? window.scrollY - before : 0;
+      const delta = window.scrollY - before;
       root.classList.add("done");
       cover.classList.add("gone");
       themes.classList.add("in");
       themes.style.transform = "";
       window.removeEventListener("scroll", onScroll);
-      if (adjustScroll) window.scrollTo(0, root.offsetTop + delta); // 구간이 짧아진 만큼 보정해 화면이 튀지 않게
+      window.scrollTo(0, root.offsetTop + delta);
     };
     let ox = 0, oy = 0, fs = 100, W = 0, H = 0, lastP = -1;
     const layout = () => {
@@ -443,7 +454,7 @@
       if (done) return;
       const top = root.getBoundingClientRect().top;
       const p = Math.min(1, Math.max(0, -top / Math.max(1, range())));
-      if (p >= 1) { finish(true); return; }
+      if (p >= 1) { finish(); return; }
       if (p === lastP) return; lastP = p;
       const q = Math.min(1, p / 0.8);                       // 0~0.8 구간 동안 확대
       const target = Math.min(130, (1.2 * Math.max(W, H)) / (0.13 * fs)); // 글자 획(약 0.13em)이 화면을 덮는 배율
@@ -452,17 +463,13 @@
       const fade = p < 0.55 ? 1 : Math.max(0, 1 - (p - 0.55) / 0.25); // 0.55~0.8 사이 덮개 투명
       cover.style.opacity = fade;
       cover.classList.toggle("gone", fade <= 0);
-      caption.style.opacity = Math.max(0, 1 - p / 0.18);
       hint.style.opacity = Math.max(0, 1 - p / 0.1);
       const k = Math.min(1, p / 0.8);
       themes.style.transform = `scale(${1.06 - 0.06 * k})`;
-      themes.classList.toggle("in", p > 0.35);
+      themes.classList.toggle("in", p > 0.45);               // 로고 원에서 박스 4개가 펼쳐짐
     };
     let ticking = false;
     const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; update(); }); } };
-    let seen = false;
-    try { seen = sessionStorage.getItem(DONE_KEY) === "1"; } catch (e) { /* 비공개 모드 등 */ }
-    if (seen) { finish(false); return; }
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", () => { if (!done) layout(); });
     layout();
@@ -584,25 +591,58 @@
 
   /* ---- 연구 ---- */
   PAGES.research = (main) => {
-    const R = D.research;
+    const R = D.research, areas = R.areas || [];
+    const areaUrl = (a) => "research.html?area=" + encodeURIComponent(a.id);
+    const idx = areas.findIndex((a) => a.id === qs.get("area"));
+    if (idx >= 0) {
+      /* ---- 연구 분야 하나의 상세 페이지 ---- */
+      const a = areas[idx], prev = areas[idx - 1], next = areas[idx + 1];
+      // 세부 연구 주제: "주제 | 설명" 또는 "주제: 설명" 한 줄씩
+      const topics = (a.topics || []).map((t) => { const m = String(t).match(/^(.+?)\s*(?:\||:\s)\s*(.+)$/); return m ? { h: m[1], d: m[2] } : { h: t, d: "" }; });
+      main.innerHTML = banner("Research", ["RESEARCH", a.titleKo || a.titleEn]) + `
+        <div class="page-body"><div class="container">
+          <a class="back-link" href="research.html">&larr; Research 목록</a>
+          <article class="rd">
+            <header class="rd-head">
+              ${a.image ? `<div class="rd-hero"><img src="${esc(a.image)}" alt=""></div>` : ""}
+              <div class="rd-title">
+                <span class="en">${esc(a.titleEn || "")}</span>
+                <h2>${esc(a.titleKo || "")}</h2>
+                ${a.summary ? `<p class="rd-summary">${esc(a.summary)}</p>` : ""}
+              </div>
+            </header>
+            ${(a.description || []).length ? `<section class="rd-sec"><h3>연구 개요</h3>${paras(a.description)}</section>` : ""}
+            ${topics.length ? `<section class="rd-sec"><h3>세부 연구 주제</h3><div class="rd-topics">${topics.map((t) => `<div class="rd-topic"><b>${rich(t.h)}</b>${t.d ? `<p>${rich(t.d)}</p>` : ""}</div>`).join("")}</div></section>` : ""}
+            ${a.content || (a.images || []).length ? `<section class="rd-sec post-body">${a.content ? "<h3>상세 내용</h3>" : "<h3>사진</h3>"}${postBody({ content: a.content || "", images: a.images || [] })}</section>` : ""}
+            ${a.keywords && a.keywords.length ? `<section class="rd-sec"><h3>Keywords</h3><div class="keywords">${a.keywords.map((k) => `<span>${esc(k)}</span>`).join("")}</div></section>` : ""}
+            <nav class="post-nav">
+              ${prev ? `<a class="pn" href="${areaUrl(prev)}"><small>이전 분야</small>${esc(prev.titleKo || prev.titleEn)}</a>` : "<span></span>"}
+              <a class="to-list" href="research.html">목록</a>
+              ${next ? `<a class="pn next" href="${areaUrl(next)}"><small>다음 분야</small>${esc(next.titleKo || next.titleEn)}</a>` : "<span></span>"}
+            </nav>
+          </article>
+        </div></div>`;
+      window.scrollTo(0, 0);
+      return;
+    }
+    /* ---- 목록: 소개글 + 연구 분야 카드 (메인 첫 화면의 박스와 같은 내용) ---- */
     main.innerHTML = banner("Research", ["RESEARCH", "Overview"]) + `
       <div class="page-body"><div class="container">
         <p class="research-intro">${esc(R.overview)}</p>
-        <div class="area-grid" style="margin-bottom:50px">
-          ${R.areas.map((a) => `<a class="area-card" href="#${esc(a.id)}">
-            <div class="thumb"><img src="${esc(a.image)}" alt="${esc(a.titleEn)}"></div>
-            <div class="body"><h3>${esc(a.titleEn)}</h3><div class="ko">${esc(a.titleKo)}</div></div></a>`).join("")}
+        <div class="ra-grid">
+          ${areas.map((a) => `<a class="ra-card" href="${areaUrl(a)}">
+            <div class="thumb">${a.image ? `<img src="${esc(a.image)}" alt="">` : ""}</div>
+            <div class="body">
+              <span class="en">${esc(a.titleEn || "")}</span>
+              <h3>${esc(a.titleKo || "")}</h3>
+              ${a.summary ? `<p>${esc(a.summary)}</p>` : ""}
+              <span class="go">자세히 보기 &rarr;</span>
+            </div></a>`).join("")}
         </div>
-        ${R.areas.map((a) => `<article class="area-detail" id="${esc(a.id)}">
-          <div class="thumb"><img src="${esc(a.image)}" alt=""></div>
-          <div>
-            <h3>${esc(a.titleEn)}</h3><div class="ko">${esc(a.titleKo)}</div>
-            ${paras(a.description)}
-            ${a.keywords && a.keywords.length ? `<div class="keywords">${a.keywords.map((k) => `<span>${esc(k)}</span>`).join("")}</div>` : ""}
-          </div>
-        </article>`).join("")}
       </div></div>`;
-    if (location.hash) { const t = $(location.hash); if (t) setTimeout(() => t.scrollIntoView(), 50); }
+    // 예전 주소(research.html#분야ID)로 들어오면 상세 페이지로
+    const old = location.hash.slice(1);
+    if (old && areas.some((a) => a.id === old)) location.replace("research.html?area=" + encodeURIComponent(old));
   };
 
   /* ---- 논문 ---- */

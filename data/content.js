@@ -14,38 +14,10 @@ window.SITE_DATA = {
     "copyright": "COPYRIGHT (C) 2026 C&C LABORATORY. ALL RIGHTS RESERVED."
   },
   "home": {
-    "revealText": "Welcome to C&C",
+    "heroSmall": "Welcome to",
+    "heroTitle": "C&C Laboratory",
     "heroText": "C&C Laboratory is an environmental engineering research group working on carbon-negative biotechnology and circular resource systems. Our current research covers gas fermentation of CO₂ and H₂ into ethanol, hydrothermal liquefaction of microalgae into biocrude, anaerobic digestion of organic waste, and ESG management for sustainable industry.",
-    "themes": [
-      {
-        "title": "기후변화 대응",
-        "titleEn": "Climate Action",
-        "desc": "온실가스를 줄이고 기후변화에 적응하는 환경기술을 연구합니다.",
-        "image": "assets/themes/climate.svg",
-        "href": "research.html"
-      },
-      {
-        "title": "탄소중립 & 에너지",
-        "titleEn": "Carbon Neutral Energy",
-        "desc": "CO₂와 폐자원을 바이오연료·에너지로 바꿔 탄소 배출 '0'에 도전합니다.",
-        "image": "assets/themes/carbon-neutral.svg",
-        "href": "research.html#gas-fermentation"
-      },
-      {
-        "title": "기업 맞춤 ESG",
-        "titleEn": "ESG for Industry",
-        "desc": "기업이 실제로 필요로 하는 ESG 전략과 탄소배출 평가(LCA)를 수행합니다.",
-        "image": "assets/themes/esg.svg",
-        "href": "research.html#esg"
-      },
-      {
-        "title": "AI 공정 최적화",
-        "titleEn": "AI for Energy Process",
-        "desc": "인공지능으로 에너지·환경 공정 데이터를 분석해 최적의 운전 조건을 찾습니다.",
-        "image": "assets/themes/ai.svg",
-        "href": "research.html"
-      }
-    ],
+    "revealText": "Welcome to C&C",
     "recentPapersTitle": "Publications",
     "recentPapersCount": 3,
     "noticeTitle": "공지사항",
@@ -426,78 +398,114 @@ window.SITE_DATA = {
     ]
   },
   "research": {
-    "overview": "C&C 연구실은 '탄소(Carbon)'를 자원으로 되돌리고 '순환(Circular)' 사회를 만드는 환경공학 기술을 연구합니다. 미생물·열화학 공정을 이용해 온실가스와 폐자원을 연료와 소재로 전환하고, 공정 전체의 환경성과 경제성을 평가하여 산업 현장에 적용 가능한 ESG 전략으로 연결하는 것이 우리의 목표입니다.",
+    "overview": "C&C 연구실은 '탄소(Carbon)'를 자원으로 되돌리고 '순환(Circular)' 사회를 만드는 환경공학 연구실입니다. 기후변화에 대응하는 온실가스 저감 기술, CO₂·폐자원을 연료와 에너지로 바꾸는 탄소중립 기술, 기업이 실제로 필요로 하는 ESG 전략, 그리고 인공지능으로 에너지·환경 공정을 최적화하는 연구를 네 축으로 수행합니다. 아래 분야를 누르면 자세한 내용을 볼 수 있습니다.",
     "areas": [
       {
-        "id": "gas-fermentation",
-        "titleEn": "Gas Fermentation",
-        "titleKo": "CO₂·H₂ 가스 발효 에탄올 생산",
-        "image": "assets/research/gas-fermentation.svg",
-        "summary": "이산화탄소와 수소를 아세토젠 미생물에 공급하여 에탄올을 생산하는 바이오 탄소전환 기술",
+        "id": "climate",
+        "titleKo": "기후변화 대응",
+        "titleEn": "Climate Action",
+        "image": "assets/themes/climate.svg",
+        "summary": "온실가스를 줄이고 기후변화에 적응하는 환경기술을 연구합니다.",
         "description": [
-          "산업 배가스나 직접 포집한 CO₂와 그린 수소(H₂)를 혐기성 아세토젠(acetogen) 미생물에 공급하면, 미생물은 Wood-Ljungdahl 경로를 통해 이를 아세트산과 에탄올로 전환합니다.",
-          "본 연구실은 고활성 균주 선별, 기체-액체 물질전달 향상을 위한 생물반응기 설계, 배지 조성 및 운전 조건 최적화를 통해 에탄올 생산성을 높이는 연구를 수행합니다."
+          "지구 온도를 올리는 온실가스(CO₂, CH₄, N₂O)는 발전소뿐 아니라 하수처리장, 매립지, 농경지처럼 우리 주변의 환경 시설에서도 많이 나옵니다. C&C 연구실은 이런 곳에서 온실가스가 얼마나, 어떻게 나오는지 직접 측정하고 줄이는 기술을 연구합니다.",
+          "예를 들어 농업용 비료를 생분해성 소재로 코팅했을 때 질소 용출과 온실가스 발생량이 어떻게 달라지는지, 유기성 폐기물 처리 과정에서 메탄이 얼마나 새어 나가는지를 실험과 현장 조사로 밝히고, 이를 바탕으로 배출을 줄이는 운전 방법과 소재를 제안합니다."
         ],
-        "keywords": [
-          "Acetogen",
-          "Syngas fermentation",
-          "Wood-Ljungdahl pathway",
-          "Bioreactor",
-          "CCU"
-        ]
-      },
-      {
-        "id": "htl",
-        "titleEn": "Hydrothermal Liquefaction",
-        "titleKo": "미세조류 수열액화 바이오크루드",
-        "image": "assets/research/htl.svg",
-        "summary": "고온·고압의 아임계수 조건에서 미세조류를 바이오크루드 오일로 전환하는 열화학 공정",
-        "description": [
-          "수열액화(HTL)는 건조 과정 없이 수분이 많은 미세조류 바이오매스를 250-350 °C, 10-20 MPa의 아임계수 조건에서 직접 바이오크루드로 전환하는 공정입니다.",
-          "반응 온도·체류시간·촉매가 바이오크루드 수율과 품질에 미치는 영향을 규명하고, 수상(aqueous phase)의 영양염을 회수하여 미세조류 배양에 재순환하는 순환형 공정을 개발하고 있습니다."
+        "topics": [
+          "온실가스 배출량 측정·평가 | 환경 시설과 농경지에서 나오는 CO₂·CH₄·N₂O를 측정하고 배출계수를 산정",
+          "폐기물·하수 처리 공정의 메탄·N₂O 저감 | 공정 운전 조건과 미생물 관리로 처리 과정의 온실가스를 줄임",
+          "생분해성 소재·코팅 비료 평가 | 질소 용출과 온실가스 발생량을 함께 평가해 기후 친화적 소재를 선별",
+          "기후변화 적응형 물·자원 관리 | 가뭄·폭우 등 기후 변화에 견디는 물 재이용과 자원 관리 기술"
         ],
+        "content": "",
+        "images": [],
         "keywords": [
-          "HTL",
-          "Microalgae",
-          "Biocrude",
-          "Nutrient recycling",
-          "Biorefinery"
-        ]
-      },
-      {
-        "id": "anaerobic-digestion",
-        "titleEn": "Anaerobic Digestion",
-        "titleKo": "혐기성 소화 및 바이오가스",
-        "image": "assets/research/anaerobic-digestion.svg",
-        "summary": "유기성 폐기물을 혐기성 미생물로 분해하여 바이오가스(메탄)를 생산하고 자원화하는 기술",
-        "description": [
-          "음식물류 폐기물, 하수슬러지, 가축분뇨 등 유기성 폐자원을 혐기성 소화조에서 분해하여 메탄이 풍부한 바이오가스를 생산합니다.",
-          "전처리 기술, 병합소화(co-digestion), 미생물 군집 분석, 소화액 처리 및 바이오가스 고질화를 통해 공정 안정성과 에너지 회수율을 높이는 연구를 수행합니다."
-        ],
-        "keywords": [
-          "Biogas",
-          "Co-digestion",
+          "Greenhouse gas",
           "Methane",
-          "Organic waste",
-          "Digestate"
+          "N₂O",
+          "Climate adaptation",
+          "Emission factor"
+        ]
+      },
+      {
+        "id": "carbon-neutral",
+        "titleKo": "탄소중립 & 에너지",
+        "titleEn": "Carbon Neutral Energy",
+        "image": "assets/themes/carbon-neutral.svg",
+        "summary": "CO₂와 폐자원을 바이오연료·에너지로 바꿔 탄소 배출 '0'에 도전합니다.",
+        "description": [
+          "탄소중립은 배출하는 탄소만큼 다시 흡수하거나 자원으로 되돌려 순배출을 0으로 만드는 것입니다. C&C 연구실은 버려지는 탄소를 연료와 에너지로 바꾸는 생물·열화학 공정을 연구합니다.",
+          "산업 배가스의 CO₂와 그린 수소(H₂)를 아세토젠 미생물에 먹여 에탄올을 만드는 가스 발효, 물기가 많은 미세조류를 말리지 않고 바로 바이오크루드 오일로 바꾸는 수열액화(HTL), 음식물 쓰레기·하수슬러지·가축분뇨를 분해해 메탄 가스를 얻는 혐기성 소화가 대표적인 기술입니다.",
+          "생물반응기 설계, 운전 조건 최적화, 영양염 재순환처럼 공정을 실제로 돌아가게 만드는 세부 기술을 함께 개발합니다."
+        ],
+        "topics": [
+          "CO₂·H₂ 가스 발효 | 아세토젠 미생물이 Wood-Ljungdahl 경로로 CO₂와 H₂를 아세트산·에탄올로 전환",
+          "미세조류 수열액화(HTL) | 250-350 °C 아임계수에서 미세조류를 바이오크루드로 전환하고 수상의 영양염을 재순환",
+          "혐기성 소화·바이오가스 | 유기성 폐자원의 병합소화, 전처리, 바이오가스 고질화로 에너지 회수율 향상",
+          "수소·바이오연료 통합 공정 | 발효·소화·열화학 공정을 연결한 순환형 바이오리파이너리"
+        ],
+        "content": "",
+        "images": [],
+        "keywords": [
+          "Gas fermentation",
+          "Acetogen",
+          "HTL",
+          "Biocrude",
+          "Anaerobic digestion",
+          "Biogas",
+          "Net zero"
         ]
       },
       {
         "id": "esg",
-        "titleEn": "ESG Management",
-        "titleKo": "ESG 경영 및 환경성 평가",
-        "image": "assets/research/esg.svg",
-        "summary": "전과정평가(LCA)와 탄소배출 산정을 기반으로 기업의 ESG 전략과 순환경제 모델을 연구",
+        "titleKo": "기업 맞춤 ESG",
+        "titleEn": "ESG for Industry",
+        "image": "assets/themes/esg.svg",
+        "summary": "기업이 실제로 필요로 하는 ESG 전략과 탄소배출 평가(LCA)를 수행합니다.",
         "description": [
-          "기업 활동의 환경(E)·사회(S)·지배구조(G) 성과를 정량적으로 평가하고, 탄소중립 로드맵과 자원순환 전략을 수립하는 연구를 수행합니다.",
-          "연구실에서 개발하는 바이오 공정에 대해서도 전과정평가(LCA)와 기술경제성분석(TEA)을 수행하여 환경성과 경제성을 함께 검토합니다."
+          "ESG는 기업을 환경(Environment)·사회(Social)·지배구조(Governance) 관점에서 평가하는 기준입니다. 이제 기업은 제품을 만들 때 탄소를 얼마나 배출했는지, 폐기물을 어떻게 줄였는지 숫자로 보여 주어야 합니다.",
+          "C&C 연구실은 전과정평가(LCA)로 원료 채취부터 폐기까지 제품의 환경 영향을 계산하고, Scope 1·2·3 탄소배출량을 산정하며, 기업의 상황에 맞는 탄소중립 로드맵과 자원순환 전략을 세웁니다. 연구실에서 개발하는 바이오 공정도 LCA와 기술경제성분석(TEA)으로 환경성과 경제성을 함께 검토합니다."
         ],
+        "topics": [
+          "전과정평가(LCA) | 제품·공정의 원료부터 폐기까지 환경 영향을 정량화",
+          "탄소배출량 산정 | Scope 1·2·3 배출량 계산과 감축 목표 설정",
+          "자원순환·탄소중립 전략 | 기업 수요에 맞춘 폐기물 저감, 재활용, 탄소중립 로드맵",
+          "기술경제성분석(TEA) | 새 환경 기술이 돈이 되는지 경제성을 평가"
+        ],
+        "content": "",
+        "images": [],
         "keywords": [
           "ESG",
           "LCA",
-          "Carbon neutrality",
+          "Carbon footprint",
+          "Scope 1·2·3",
           "Circular economy",
           "TEA"
+        ]
+      },
+      {
+        "id": "ai",
+        "titleKo": "AI 공정 최적화",
+        "titleEn": "AI for Energy Process",
+        "image": "assets/themes/ai.svg",
+        "summary": "인공지능으로 에너지·환경 공정 데이터를 분석해 최적의 운전 조건을 찾습니다.",
+        "description": [
+          "발효조, 소화조, 수처리 시설 같은 환경·에너지 공정은 온도, pH, 투입량 등 수많은 변수가 얽혀 있어 사람이 감으로 운전하기 어렵습니다. C&C 연구실은 공정에서 쌓이는 데이터를 인공지능과 통계 모델로 분석해 가장 좋은 운전 조건을 찾습니다.",
+          "반응표면법(RSM)과 Box-Behnken 설계로 적은 실험으로 최적 조건을 찾고, 머신러닝으로 바이오가스 생산량이나 처리 효율을 예측하며, 센서 데이터를 바탕으로 공정을 실시간으로 제어하는 연구로 확장하고 있습니다."
+        ],
+        "topics": [
+          "실험 설계·최적화(RSM) | 반응표면법·Box-Behnken 설계로 전처리와 운전 조건을 최적화",
+          "머신러닝 예측 모델 | 바이오가스 생산량, 처리 효율, 에너지 소비를 예측",
+          "공정 데이터 분석·실시간 제어 | 센서 데이터를 모아 이상을 감지하고 운전을 자동 조정",
+          "디지털 트윈 | 공정을 컴퓨터 안에 그대로 재현해 가상으로 실험"
+        ],
+        "content": "",
+        "images": [],
+        "keywords": [
+          "Machine learning",
+          "RSM",
+          "Process optimization",
+          "Digital twin",
+          "Smart plant"
         ]
       }
     ]
@@ -9020,7 +9028,7 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-17T00:30:00.000Z",
+  "updatedAt": "2026-12-17T06:30:00.000Z",
   "activities": [
     {
       "date": "2026-12-16",

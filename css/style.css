@@ -141,14 +141,35 @@ button { font-family: inherit; cursor: pointer; }
 .search-results .empty { color: var(--muted); padding: 20px 0; }
 
 /* ---------------------------------------------------------------------
-   메인 첫 화면: 글자 모양 구멍이 커지며 연구 테마 4개가 드러나는 구간
+   메인 상단: 연구실 소개 (움직이는 배경 그림은 js/hero.js)
+   --------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  height: 540px;
+  background: #061a11;
+  color: #fff;
+  overflow: hidden;
+}
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero-content {
+  position: relative; z-index: 2;
+  max-width: var(--container); margin: 0 auto; padding: 0 30px;
+  height: 100%;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.hero-small { font-size: 34px; font-weight: 300; letter-spacing: -0.01em; text-shadow: 0 2px 12px rgba(0,0,0,.4); }
+.hero-title { font-size: 46px; font-weight: 700; line-height: 1.15; margin-bottom: 26px; text-shadow: 0 2px 16px rgba(0,0,0,.4); }
+.hero-text { max-width: 620px; font-size: 16px; line-height: 1.7; color: #e6efe9; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+
+/* ---------------------------------------------------------------------
+   메인 Research Areas: 글자 모양 구멍이 커지며 연구 테마 4개가 드러나는 구간
    .reveal 이 긴 트랙(화면 높이 + 150vh), .reveal-stage 가 화면에 붙어 있음.
    --------------------------------------------------------------------- */
 .reveal { position: relative; height: calc(100vh + 150vh); height: calc(100svh + 150svh); background: #06150e; }
-.reveal-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #06150e; }
-/* 한 번 다 본 뒤: 고정 없이, 머리띠와 함께 한 화면에 들어오는 높이 */
-.reveal.done { height: calc(100vh - var(--header-h)); height: calc(100svh - var(--header-h)); min-height: 560px; }
-.reveal.done .reveal-stage { position: relative; height: 100%; }
+.reveal-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: radial-gradient(ellipse at 50% 50%, #113f2a 0%, #06150e 70%); }
+/* 한 번 다 본 뒤: 고정 없이 화면 한 장 높이의 보통 구간 (높이가 같아서 바뀌는 순간 화면이 튀지 않음) */
+.reveal.done { height: auto; }
+.reveal.done .reveal-stage { position: relative; }
 .reveal.done .rv-cover { display: none; }
 /* 뒤에 깔린 연구 테마 4개: 왼쪽 위·아래, 오른쪽 위·아래, 한가운데 로고 원 */
 .themes-wrap { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 3.5vh 3vw 4vh; transform-origin: 50% 50%; will-change: transform; }
@@ -158,7 +179,17 @@ button { font-family: inherit; cursor: pointer; }
 .themes-more { color: rgba(255,255,255,.8); font-size: 13px; font-weight: 700; }
 .themes-more:hover { color: #fff; }
 .themes { position: relative; flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; }
-.theme { position: relative; display: block; border-radius: 12px; overflow: hidden; background: #0f2a1c; color: #fff; isolation: isolate; box-shadow: 0 12px 30px rgba(0,0,0,.35); }
+.theme { position: relative; display: block; border-radius: 12px; overflow: hidden; background: #0f2a1c; color: #fff; isolation: isolate; box-shadow: 0 12px 30px rgba(0,0,0,.35);
+  transition: transform .9s cubic-bezier(.22,.9,.3,1), opacity .5s ease; }
+/* 펼침 애니메이션: 네 박스가 한가운데 로고 원 자리(각 박스의 안쪽 모서리)에서 제자리로 커져 나옴 */
+.theme:nth-of-type(1) { transform-origin: calc(100% + 7px) calc(100% + 7px); }
+.theme:nth-of-type(2) { transform-origin: -7px calc(100% + 7px); }
+.theme:nth-of-type(3) { transform-origin: calc(100% + 7px) -7px; }
+.theme:nth-of-type(4) { transform-origin: -7px -7px; }
+.themes-wrap:not(.in) .theme { transform: scale(.06); opacity: 0; }
+.themes-wrap.in .theme:nth-of-type(2) { transition-delay: .07s; }
+.themes-wrap.in .theme:nth-of-type(3) { transition-delay: .14s; }
+.themes-wrap.in .theme:nth-of-type(4) { transition-delay: .21s; }
 .theme img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .7s ease; }
 .theme:hover img { transform: scale(1.05); }
 .theme::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.78) 0%, rgba(0,0,0,.35) 42%, rgba(0,0,0,0) 70%); }
@@ -170,7 +201,9 @@ button { font-family: inherit; cursor: pointer; }
 .themes-logo { position: absolute; left: 50%; top: 50%; width: 200px; height: 200px; transform: translate(-50%, -50%); z-index: 3; border-radius: 50%;
   background: rgba(255,255,255,.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 24px 70px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.7), inset 0 -20px 40px rgba(31,122,58,.08);
-  display: flex; align-items: center; justify-content: center; pointer-events: none; }
+  display: flex; align-items: center; justify-content: center; pointer-events: none;
+  transition: transform .8s cubic-bezier(.22,.9,.3,1), opacity .5s ease; }
+.themes-wrap:not(.in) .themes-logo { transform: translate(-50%, -50%) scale(.55); opacity: 0; }
 .themes-logo img { width: 68%; height: auto; display: block; }
 .themes-logo::before { content: ""; position: absolute; inset: -14px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); }
 .themes-logo::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; padding: 2px; box-sizing: border-box;
@@ -405,6 +438,32 @@ a.pub-title:hover { color: var(--green-700); }
    연구 상세
    --------------------------------------------------------------------- */
 .research-intro { font-size: 15px; max-width: 1000px; margin-bottom: 40px; }
+/* Research 목록: 연구 분야 카드 (가로형 그림) */
+.ra-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.ra-card { display: block; background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; transition: transform .2s, box-shadow .2s; }
+.ra-card:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(0,0,0,.1); }
+.ra-card .thumb { aspect-ratio: 16/8; background: #0f2a1c; overflow: hidden; }
+.ra-card .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
+.ra-card:hover .thumb img { transform: scale(1.04); }
+.ra-card .body { padding: 20px 24px 22px; }
+.ra-card .en { display: block; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--green-500); font-weight: 700; margin-bottom: 4px; }
+.ra-card h3 { font-size: 22px; color: var(--green-900); margin: 0 0 8px; }
+.ra-card p { margin: 0 0 12px; font-size: 14px; color: #555; line-height: 1.65; }
+.ra-card .go { font-size: 13px; font-weight: 700; color: var(--green-700); }
+/* Research 상세 페이지 */
+.rd { max-width: 960px; margin: 0 auto; }
+.rd-hero { border-radius: 12px; overflow: hidden; aspect-ratio: 16/7; background: #0f2a1c; margin-bottom: 26px; }
+.rd-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rd-title .en { display: block; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--green-500); font-weight: 700; margin-bottom: 4px; }
+.rd-title h2 { font-size: 32px; color: var(--green-900); margin: 0 0 10px; line-height: 1.25; }
+.rd-summary { font-size: 16px; color: #444; margin: 0; line-height: 1.7; }
+.rd-sec { margin-top: 40px; }
+.rd-sec h3 { font-size: 18px; margin: 0 0 14px; padding-left: 12px; border-left: 3px solid var(--green-700); color: #222; }
+.rd-sec p { font-size: 15px; line-height: 1.9; color: #333; margin: 0 0 14px; }
+.rd-topics { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.rd-topic { background: var(--bg-soft); border: 1px solid var(--line); border-left: 3px solid var(--green-500); border-radius: 6px; padding: 14px 18px; }
+.rd-topic b { display: block; font-size: 15px; color: var(--green-900); margin-bottom: 4px; }
+.rd-topic p { font-size: 13.5px; color: #555; margin: 0; line-height: 1.6; }
 .area-detail {
   display: grid; grid-template-columns: 380px 1fr; gap: 40px;
   padding: 40px 0; border-top: 1px solid var(--line);
@@ -563,8 +622,13 @@ a.pub-title:hover { color: var(--green-700); }
   .top-nav > ul > li > a { height: auto; line-height: 1.4; padding: 14px 24px; font-size: 16px; border-bottom: 1px solid var(--header-line); }
   .top-nav .sub { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; border: 0; background: #f7f9f8; padding: 4px 0 8px; }
   .top-nav .sub a { padding: 8px 40px; }
+  .hero { height: 480px; }
+  .hero-small { font-size: 26px; }
+  .hero-title { font-size: 34px; }
   .themes { gap: 10px; }
   .themes-logo { width: 120px; height: 120px; }
+  .ra-grid, .rd-topics { grid-template-columns: 1fr; }
+  .rd-title h2 { font-size: 26px; }
   .theme .tb { padding: 14px 14px 16px; width: 80%; }
   .theme:nth-of-type(-n+2) .tb { padding: 14px 14px 12px; }
   .theme h2 { font-size: 20px; margin-bottom: 6px; }
@@ -584,7 +648,7 @@ a.pub-title:hover { color: var(--green-700); }
   .filter-bar input { width: 100%; }
 }
 @media (max-width: 520px) {
-  .container, .hdr-inner { padding-left: 18px; padding-right: 18px; }
+  .container, .hdr-inner, .hero-content { padding-left: 18px; padding-right: 18px; }
   .area-grid, .post-grid, .post-gallery { grid-template-columns: 1fr; }
   .post-nav { grid-template-columns: 1fr; text-align: center; }
   .post-nav .pn.next { text-align: center; }
