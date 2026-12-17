@@ -413,31 +413,20 @@
     initPoster(main);
   };
 
-  /* 세부 연구 주제 카드의 영상: 카드가 화면에 들어오면 소리 없이 자동 재생, 끝나면 마지막 장면 위에 '다시 보기' */
+  /* 세부 연구 주제 카드의 영상: 재생 버튼을 누르면 소리와 함께 재생. 영상을 누르면 일시정지, 끝나면 '다시 보기' */
   function initAreaVideo(main) {
     Array.from(main.querySelectorAll(".rd-topic-media video")).forEach((v) => {
-      const box = v.parentElement, snd = $(".rd-sound", box), replay = $(".rd-replay", box);
-      let played = false;
-      v.muted = true;
-      const start = () => { box.classList.remove("ended"); const p = v.play(); if (p && p.catch) p.catch(() => {}); };
-      v.addEventListener("ended", () => { box.classList.add("ended"); });
+      const box = v.parentElement, btn = $(".rd-replay", box), label = $("em", btn);
+      const showBtn = (text) => { label.textContent = text; box.classList.add("paused"); };
+      const play = () => { if (v.ended) v.currentTime = 0; box.classList.remove("paused"); const p = v.play(); if (p && p.catch) p.catch(() => showBtn("재생")); };
+      btn.addEventListener("click", play);
+      v.addEventListener("click", () => { if (v.paused) play(); else v.pause(); });
+      v.addEventListener("pause", () => { if (!v.ended) showBtn(v.currentTime > 0 ? "이어 보기" : "재생"); });
+      v.addEventListener("ended", () => showBtn("다시 보기"));
       v.addEventListener("error", () => { box.classList.add("broken"); });
-      replay.addEventListener("click", () => { v.currentTime = 0; start(); });
-      // 소리가 들어 있는 영상일 때만 '소리 켜기' 버튼을 보여줌
-      const probe = () => {
-        if (v.currentTime < 0.5) return;
-        v.removeEventListener("timeupdate", probe);
-        if (v.webkitAudioDecodedByteCount > 0 || v.mozHasAudio || (v.audioTracks && v.audioTracks.length)) snd.hidden = false;
-      };
-      v.addEventListener("timeupdate", probe);
-      snd.addEventListener("click", () => { v.muted = !v.muted; snd.textContent = v.muted ? "소리 켜기" : "소리 끄기"; });
-      if (!("IntersectionObserver" in window)) { start(); return; }
-      const io = new IntersectionObserver((es) => es.forEach((en) => {
-        if (en.isIntersecting && !played) { played = true; start(); }        // 처음 보일 때 한 번 자동 재생
-        else if (!en.isIntersecting && !v.paused && !v.ended) v.pause();    // 화면 밖으로 나가면 멈춤
-        else if (en.isIntersecting && played && v.paused && !v.ended && v.currentTime > 0) start();  // 다시 들어오면 이어서
-      }), { threshold: 0.45 });
-      io.observe(box);
+      // 첫 화면이 검은 영상은 1초 지점을 미리 보여줌 (아직 재생 전일 때만)
+      v.addEventListener("loadedmetadata", () => { if (v.paused && v.currentTime === 0 && v.duration > 2) { try { v.currentTime = 1; } catch (_) {} } }, { once: true });
+      showBtn("재생");
     });
   }
 
@@ -709,7 +698,7 @@
         return `<div class="rd-topic rd-topic-media">
           <div class="rd-topic-text"><b>${rich(t.h)}</b>${t.d ? `<p>${rich(t.d)}</p>` : ""}</div>
           <div class="rd-topic-visual">${isVideo
-            ? `<video src="${esc(t.media)}" muted playsinline preload="metadata"></video><button type="button" class="rd-replay" aria-label="다시 재생"><span>▶</span>다시 보기</button><button type="button" class="rd-sound" hidden>소리 켜기</button>`
+            ? `<video src="${esc(t.media)}" playsinline preload="metadata"></video><button type="button" class="rd-replay" aria-label="영상 재생"><span>▶</span><em>재생</em></button>`
             : `<img src="${esc(t.media)}" alt="">`}</div>
         </div>`;
       };

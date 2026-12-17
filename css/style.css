@@ -514,15 +514,15 @@ a.pub-title:hover { color: var(--green-700); }
 .rd-topic-media .rd-topic-text b { font-size: 17px; }
 .rd-topic-visual { position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #0f2a1c; box-shadow: 0 10px 30px rgba(15,61,34,.18); }
 .rd-topic-visual video, .rd-topic-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.rd-topic-visual video { cursor: pointer; }
 .rd-topic-visual.broken { display: none; }
-.rd-replay { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
-  border: 0; background: rgba(6,26,17,.45); color: #fff; font: 700 14px/1 var(--font); cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .5s; }
-.rd-replay span { width: 56px; height: 56px; border-radius: 50%; background: rgba(255,255,255,.92); color: var(--green-700); display: flex; align-items: center; justify-content: center; font-size: 20px; padding-left: 4px; box-shadow: 0 8px 24px rgba(0,0,0,.35); transition: transform .2s; }
+/* 재생 버튼: 멈춰 있을 때(처음·일시정지·끝) 영상 위에 보임 */
+.rd-replay { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  border: 0; background: rgba(6,26,17,.38); color: #fff; font: 700 14px/1 var(--font); cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .35s; }
+.rd-replay span { width: 64px; height: 64px; border-radius: 50%; background: rgba(255,255,255,.94); color: var(--green-700); display: flex; align-items: center; justify-content: center; font-size: 22px; padding-left: 5px; box-shadow: 0 8px 24px rgba(0,0,0,.35); transition: transform .2s; }
+.rd-replay em { font-style: normal; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
 .rd-replay:hover span { transform: scale(1.08); }
-.rd-topic-visual.ended .rd-replay { opacity: 1; pointer-events: auto; }
-.rd-sound { position: absolute; right: 12px; bottom: 12px; z-index: 3; border: 1px solid rgba(255,255,255,.55); background: rgba(0,0,0,.45); color: #fff;
-  font: 700 12px/1 var(--font); padding: 8px 12px; border-radius: 999px; cursor: pointer; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: background .2s; }
-.rd-sound:hover { background: rgba(0,0,0,.65); }
+.rd-topic-visual.paused .rd-replay { opacity: 1; pointer-events: auto; }
 .area-detail {
   display: grid; grid-template-columns: 380px 1fr; gap: 40px;
   padding: 40px 0; border-top: 1px solid var(--line);
