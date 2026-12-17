@@ -148,7 +148,7 @@
       desc: "메인 첫 화면 'Research Areas'의 박스 4개(위에서 4개)와 Research 페이지의 카드·상세 페이지가 이 목록을 함께 씁니다. 카드나 박스를 누르면 상세 페이지(research.html?area=ID)가 열립니다.",
       blank: { id: "", titleKo: "", titleEn: "", image: "", summary: "", description: [], topics: [], content: "", images: [], keywords: [] }, fields: [
       { k: "id", l: "고유 ID (영문, 띄어쓰기 없이)", hint: "링크 주소에 쓰임. 예: climate" },
-      { k: "titleKo", l: "분야 이름 (국문, 크게)", half: true }, { k: "titleEn", l: "영문 이름 (작게, 위에)", half: true },
+      { k: "titleKo", l: "분야 이름 (국문)", half: true }, { k: "titleEn", l: "영문 이름 (검색용, 화면에는 안 보임)", half: true },
       { k: "image", l: "대표 그림 (가로로 긴 그림 권장, 메인 박스·카드·상세 상단에 쓰임)", t: "image" },
       { k: "summary", l: "한 줄 소개 (메인 박스·카드에 표시)", t: "textarea" },
       { k: "description", l: "연구 개요 (상세 페이지, 문단마다 줄바꿈)", t: "lines", cls: "tall" },

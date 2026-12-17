@@ -370,7 +370,6 @@
               <a class="theme" href="${esc(t.href || "research.html")}">
                 ${t.image ? `<img src="${esc(t.image)}" alt="">` : ""}
                 <div class="tb">
-                  <span class="en">${esc(t.titleEn || "")}</span>
                   <h2>${esc(t.title || "")}</h2>
                   <p>${esc(t.desc || "")}</p>
                   <span class="go">자세히 보기 &rarr;</span>
@@ -652,7 +651,6 @@
             <header class="rd-head">
               ${a.image ? `<div class="rd-hero"><img src="${esc(a.image)}" alt=""></div>` : ""}
               <div class="rd-title">
-                <span class="en">${esc(a.titleEn || "")}</span>
                 <h2>${esc(a.titleKo || "")}</h2>
                 ${a.summary ? `<p class="rd-summary">${esc(a.summary)}</p>` : ""}
               </div>
@@ -679,7 +677,6 @@
           ${areas.map((a) => `<a class="ra-card" href="${areaUrl(a)}">
             <div class="thumb">${a.image ? `<img src="${esc(a.image)}" alt="">` : ""}</div>
             <div class="body">
-              <span class="en">${esc(a.titleEn || "")}</span>
               <h3>${esc(a.titleKo || "")}</h3>
               ${a.summary ? `<p>${esc(a.summary)}</p>` : ""}
               <span class="go">자세히 보기 &rarr;</span>
