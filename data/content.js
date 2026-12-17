@@ -8963,31 +8963,80 @@ window.SITE_DATA = {
   "projects": [
     {
       "status": "current",
-      "title": "CO₂·H₂ 가스 발효를 통한 바이오 에탄올 생산 기술 개발",
-      "members": "홍길동, 김연구, 이환경",
-      "funder": "한국연구재단",
-      "period": "2025.03 ~ 2028.02"
+      "title": "에너지 고효율 기반 경기-인천 지역특화 산업단지 중심의 에너지기술 공유대학 인력양성",
+      "members": "",
+      "funder": "한국에너지기술평가원",
+      "period": "2026 ~ 2031"
     },
     {
       "status": "current",
-      "title": "수열액화 공정을 이용한 미세조류 바이오크루드 생산 및 수상 재순환 기술",
-      "members": "홍길동, 이환경, 박순환",
-      "funder": "산업통상자원부",
-      "period": "2024.06 ~ 2027.05"
+      "title": "현장적용형 가축분뇨 고체연료 생산시설 환경오염 방지시설 고도화 기술개발",
+      "members": "",
+      "funder": "한국환경산업기술원",
+      "period": "2026 ~ 2029"
     },
     {
       "status": "current",
-      "title": "유기성 폐자원 병합 혐기성 소화 공정 최적화",
-      "members": "홍길동, 박순환",
-      "funder": "환경부",
-      "period": "2025.01 ~ 2026.12"
+      "title": "배출온실가스 생물전환 공정 기술 개발",
+      "members": "",
+      "funder": "한국환경산업기술원",
+      "period": "2026 ~ 2030"
+    },
+    {
+      "status": "current",
+      "title": "환경분야 특성화대학원육성사업",
+      "members": "",
+      "funder": "수도권매립지관리공사",
+      "period": "2026 ~ 2030"
+    },
+    {
+      "status": "current",
+      "title": "수요맞춤형 물관리 시설 수요자원화 기술개발 및 실증",
+      "members": "",
+      "funder": "",
+      "period": "2025 ~ 2028"
+    },
+    {
+      "status": "current",
+      "title": "미세조류를 이용한 탄소저감형 바이오항공유 업그레이드용 바이오오일 생산 통합시스템 개발",
+      "members": "",
+      "funder": "한국에너지기술평가원",
+      "period": "2023 ~ 2027"
+    },
+    {
+      "status": "current",
+      "title": "환경부하 저감형 생분해성 수지 코팅비료 개발",
+      "members": "",
+      "funder": "농촌진흥청",
+      "period": "2022 ~ 2026"
+    },
+    {
+      "status": "current",
+      "title": "수확후 잔재물 활용 부숙유기질비료 제조 및 품질관리 기술 개발",
+      "members": "",
+      "funder": "농촌진흥청",
+      "period": "2022 ~ 2026"
     },
     {
       "status": "previous",
-      "title": "중소기업 ESG 경영 진단 및 탄소배출 산정 모델 개발",
-      "members": "홍길동, 최바이오",
-      "funder": "OO지자체",
-      "period": "2023.03 ~ 2024.12"
+      "title": "환경에너지대학원 인재양성 프로그램 5단계",
+      "members": "",
+      "funder": "수도권매립지관리공사",
+      "period": "2023"
+    },
+    {
+      "status": "previous",
+      "title": "인공지능(Deep Belief Network) 기반의 바이오가스 통합운영관리 플랫폼개발",
+      "members": "",
+      "funder": "한국에너지기술평가원",
+      "period": "2019 ~ 2022"
+    },
+    {
+      "status": "previous",
+      "title": "하수처리장에서 수소생산 및 바이오가스 활용을 위한 IoT 기반 인공지능(AI)플랫폼 개발",
+      "members": "",
+      "funder": "한국에너지기술평가원",
+      "period": "2018 ~ 2021"
     }
   ],
   "notices": [],
@@ -9016,7 +9065,7 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-17T14:50:00.000Z",
+  "updatedAt": "2026-12-17T15:40:00.000Z",
   "activities": [
     {
       "date": "2026-12-16",

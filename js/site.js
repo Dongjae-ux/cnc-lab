@@ -838,7 +838,7 @@
       const r = all.filter((p) => !k || [p.title, p.members, p.funder, p.period].join(" ").toLowerCase().includes(k));
       list.innerHTML = r.length ? r.map((p) => `<li class="project-item">
           <div class="pt">${esc(p.title)}<span class="badge ${p.status === "previous" ? "prev" : ""}">${p.status === "previous" ? "완료" : "진행중"}</span></div>
-          <div class="pm">${esc(p.members)}<br>${esc(p.funder)}<br>${esc(p.period)}</div>
+          <div class="pm">${[p.members, p.funder, p.period].filter(Boolean).map(esc).join("<br>")}</div>
         </li>`).join("") : `<li class="project-item" style="color:#888">등록된 프로젝트가 없습니다.</li>`;
     };
     form.addEventListener("submit", (e) => { e.preventDefault(); apply(); });
