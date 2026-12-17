@@ -413,6 +413,34 @@
     initPoster(main);
   };
 
+  /* 세부 연구 주제 카드의 영상: 카드가 화면에 들어오면 소리 없이 자동 재생, 끝나면 마지막 장면 위에 '다시 보기' */
+  function initAreaVideo(main) {
+    Array.from(main.querySelectorAll(".rd-topic-media video")).forEach((v) => {
+      const box = v.parentElement, snd = $(".rd-sound", box), replay = $(".rd-replay", box);
+      let played = false;
+      v.muted = true;
+      const start = () => { box.classList.remove("ended"); const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+      v.addEventListener("ended", () => { box.classList.add("ended"); });
+      v.addEventListener("error", () => { box.classList.add("broken"); });
+      replay.addEventListener("click", () => { v.currentTime = 0; start(); });
+      // 소리가 들어 있는 영상일 때만 '소리 켜기' 버튼을 보여줌
+      const probe = () => {
+        if (v.currentTime < 0.5) return;
+        v.removeEventListener("timeupdate", probe);
+        if (v.webkitAudioDecodedByteCount > 0 || v.mozHasAudio || (v.audioTracks && v.audioTracks.length)) snd.hidden = false;
+      };
+      v.addEventListener("timeupdate", probe);
+      snd.addEventListener("click", () => { v.muted = !v.muted; snd.textContent = v.muted ? "소리 켜기" : "소리 끄기"; });
+      if (!("IntersectionObserver" in window)) { start(); return; }
+      const io = new IntersectionObserver((es) => es.forEach((en) => {
+        if (en.isIntersecting && !played) { played = true; start(); }        // 처음 보일 때 한 번 자동 재생
+        else if (!en.isIntersecting && !v.paused && !v.ended) v.pause();    // 화면 밖으로 나가면 멈춤
+        else if (en.isIntersecting && played && v.paused && !v.ended && v.currentTime > 0) start();  // 다시 들어오면 이어서
+      }), { threshold: 0.45 });
+      io.observe(box);
+    });
+  }
+
   /* 로고 원을 클릭(또는 Enter/스페이스)하면 포스터가 열리고, X·어두운 바깥·Esc 로 닫힘 */
   function initPoster(main) {
     const logo = $(".themes-logo", main), pop = $("#poster-pop", main);
@@ -669,8 +697,22 @@
     if (idx >= 0) {
       /* ---- 연구 분야 하나의 상세 페이지 ---- */
       const a = areas[idx], prev = areas[idx - 1], next = areas[idx + 1];
-      // 세부 연구 주제: "주제 | 설명" 또는 "주제: 설명" 한 줄씩 (빈 줄은 카드로 만들지 않음)
-      const topics = (a.topics || []).filter((t) => String(t || "").trim()).map((t) => { const m = String(t).match(/^(.+?)\s*(?:\||:\s)\s*(.+)$/); return m ? { h: m[1], d: m[2] } : { h: t, d: "" }; });
+      // 세부 연구 주제: "주제 | 설명 | 영상이나 사진 경로(선택)" 또는 "주제: 설명" 한 줄씩 (빈 줄은 카드로 만들지 않음)
+      const topics = (a.topics || []).filter((t) => String(t || "").trim()).map((t) => {
+        t = String(t);
+        if (t.includes("|")) { const p = t.split("|").map((x) => x.trim()); return { h: p[0], d: p[1] || "", media: p[2] || "" }; }
+        const m = t.match(/^(.+?):\s+(.+)$/); return m ? { h: m[1], d: m[2], media: "" } : { h: t, d: "", media: "" };
+      });
+      const topicCard = (t) => {
+        if (!t.media) return `<div class="rd-topic"><b>${rich(t.h)}</b>${t.d ? `<p>${rich(t.d)}</p>` : ""}</div>`;
+        const isVideo = /\.(mp4|webm|mov|m4v)(\?|$)/i.test(t.media);
+        return `<div class="rd-topic rd-topic-media">
+          <div class="rd-topic-text"><b>${rich(t.h)}</b>${t.d ? `<p>${rich(t.d)}</p>` : ""}</div>
+          <div class="rd-topic-visual">${isVideo
+            ? `<video src="${esc(t.media)}" muted playsinline preload="metadata"></video><button type="button" class="rd-replay" aria-label="다시 재생"><span>▶</span>다시 보기</button><button type="button" class="rd-sound" hidden>소리 켜기</button>`
+            : `<img src="${esc(t.media)}" alt="">`}</div>
+        </div>`;
+      };
       main.innerHTML = banner("Research", ["RESEARCH", a.titleKo || a.titleEn]) + `
         <div class="page-body"><div class="container">
           <a class="back-link" href="research.html">&larr; Research 목록</a>
@@ -683,7 +725,7 @@
               </div>
             </header>
             ${(a.description || []).length ? `<section class="rd-sec"><h3>연구 개요</h3>${paras(a.description)}</section>` : ""}
-            ${topics.length ? `<section class="rd-sec"><h3>세부 연구 주제</h3><div class="rd-topics">${topics.map((t) => `<div class="rd-topic"><b>${rich(t.h)}</b>${t.d ? `<p>${rich(t.d)}</p>` : ""}</div>`).join("")}</div></section>` : ""}
+            ${topics.length ? `<section class="rd-sec"><h3>세부 연구 주제</h3><div class="rd-topics">${topics.map(topicCard).join("")}</div></section>` : ""}
             ${a.content || (a.images || []).length ? `<section class="rd-sec post-body">${a.content ? "<h3>상세 내용</h3>" : "<h3>사진</h3>"}${postBody({ content: a.content || "", images: a.images || [] })}</section>` : ""}
             ${a.keywords && a.keywords.length ? `<section class="rd-sec"><h3>Keywords</h3><div class="keywords">${a.keywords.map((k) => `<span>${esc(k)}</span>`).join("")}</div></section>` : ""}
             <nav class="post-nav">
@@ -694,6 +736,7 @@
           </article>
         </div></div>`;
       window.scrollTo(0, 0);
+      initAreaVideo(main);
       return;
     }
     /* ---- 목록: 소개글 + 연구 분야 카드 (메인 첫 화면의 박스와 같은 내용) ---- */
