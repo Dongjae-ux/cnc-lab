@@ -417,20 +417,44 @@
     const hint = $(".rv-hint", root), themes = $(".themes-wrap", root);
     // 확대 효과는 페이지를 연 뒤 한 번만(새로고침하면 다시 나옴). 끝까지 본 뒤에는 덮개 없이
     // 화면 한 장 높이의 보통 구간으로 바뀌어, 위로 올려도 글씨가 다시 나오지 않음
-    let done = false;
+    let done = false, collapsed = false, idleTimer = 0, touching = false;
+    // 끝까지 본 순간에는 보이는 것만 고정하고(덮개 제거, 박스 펼침) 트랙 높이는 건드리지 않음.
+    // 트랙이 딱 끝나는 지점이라 그대로 스크롤하면 구간이 자연스럽게 위로 밀려 올라감.
     const finish = () => {
       if (done) return;
       done = true;
-      // 긴 트랙을 화면 한 장 높이로 줄이면서, 줄어든 만큼 스크롤 위치를 같은 프레임에 옮겨 화면이 그대로 보이게 함
-      // (구간 높이는 그대로 100vh 라서 보이는 것은 아무것도 안 바뀜 → 끊김 없음)
-      const before = root.offsetTop + range();               // 덮개가 완전히 걷힌 스크롤 위치
-      const delta = window.scrollY - before;
-      root.classList.add("done");
       cover.classList.add("gone");
       themes.classList.add("in");
       themes.style.transform = "";
       window.removeEventListener("scroll", onScroll);
-      window.scrollTo(0, root.offsetTop + delta);
+      window.addEventListener("scroll", armCollapse, { passive: true });
+      window.addEventListener("scrollend", collapse, { passive: true });
+      window.addEventListener("touchstart", () => { touching = true; }, { passive: true });
+      window.addEventListener("touchend", () => { touching = false; armCollapse(); }, { passive: true });
+      window.addEventListener("touchcancel", () => { touching = false; armCollapse(); }, { passive: true });
+      armCollapse();
+    };
+    // 긴 트랙을 화면 한 장 높이로 줄이는 일은 스크롤이 완전히 멈춘 뒤에 함.
+    // (휠·터치의 부드러운 스크롤 애니메이션이 진행 중일 때 높이를 줄이고 위치를 옮기면,
+    //  브라우저가 예전 좌표로 계속 애니메이션해 화면이 아래로 훅 내려갔음)
+    const armCollapse = () => { clearTimeout(idleTimer); if (!collapsed) idleTimer = setTimeout(collapse, 260); };
+    const collapse = () => {
+      if (collapsed) return;
+      if (touching) return;                                  // 손가락이 닿아 있는 동안은 기다림
+      collapsed = true;
+      clearTimeout(idleTimer);
+      window.removeEventListener("scroll", armCollapse);
+      window.removeEventListener("scrollend", collapse);
+      // 구간이 화면에서 보이는 위치를 재고, 높이를 줄인 뒤 같은 위치가 되도록 스크롤을 옮김 (보이는 것은 그대로).
+      // 사이트 전체에 scroll-behavior: smooth 가 걸려 있어 반드시 instant 로 옮겨야 함
+      // (그냥 scrollTo 를 쓰면 1,000px 넘게 '부드럽게' 움직이는 애니메이션이 되어 화면이 훅 내려감)
+      const jump = (dy) => window.scrollBy({ top: dy, left: 0, behavior: "instant" });
+      const stageTop = stage.getBoundingClientRect().top;
+      root.classList.add("done");
+      const moved = stage.getBoundingClientRect().top - stageTop;
+      if (Math.abs(moved) > 0.5) jump(moved);
+      // 혹시 브라우저가 다음 프레임에 위치를 다시 틀면 한 번 더 바로잡음
+      requestAnimationFrame(() => { const d = stage.getBoundingClientRect().top - stageTop; if (Math.abs(d) > 40) jump(d); });
     };
     let ox = 0, oy = 0, fs = 100, W = 0, H = 0, lastP = -1;
     const layout = () => {

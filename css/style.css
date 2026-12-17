@@ -169,6 +169,8 @@ button { font-family: inherit; cursor: pointer; }
 .reveal-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: radial-gradient(ellipse at 50% 50%, #113f2a 0%, #06150e 70%); }
 /* 한 번 다 본 뒤: 고정 없이 화면 한 장 높이의 보통 구간 (높이가 같아서 바뀌는 순간 화면이 튀지 않음) */
 .reveal.done { height: auto; }
+/* 트랙 높이를 줄일 때 스크립트가 위치를 직접 맞추므로 브라우저의 자동 보정(scroll anchoring)은 끔 */
+html:has(.reveal) { overflow-anchor: none; }
 .reveal.done .reveal-stage { position: relative; }
 .reveal.done .rv-cover { display: none; }
 /* 뒤에 깔린 연구 테마 4개: 왼쪽 위·아래, 오른쪽 위·아래, 한가운데 로고 원 */
