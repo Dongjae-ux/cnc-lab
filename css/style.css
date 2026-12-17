@@ -208,10 +208,41 @@ html:has(.reveal) { overflow-anchor: none; }
 .themes-logo { position: absolute; left: 50%; top: 50%; width: 200px; height: 200px; transform: translate(-50%, -50%); z-index: 3; border-radius: 50%;
   background: rgba(255,255,255,.96); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 24px 60px rgba(15,61,34,.28), 0 0 0 1px rgba(15,61,34,.08), inset 0 -20px 40px rgba(31,122,58,.08);
-  display: flex; align-items: center; justify-content: center; pointer-events: none;
-  transition: transform .8s cubic-bezier(.22,.9,.3,1), opacity .5s ease; }
-.themes-wrap:not(.in) .themes-logo { transform: translate(-50%, -50%) scale(.55); opacity: 0; }
-.themes-logo img { width: 68%; height: auto; display: block; }
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+  user-select: none; -webkit-user-select: none; outline: none;
+  transition: transform .8s cubic-bezier(.22,.9,.3,1), opacity .5s ease, box-shadow .3s ease; }
+.themes-wrap:not(.in) .themes-logo { transform: translate(-50%, -50%) scale(.55); opacity: 0; pointer-events: none; }
+.themes-wrap.in .themes-logo:hover { transform: translate(-50%, -50%) scale(1.04); transition-duration: .25s;
+  box-shadow: 0 28px 70px rgba(15,61,34,.34), 0 0 0 1px rgba(15,61,34,.12), inset 0 -20px 40px rgba(31,122,58,.08); }
+.themes-logo:focus-visible { box-shadow: 0 24px 60px rgba(15,61,34,.28), 0 0 0 3px var(--green-500); }
+.themes-logo img { width: 68%; height: auto; display: block; pointer-events: none; }
+
+/* 로고를 누르면 열리는 포스터: 어두운 바탕 위로 종이가 위에서 아래로 펼쳐지며 살짝 흔들림. X·바깥 클릭·Esc 로 닫힘 */
+.poster-pop { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center;
+  pointer-events: none; opacity: 0; transition: opacity .22s ease; cursor: pointer;
+  background: radial-gradient(ellipse at 50% 45%, rgba(38,30,14,.78) 0%, rgba(12,10,5,.9) 75%); }
+.poster-pop.show { opacity: 1; pointer-events: auto; transition-duration: .3s; }
+.poster-pop .poster-frame { cursor: default; }
+.poster-close { position: fixed; top: 18px; right: 18px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35);
+  background: rgba(0,0,0,.35); color: #fff; font-size: 30px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  padding: 0 0 3px; transition: background .2s, transform .2s; }
+.poster-close:hover { background: rgba(255,255,255,.18); transform: rotate(90deg); }
+.poster-close:focus-visible { outline: 3px solid var(--green-500); outline-offset: 2px; }
+.poster-frame { position: relative; width: min(84vw, calc(78vh * .634), 440px); aspect-ratio: 403 / 636;
+  transform-origin: 50% 0; transform: scale(.94) translateY(10px); transition: transform .22s ease;
+  filter: drop-shadow(0 30px 60px rgba(0,0,0,.6)); }
+.poster-frame img { width: 100%; height: 100%; display: block; object-fit: cover; border: 7px solid #f5ecd6; box-sizing: border-box; }
+.poster-pin { position: absolute; left: 50%; top: -9px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; z-index: 2;
+  background: radial-gradient(circle at 35% 35%, #ff8a7a, #b8261a 70%); box-shadow: 0 3px 6px rgba(0,0,0,.45); }
+.poster-pop.show .poster-frame { transform: none; animation: poster-unroll .75s cubic-bezier(.2,.8,.25,1) both; }
+@keyframes poster-unroll {
+  0%   { clip-path: inset(0 0 100% 0); transform: perspective(1200px) rotateX(-32deg) translateY(-30px) scale(.96); }
+  55%  { clip-path: inset(0 0 0 0); }
+  72%  { transform: perspective(1200px) rotateX(7deg) translateY(0) scale(1.012); }
+  88%  { transform: perspective(1200px) rotateX(-2.5deg) scale(1); }
+  100% { clip-path: inset(0 0 0 0); transform: perspective(1200px) rotateX(0) translateY(0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) { .poster-pop.show .poster-frame { animation: none; } }
 .themes-logo::before { content: ""; position: absolute; inset: -14px; border-radius: 50%; border: 1px solid rgba(15,61,34,.22); }
 .themes-logo::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; padding: 2px; box-sizing: border-box;
   background: conic-gradient(from 0deg, transparent 0 68%, var(--green-500) 86%, #2fb3a3 100%);

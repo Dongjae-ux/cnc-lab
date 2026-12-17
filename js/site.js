@@ -365,7 +365,7 @@
           <div class="themes-wrap">
             <div class="themes-head"><span class="themes-label">Research Areas</span><a class="themes-more" href="research.html">전체 보기 &rarr;</a></div>
             <div class="themes">
-              <div class="themes-logo" aria-hidden="true"><img src="${esc(D.lab.logo)}" alt=""></div>
+              <div class="themes-logo" role="button" tabindex="0" aria-label="연구실 포스터 보기" aria-haspopup="dialog" title="눌러 보세요"><img src="${esc(D.lab.logo)}" alt="" draggable="false"></div>
               ${themes.map((t) => `
               <a class="theme" href="${esc(t.href || "research.html")}">
                 ${t.image ? `<img src="${esc(t.image)}" alt="">` : ""}
@@ -400,11 +400,32 @@
         <h2 class="section-title">${esc(H.noticeTitle)}</h2>
         <ul class="notice-list">${sortedNotices(D.notices.length ? D.notices : D.news).slice(0, H.noticeCount || 3).map(noticeItem).join("")}</ul>
         <a class="more-link" href="board.html?tab=${D.notices.length ? "notice" : "news"}">더보기 &rarr;</a>
-      </div></section>`;
+      </div></section>
+
+      <!-- Research Areas 로고를 누르면 열리는 포스터 (벽보처럼 위에서 펼쳐짐). X·바깥 클릭·Esc 로 닫힘 -->
+      <div class="poster-pop" id="poster-pop" role="dialog" aria-modal="true" aria-label="C&C Lab 포스터" aria-hidden="true">
+        <button type="button" class="poster-close" aria-label="닫기">&times;</button>
+        <div class="poster-frame"><span class="poster-pin"></span><img src="${esc(H.logoPoster || "assets/recruit-poster.jpg")}" alt="C&C Lab 모집 포스터" draggable="false"></div>
+      </div>`;
     bindNotices(main);
     if (window.initHero) window.initHero();
     initReveal($("#reveal", main));
+    initPoster(main);
   };
+
+  /* 로고 원을 클릭(또는 Enter/스페이스)하면 포스터가 열리고, X·어두운 바깥·Esc 로 닫힘 */
+  function initPoster(main) {
+    const logo = $(".themes-logo", main), pop = $("#poster-pop", main);
+    if (!logo || !pop) return;
+    const closeBtn = $(".poster-close", pop);
+    const open = () => { pop.classList.add("show"); pop.setAttribute("aria-hidden", "false"); closeBtn.focus({ preventScroll: true }); };
+    const close = () => { if (!pop.classList.contains("show")) return; pop.classList.remove("show"); pop.setAttribute("aria-hidden", "true"); logo.focus({ preventScroll: true }); };
+    logo.addEventListener("click", open);
+    logo.addEventListener("keydown", (e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); open(); } });
+    closeBtn.addEventListener("click", close);
+    pop.addEventListener("click", (e) => { if (!e.target.closest(".poster-frame")) close(); });  // 포스터 바깥(어두운 곳) 클릭
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+  }
 
   /* 첫 화면 '확대되며 드러나는' 구간 (SK하이닉스 메인과 같은 방식)
      .reveal 이 긴 트랙이고 그 안의 .reveal-stage 가 화면에 고정됩니다.
