@@ -486,7 +486,7 @@ window.SITE_DATA = {
         "id": "ai",
         "titleKo": "AI 공정 최적화",
         "titleEn": "AI for Energy Process",
-        "image": "assets/themes/ai.svg",
+        "image": "assets/themes/ai.jpg",
         "summary": "인공지능으로 에너지·환경 공정 데이터를 분석해 최적의 운전 조건을 찾습니다.",
         "description": [
           "발효조, 소화조, 수처리 시설 같은 환경·에너지 공정은 온도, pH, 투입량 등 수많은 변수가 얽혀 있어 사람이 감으로 운전하기 어렵습니다. C&C 연구실은 공정에서 쌓이는 데이터를 인공지능과 통계 모델로 분석해 가장 좋은 운전 조건을 찾습니다.",
@@ -9028,7 +9028,7 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-17T08:40:00.000Z",
+  "updatedAt": "2026-12-17T09:05:00.000Z",
   "activities": [
     {
       "date": "2026-12-16",
