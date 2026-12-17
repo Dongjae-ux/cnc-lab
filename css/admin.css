@@ -1,7 +1,9 @@
 /* 관리자 페이지 스타일 */
 :root { --g: #1f7a3a; --g2: #3f9d4b; --dark: #10181a; --line: #e5e7eb; --bg: #f4f5f7; --text: #333; }
+@font-face { font-family: "KoPubWorld Dotum"; font-weight: 500; font-style: normal; font-display: swap; src: url("../assets/fonts/KoPubWorldDotum-Medium.ttf") format("truetype"); }
+@font-face { font-family: "KoPubWorld Dotum"; font-weight: 700; font-style: normal; font-display: swap; src: url("../assets/fonts/KoPubWorldDotum-Bold.ttf") format("truetype"); }
 * { box-sizing: border-box; }
-body { margin: 0; font-family: "Noto Sans KR", "Malgun Gothic", sans-serif; font-size: 14px; color: var(--text); background: var(--bg); }
+body { margin: 0; font-family: "KoPubWorld Dotum", "Malgun Gothic", sans-serif; font-size: 14px; color: var(--text); background: var(--bg); }
 a { color: inherit; text-decoration: none; }
 button, input, select, textarea { font: inherit; }
 code { background: #eef1ef; padding: 1px 6px; border-radius: 3px; font-size: 12px; }

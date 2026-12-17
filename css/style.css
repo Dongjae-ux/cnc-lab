@@ -2,6 +2,9 @@
    C&C LAB - 스타일시트
    색상/간격만 바꾸고 싶으면 아래 :root 변수만 수정하면 됩니다.
    ===================================================================== */
+/* 글꼴: KoPubWorld돋움체 (본문 Medium 500, 제목 Bold 700). 원본 TTF 그대로 assets/fonts 에 둠 */
+@font-face { font-family: "KoPubWorld Dotum"; font-weight: 500; font-style: normal; font-display: swap; src: url("../assets/fonts/KoPubWorldDotum-Medium.ttf") format("truetype"); }
+@font-face { font-family: "KoPubWorld Dotum"; font-weight: 700; font-style: normal; font-display: swap; src: url("../assets/fonts/KoPubWorldDotum-Bold.ttf") format("truetype"); }
 :root {
   --green-900: #0f3d22;
   --green-700: #1f7a3a;
@@ -18,7 +21,7 @@
   --banner: #8d9793;        /* 서브 페이지 상단 띠 */
   --container: 1200px;
   --header-h: 96px;
-  --font: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font: "KoPubWorld Dotum", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -163,9 +166,10 @@ button { font-family: inherit; cursor: pointer; }
 
 /* ---------------------------------------------------------------------
    메인 Research Areas: 글자 모양 구멍이 커지며 연구 테마 4개가 드러나는 구간
-   .reveal 이 긴 트랙(화면 높이 + 150vh), .reveal-stage 가 화면에 붙어 있음.
+   .reveal 이 트랙(화면 높이 + 100vh), .reveal-stage 가 화면에 붙어 있음. 재생은 시간 기준(자동)이고
+   트랙의 여분 100vh 는 재생되는 약 2초 동안 사용자가 스크롤해도 구간이 밀려 올라가지 않게 하는 여유.
    --------------------------------------------------------------------- */
-.reveal { position: relative; height: calc(100vh + 150vh); height: calc(100svh + 150svh); background: #06150e; }
+.reveal { position: relative; height: calc(100vh + 100vh); height: calc(100svh + 100svh); background: #06150e; }
 .reveal-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: radial-gradient(ellipse at 50% 50%, #113f2a 0%, #06150e 70%); }
 /* 한 번 다 본 뒤: 고정 없이 화면 한 장 높이의 보통 구간 (높이가 같아서 바뀌는 순간 화면이 튀지 않음) */
 .reveal.done { height: auto; }

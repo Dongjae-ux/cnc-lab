@@ -10,7 +10,7 @@
 ## 폴더 구성
 
 ```
-index.html          메인 (연구실 소개 → 'Welcome to C&C' 글자 구멍이 커지며 연구 분야 4개가 로고 원에서 펼쳐지는 구간(새로고침마다 한 번) → 숫자 패널·논문 카드 → 공지)
+index.html          메인 (연구실 소개 → 'Welcome to C&C' 글자 구멍이 커지며 연구 분야 4개가 로고 원에서 펼쳐지는 구간(화면에 들어오면 약 2초 자동 재생, 새로고침마다 한 번) → 숫자 패널·논문 카드 → 공지)
                     문구는 관리자 "메인 화면 문구", 박스 4개는 "연구 분야" 목록의 위 4개 (그림 assets/themes/*.svg)
 research.html       연구 분야 카드 → ?area=ID 상세 페이지 (개요·세부 주제·상세 내용([사진 N] 가능)·키워드), 관리자 "연구 분야"에서 수정
 introduction.html   연구실 소개 (인사말 / Vision / History)
@@ -26,6 +26,7 @@ data/content.js   ★ 모든 내용은 이 파일에서 수정 ★
 css/style.css       디자인 (색상은 맨 위 :root 변수)
 js/site.js          화면을 그리는 공통 스크립트 (수정 불필요)
 js/hero.js          메인 상단 소개 화면의 움직이는 배경
+assets/fonts/       사이트 글꼴 KoPubWorld돋움체 Medium(본문)·Bold(제목), 원본 TTF
 assets/logo.png     로고 (초록) / logo_white.png (흰색)
 assets/kgu-logo.png 경기대 로고 (어두운 배경용, 글자 흰색) / kgu-logo-dark.png (밝은 배경용)
 assets/research/    연구 분야 그림 (SVG, 사진으로 교체 가능)

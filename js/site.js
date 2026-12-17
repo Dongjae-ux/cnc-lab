@@ -415,14 +415,16 @@
     if (!root) return;
     const stage = $(".reveal-stage", root), cover = $(".rv-cover", root), svg = $(".rv-mask", root), text = $("#rv-text", root);
     const hint = $(".rv-hint", root), themes = $(".themes-wrap", root);
-    // 확대 효과는 페이지를 연 뒤 한 번만(새로고침하면 다시 나옴). 끝까지 본 뒤에는 덮개 없이
-    // 화면 한 장 높이의 보통 구간으로 바뀌어, 위로 올려도 글씨가 다시 나오지 않음
-    let done = false, collapsed = false, idleTimer = 0, touching = false;
-    // 끝까지 본 순간에는 보이는 것만 고정하고(덮개 제거, 박스 펼침) 트랙 높이는 건드리지 않음.
-    // 트랙이 딱 끝나는 지점이라 그대로 스크롤하면 구간이 자연스럽게 위로 밀려 올라감.
+    // 구간이 화면에 거의 다 들어오면(살짝만 스크롤해도) 글자 확대 → 덮개 걷힘 → 박스 펼침이
+    // 스크롤과 상관없이 약 2초 동안 저절로 재생됨. 페이지를 연 뒤 한 번만(새로고침하면 다시 나옴).
+    // 끝난 뒤에는 덮개 없이 화면 한 장 높이의 보통 구간으로 바뀌어, 위로 올려도 글씨가 다시 나오지 않음
+    let done = false, playing = false, collapsed = false, idleTimer = 0, touching = false;
+    const DURATION = 1900;                                   // 자동 재생 시간(ms)
+    // 끝난 순간에는 보이는 것만 고정하고(덮개 제거, 박스 펼침) 트랙 높이는 건드리지 않음.
     const finish = () => {
       if (done) return;
       done = true;
+      render(1);
       cover.classList.add("gone");
       themes.classList.add("in");
       themes.style.transform = "";
@@ -456,7 +458,7 @@
       // 혹시 브라우저가 다음 프레임에 위치를 다시 틀면 한 번 더 바로잡음
       requestAnimationFrame(() => { const d = stage.getBoundingClientRect().top - stageTop; if (Math.abs(d) > 40) jump(d); });
     };
-    let ox = 0, oy = 0, fs = 100, W = 0, H = 0, lastP = -1;
+    let ox = 0, oy = 0, fs = 100, W = 0, H = 0;
     const layout = () => {
       W = stage.clientWidth; H = stage.clientHeight;
       svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
@@ -471,15 +473,11 @@
       const s = text.textContent, i = s.search(/[oO]/);
       ox = W / 2; oy = H * 0.46;
       if (i >= 0) { try { const e = text.getExtentOfChar(i); ox = e.x + e.width * 0.17; oy = e.y + e.height * (s[i] === "o" ? 0.6 : 0.5); } catch (err) { /* 글꼴 로딩 전이면 가운데 */ } }
-      lastP = -1; update();
+      if (!playing && !done) render(0);
     };
     const range = () => root.offsetHeight - stage.offsetHeight;
-    const update = () => {
-      if (done) return;
-      const top = root.getBoundingClientRect().top;
-      const p = Math.min(1, Math.max(0, -top / Math.max(1, range())));
-      if (p >= 1) { finish(); return; }
-      if (p === lastP) return; lastP = p;
+    // p: 0(흰 덮개에 글자) → 1(덮개 없이 박스 4개). 시간에 따라 play() 가 0→1 로 올림
+    const render = (p) => {
       const q = Math.min(1, p / 0.8);                       // 0~0.8 구간 동안 확대
       const target = Math.min(130, (1.2 * Math.max(W, H)) / (0.13 * fs)); // 글자 획(약 0.13em)이 화면을 덮는 배율
       const s = 1 + q * q * (target - 1);
@@ -492,12 +490,36 @@
       themes.style.transform = `scale(${1.06 - 0.06 * k})`;
       themes.classList.toggle("in", p > 0.45);               // 로고 원에서 박스 4개가 펼쳐짐
     };
+    // 자동 재생: 스크롤을 계속 하지 않아도 끝까지 감. 그 사이 사용자가 구간 끝을 지나치면 바로 마무리
+    const play = () => {
+      if (playing || done) return;
+      playing = true;
+      window.removeEventListener("scroll", onScroll);
+      const t0 = performance.now();
+      const step = (now) => {
+        if (done) return;
+        const p = Math.min(1, (now - t0) / DURATION);
+        render(p);
+        if (p >= 1 || root.getBoundingClientRect().top <= -range()) finish(); else requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    const check = () => {
+      if (done || playing) return;
+      const top = root.getBoundingClientRect().top;
+      if (top <= -range()) { finish(); return; }             // 이미 지나친 상태 (새로고침 뒤 위치 복원 등)
+      if (top <= H * 0.3) {                                  // 구간이 화면의 70% 이상 들어오면 시작
+        if (top > 0) window.scrollTo({ top: root.offsetTop, behavior: "smooth" }); // 남은 조금은 저절로 맞춤
+        play();
+      }
+    };
     let ticking = false;
-    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; update(); }); } };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; check(); }); } };
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", () => { if (!done) layout(); });
+    window.addEventListener("resize", () => { if (!done && !playing) layout(); });
     layout();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!done) layout(); });
+    check();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!done && !playing) layout(); });
   }
 
   /* ---- Introduction ---- */

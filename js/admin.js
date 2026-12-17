@@ -91,7 +91,7 @@
       { k: "logo", l: "연구실 로고", t: "image" }, { k: "logo2", l: "대학 로고 (비우면 표시 안 함)", t: "image" }, { k: "logo2Alt", l: "대학 로고 설명(alt)" },
       { k: "siteTitle", l: "브라우저 탭 제목" }, { k: "copyright", l: "저작권 문구" },
     ] },
-    { id: "home", label: "메인 화면 문구", path: "home", kind: "object", desc: "첫 화면 맨 위의 연구실 소개(움직이는 배경 위 글), 그 아래 'Research Areas' 구간의 큰 글씨, 각 구역 제목. Research Areas 구간은 흰 바탕에 큰 글씨가 글자 모양으로 뚫려 있고, 스크롤하면 글자가 커지면서 뒤의 연구 분야 4개(연구 분야 목록의 위 4개)가 로고 원에서 펼쳐집니다.", fields: [
+    { id: "home", label: "메인 화면 문구", path: "home", kind: "object", desc: "첫 화면 맨 위의 연구실 소개(움직이는 배경 위 글), 그 아래 'Research Areas' 구간의 큰 글씨, 각 구역 제목. Research Areas 구간은 흰 바탕에 큰 글씨가 글자 모양으로 뚫려 있고, 화면에 들어오면(살짝만 스크롤해도) 약 2초 동안 글자가 커지면서 뒤의 연구 분야 4개(연구 분야 목록의 위 4개)가 로고 원에서 저절로 펼쳐집니다.", fields: [
       { k: "heroSmall", l: "상단 작은 글씨" }, { k: "heroTitle", l: "상단 큰 제목" }, { k: "heroText", l: "상단 소개문", t: "textarea" },
       { k: "revealText", l: "Research Areas 구간 큰 글씨 (영문 한 줄 권장)", hint: "글자 안에 'o'가 있으면 그 글자 속으로 확대됩니다. 예: Welcome to C&C" },
       { k: "recentPapersTitle", l: "논문 카드 구역 제목", half: true }, { k: "recentPapersCount", l: "논문 카드 개수 (기본 4)", t: "number", half: true },

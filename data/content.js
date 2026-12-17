@@ -404,7 +404,7 @@ window.SITE_DATA = {
         "id": "climate",
         "titleKo": "기후변화 대응",
         "titleEn": "Climate Action",
-        "image": "assets/themes/climate.svg",
+        "image": "assets/themes/climate.jpg",
         "summary": "온실가스를 줄이고 기후변화에 적응하는 환경기술을 연구합니다.",
         "description": [
           "지구 온도를 올리는 온실가스(CO₂, CH₄, N₂O)는 발전소뿐 아니라 하수처리장, 매립지, 농경지처럼 우리 주변의 환경 시설에서도 많이 나옵니다. C&C 연구실은 이런 곳에서 온실가스가 얼마나, 어떻게 나오는지 직접 측정하고 줄이는 기술을 연구합니다.",
@@ -9028,7 +9028,7 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-17T06:30:00.000Z",
+  "updatedAt": "2026-12-17T07:20:00.000Z",
   "activities": [
     {
       "date": "2026-12-16",
