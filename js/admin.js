@@ -324,7 +324,34 @@
   const getToken = () => localStorage.getItem(TOKEN_KEY) || "";
   const utf8b64 = (s) => btoa(unescape(encodeURIComponent(s)));
 
-  const ownerNote = () => `이 저장소의 주인은 GitHub 계정 "${GH.owner}" 입니다. 토큰은 그 계정으로 로그인해서 만들어야 합니다(다른 계정에서 만든 토큰은 쓰기 권한이 없습니다). 다른 사람이 수정하려면 저장소 주인이 만든 토큰을 받아 쓰거나, 저장소의 Collaborators 로 초대받은 뒤 classic 토큰(repo 권한)을 만들어야 합니다.`;
+  const ownerNote = () => `이 저장소의 주인은 GitHub 계정 "${GH.owner}" 입니다. 다른 사람이 수정하려면 저장소의 Collaborators 로 초대받은 뒤 classic 토큰(Tokens (classic), repo 권한)을 만들어야 합니다. 다른 계정에서 만든 fine-grained 토큰은 이 저장소를 고를 수 없어 쓰기가 안 됩니다.`;
+  // 토큰 종류: github_pat_… = fine-grained, ghp_… = classic
+  const tokenKind = (t) => t.startsWith("github_pat_") ? "fine" : t.startsWith("ghp_") ? "classic" : "unknown";
+
+  /* 토큰이 왜 안 되는지 실제로 확인. 읽기만이 아니라 쓰기(댕글링 blob 생성: 저장소에 아무 흔적도 남지 않음)까지 시험해서
+     "Contents 권한이 Read-only" 같은 경우도 잡아냅니다. 문제가 없으면 { ok: true, login } 을 돌려줍니다. */
+  async function diagnoseToken(t) {
+    const H = { Authorization: "Bearer " + t, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" };
+    const repo = `${GH.owner}/${GH.repo}`, kind = tokenKind(t);
+    const me = await fetch("https://api.github.com/user", { headers: H });
+    if (me.status === 401) return { ok: false, msg: "토큰이 올바르지 않거나 만료되었습니다. GitHub → Settings → Developer settings 에서 토큰이 아직 유효한지(Expiration) 확인하고, 새로 만들었다면 생성 직후 화면에 한 번만 보이는 값을 빠짐없이 복사해서 넣으세요." };
+    const login = me.ok ? (await me.json()).login : "?";
+    const info = await fetch(`https://api.github.com/repos/${repo}`, { headers: H });
+    if (info.status === 404) return { ok: false, msg: `토큰 계정 "${login}" 으로는 저장소 ${repo} 가 보이지 않습니다. fine-grained 토큰이라면 Repository access 에서 "${GH.repo}" 를 고르세요.` };
+    const perm = info.ok ? (await info.json()).permissions : null;
+    if (perm && !perm.push) return { ok: false, msg: `토큰 계정 "${login}" 은(는) 이 저장소의 Collaborator 가 아닙니다(쓰기 권한 없음). ${ownerNote()}` };
+    // 실제 쓰기 시험: 어디에도 연결되지 않는 blob 하나를 만들어 봄 (파일·커밋이 생기지 않음)
+    const w = await fetch(`https://api.github.com/repos/${repo}/git/blobs`, { method: "POST", headers: { ...H, "Content-Type": "application/json" }, body: JSON.stringify({ content: "cnc-lab admin write test", encoding: "utf-8" }) });
+    if (w.status === 201) return { ok: true, login };
+    if (w.status === 403 || w.status === 404) {
+      if (kind === "fine" && login !== GH.owner) return { ok: false, msg: `토큰 계정 "${login}" 은(는) Collaborator 지만, 다른 사람 저장소에는 fine-grained 토큰(github_pat_…)으로 쓸 수 없습니다. GitHub → Settings → Developer settings → Personal access tokens → Tokens (classic) 에서 "repo" 권한을 켠 classic 토큰(ghp_…)을 새로 만들어 넣으세요.` };
+      if (kind === "fine") return { ok: false, msg: `토큰 계정 "${login}" 은(는) 맞지만 토큰에 쓰기 권한이 없습니다. GitHub → Settings → Developer settings → Fine-grained tokens 에서 이 토큰을 열어 Repository access 에 "${GH.repo}" 가 있는지, Permissions → Repository permissions → Contents 가 "Read and write" 인지 확인하고 Update 하세요 (Read-only 가 가장 흔한 원인입니다).` };
+      if (kind === "classic") return { ok: false, msg: `토큰 계정 "${login}" 은(는) 맞지만 classic 토큰에 "repo" 권한(scope)이 없습니다. 토큰을 열어 repo 체크박스를 켜고 Update token 하거나 새로 만드세요.` };
+      return { ok: false, msg: `토큰 계정 "${login}" 으로 쓰기가 거부되었습니다(HTTP ${w.status}). 토큰이 GitHub Personal access token(github_pat_… 또는 ghp_…)이 맞는지 확인하세요.` };
+    }
+    const j = await w.json().catch(() => ({}));
+    return { ok: false, msg: `쓰기 시험 실패 (HTTP ${w.status}): ${j.message || ""}` };
+  }
 
   async function gh(method, path, body, noAuth) {
     const headers = { Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "Content-Type": "application/json" };
@@ -334,10 +361,14 @@
     if (res.status === 404 && method === "GET") return null;
     const json = await res.json().catch(() => ({}));
     if (!res.ok) {
-      const why = res.status === 401 ? "토큰이 올바르지 않거나 만료되었습니다. '토큰 설정'에서 다시 입력하세요."
-        : res.status === 403 ? `쓰기 권한이 없습니다. ① 토큰을 만든 계정이 저장소 주인(${GH.owner})이 아니거나 ② 토큰의 Repository access 에 "${GH.repo}" 가 없거나 ③ Permissions → Contents 가 "Read and write" 가 아닌 경우입니다. '토큰 설정'에서 '저장하고 연결 확인'을 눌러 자세한 원인을 확인하세요.`
+      let why = res.status === 401 ? "토큰이 올바르지 않거나 만료되었습니다. '토큰 설정'에서 다시 입력하세요."
         : res.status === 409 ? "다른 곳에서 동시에 수정되었습니다. 잠시 후 다시 시도하세요."
         : (json.message || res.statusText);
+      if (res.status === 403 || (res.status === 404 && method !== "GET")) {
+        // 쓰기가 거부됨: 토큰을 진단해서 정확한 원인을 알려줌
+        try { const d = await diagnoseToken(getToken()); why = d.ok ? `쓰기 권한은 있는데 거부되었습니다(${json.message || res.statusText}). 잠시 후 다시 시도하세요.` : d.msg; }
+        catch (e) { why = `쓰기 권한이 없습니다. '토큰 설정'에서 '저장하고 연결 확인'을 눌러 원인을 확인하세요.`; }
+      }
       throw new Error(`GitHub 오류 (${res.status}): ${why}`);
     }
     return json;
@@ -441,22 +472,12 @@
     $("#token-save").addEventListener("click", async () => {
       const t = $("#token-in").value.trim(), m = $("#token-msg");
       if (!t) { m.textContent = "토큰을 입력하세요."; m.className = "token-msg err"; return; }
-      localStorage.setItem(TOKEN_KEY, t);
-      m.textContent = "연결 확인 중…"; m.className = "token-msg";
+      m.textContent = "연결 확인 중… (읽기와 쓰기 권한을 실제로 시험합니다)"; m.className = "token-msg";
       try {
-        // 1) 토큰 주인 확인
-        const me = await gh("GET", "user");
-        const login = me && me.login;
-        // 2) 저장소 쓰기 권한 (계정 기준)
-        const info = await gh("GET", "");
-        const perm = info && info.permissions;
-        if (!info) throw new Error(`저장소 ${repo} 를 찾을 수 없습니다. 토큰의 Repository access 에 "${GH.repo}" 를 포함했는지 확인하세요.`);
-        if (perm && !perm.push) throw new Error(`토큰 계정 "${login}" 은(는) 이 저장소에 쓸 권한이 없습니다. ${ownerNote()}`);
-        // 3) 토큰 자체의 Contents 권한 (fine-grained 토큰은 계정 권한과 별도로 설정해야 함)
-        const file = GH.dataFile || "data/content.js";
-        const r = await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${file}?t=${Date.now()}`, { headers: { Authorization: "Bearer " + t, Accept: "application/vnd.github+json" } });
-        if (r.status === 403 || r.status === 404) throw new Error(`토큰 계정 "${login}" 은(는) 맞지만 토큰에 Contents 권한이 없습니다. 토큰 설정 페이지에서 Permissions → Repository permissions → Contents 를 "Read and write" 로 바꾸세요 (토큰을 만든 뒤에도 Edit 에서 바꿀 수 있습니다).`);
-        m.textContent = `연결되었습니다: ${repo} (계정 ${login}). 이제 'GitHub에 올리기'를 쓸 수 있습니다. ※ 토큰이 Contents 'Read-only' 로 만들어졌다면 올릴 때 403 오류가 납니다. 그때는 토큰 Edit 에서 Read and write 로 바꾸세요.`; m.className = "token-msg ok";
+        const d = await diagnoseToken(t);
+        if (!d.ok) throw new Error(d.msg);
+        localStorage.setItem(TOKEN_KEY, t);
+        m.textContent = `연결되었습니다: ${repo} (계정 ${d.login}, ${tokenKind(t) === "fine" ? "fine-grained" : tokenKind(t) === "classic" ? "classic" : ""} 토큰). 쓰기 시험까지 통과했으므로 'GitHub에 올리기'를 쓸 수 있습니다.`; m.className = "token-msg ok";
         $("#token-in").value = "";
       } catch (e) { localStorage.removeItem(TOKEN_KEY); m.textContent = e.message; m.className = "token-msg err"; }
     });
