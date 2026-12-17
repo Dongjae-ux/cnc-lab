@@ -162,7 +162,7 @@ button { font-family: inherit; cursor: pointer; }
 }
 .hero-small { font-size: 34px; font-weight: 300; letter-spacing: -0.01em; text-shadow: 0 2px 12px rgba(0,0,0,.4); }
 .hero-title { font-size: 46px; font-weight: 700; line-height: 1.15; margin-bottom: 26px; text-shadow: 0 2px 16px rgba(0,0,0,.4); }
-.hero-text { max-width: 620px; font-size: 16px; line-height: 1.7; color: #e6efe9; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+.hero-text { max-width: 700px; font-size: 16px; line-height: 1.9; color: #e6efe9; text-shadow: 0 1px 8px rgba(0,0,0,.5); word-break: keep-all; }
 
 /* ---------------------------------------------------------------------
    메인 Research Areas: 글자 모양 구멍이 커지며 연구 테마 4개가 드러나는 구간
@@ -223,8 +223,8 @@ html:has(.reveal) { overflow-anchor: none; }
 .themes-wrap.in .theme:nth-of-type(3) .tb { transition-delay: .16s; }
 .themes-wrap.in .theme:nth-of-type(4) .tb { transition-delay: .24s; }
 .theme .en { display: block; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--green-500); font-weight: 700; margin-bottom: 6px; }
-.theme h2 { font-size: 26px; font-weight: 700; line-height: 1.2; margin: 0 0 10px; text-shadow: 0 2px 12px rgba(0,0,0,.5); }
-.theme p { font-size: 14px; line-height: 1.65; color: #e6efe9; margin: 0 0 14px; text-shadow: 0 1px 8px rgba(0,0,0,.5); }
+.theme h2 { font-size: clamp(18px, 1.7vw, 26px); font-weight: 700; line-height: 1.25; margin: 0 0 10px; text-shadow: 0 2px 12px rgba(0,0,0,.5); word-break: keep-all; }
+.theme p { font-size: 14px; line-height: 1.65; color: #e6efe9; margin: 0 0 14px; text-shadow: 0 1px 8px rgba(0,0,0,.5); word-break: keep-all; }
 .theme .go { display: inline-block; font-size: 13px; font-weight: 700; border-bottom: 1px solid rgba(255,255,255,.6); padding-bottom: 2px; transition: color .2s, border-color .2s; }
 .theme:hover .go { color: var(--green-500); border-color: var(--green-500); }
 /* 흰 덮개: 글자 모양으로 뚫린 SVG */
@@ -454,23 +454,23 @@ a.pub-title:hover { color: var(--green-700); }
 .ra-card:hover .thumb img { transform: scale(1.04); }
 .ra-card .body { padding: 20px 24px 22px; }
 .ra-card .en { display: block; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--green-500); font-weight: 700; margin-bottom: 4px; }
-.ra-card h3 { font-size: 22px; color: var(--green-900); margin: 0 0 8px; }
-.ra-card p { margin: 0 0 12px; font-size: 14px; color: #555; line-height: 1.65; }
+.ra-card h3 { font-size: 22px; color: var(--green-900); margin: 0 0 8px; word-break: keep-all; }
+.ra-card p { margin: 0 0 12px; font-size: 14px; color: #555; line-height: 1.65; word-break: keep-all; }
 .ra-card .go { font-size: 13px; font-weight: 700; color: var(--green-700); }
 /* Research 상세 페이지 */
 .rd { max-width: 960px; margin: 0 auto; }
 .rd-hero { border-radius: 12px; overflow: hidden; aspect-ratio: 16/7; background: #0f2a1c; margin-bottom: 26px; }
 .rd-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .rd-title .en { display: block; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--green-500); font-weight: 700; margin-bottom: 4px; }
-.rd-title h2 { font-size: 32px; color: var(--green-900); margin: 0 0 10px; line-height: 1.25; }
-.rd-summary { font-size: 16px; color: #444; margin: 0; line-height: 1.7; }
+.rd-title h2 { font-size: 32px; color: var(--green-900); margin: 0 0 10px; line-height: 1.25; word-break: keep-all; }
+.rd-summary { font-size: 16px; color: #444; margin: 0; line-height: 1.7; word-break: keep-all; }
 .rd-sec { margin-top: 40px; }
 .rd-sec h3 { font-size: 18px; margin: 0 0 14px; padding-left: 12px; border-left: 3px solid var(--green-700); color: #222; }
-.rd-sec p { font-size: 15px; line-height: 1.9; color: #333; margin: 0 0 14px; }
+.rd-sec p { font-size: 15px; line-height: 1.9; color: #333; margin: 0 0 16px; word-break: keep-all; }
 .rd-topics { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.rd-topic { background: var(--bg-soft); border: 1px solid var(--line); border-left: 3px solid var(--green-500); border-radius: 6px; padding: 14px 18px; }
-.rd-topic b { display: block; font-size: 15px; color: var(--green-900); margin-bottom: 4px; }
-.rd-topic p { font-size: 13.5px; color: #555; margin: 0; line-height: 1.6; }
+.rd-topic { background: var(--bg-soft); border: 1px solid var(--line); border-left: 3px solid var(--green-500); border-radius: 6px; padding: 16px 18px; }
+.rd-topic b { display: block; font-size: 16px; color: var(--green-900); margin-bottom: 6px; line-height: 1.4; word-break: keep-all; }
+.rd-topic p { font-size: 13.5px; color: #555; margin: 0; line-height: 1.7; word-break: keep-all; }
 .area-detail {
   display: grid; grid-template-columns: 380px 1fr; gap: 40px;
   padding: 40px 0; border-top: 1px solid var(--line);
@@ -636,10 +636,11 @@ a.pub-title:hover { color: var(--green-700); }
   .themes-logo { width: 120px; height: 120px; }
   .ra-grid, .rd-topics { grid-template-columns: 1fr; }
   .rd-title h2 { font-size: 26px; }
-  .theme .tb { padding: 14px 14px 16px; width: 80%; }
+  .theme .tb { padding: 14px 14px 16px; width: 84%; }
   .theme:nth-of-type(-n+2) .tb { padding: 14px 14px 12px; }
-  .theme h2 { font-size: 20px; margin-bottom: 6px; }
+  .theme h2 { font-size: 18px; margin-bottom: 6px; }
   .theme p { font-size: 12px; margin-bottom: 8px; }
+  .hero-text { font-size: 15px; line-height: 1.8; }
   .theme .en { font-size: 10px; margin-bottom: 4px; }
   .rv-caption { font-size: 13px; bottom: 14vh; }
   .member-grid, .info-grid, .area-detail, .person-detail, .intro-greeting, .value-grid { grid-template-columns: 1fr; }
@@ -661,6 +662,9 @@ a.pub-title:hover { color: var(--green-700); }
   .post-nav .pn.next { text-align: center; }
   .themes-wrap { padding: 3vh 12px 4vh; }
   .theme .go { display: none; }
+  .theme .tb { width: 92%; padding: 12px 12px 14px; }
+  .theme:nth-of-type(-n+2) .tb { padding: 12px 12px 10px; }
+  .theme h2 { font-size: 16px; line-height: 1.3; }
   .theme p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .member-card { padding: 20px; }
   .mc-photo { width: 90px; height: 115px; }

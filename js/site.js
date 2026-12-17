@@ -338,10 +338,10 @@
   /* ---- 메인 ---- */
   // 첫 화면 연구 테마 기본값 (관리자에서 비어 있으면 이것을 보여줌)
   const DEFAULT_THEMES = [
-    { title: "기후변화 대응", titleEn: "Climate Action", desc: "온실가스를 줄이고 기후변화에 적응하는 환경기술을 연구합니다.", image: "assets/themes/climate.svg", href: "research.html" },
-    { title: "탄소중립 & 에너지", titleEn: "Carbon Neutral Energy", desc: "CO₂와 폐자원을 바이오연료·에너지로 바꿔 탄소 배출 '0'에 도전합니다.", image: "assets/themes/carbon-neutral.svg", href: "research.html#gas-fermentation" },
-    { title: "기업 맞춤 ESG", titleEn: "ESG for Industry", desc: "기업이 실제로 필요로 하는 ESG 전략과 탄소배출 평가(LCA)를 수행합니다.", image: "assets/themes/esg.svg", href: "research.html#esg" },
-    { title: "AI 공정 최적화", titleEn: "AI for Energy Process", desc: "인공지능으로 에너지·환경 공정 데이터를 분석해 최적의 운전 조건을 찾습니다.", image: "assets/themes/ai.svg", href: "research.html" },
+    { title: "기후변화 대응 & 탄소전환", titleEn: "Climate Change Mitigation & Carbon Conversion", desc: "이산화탄소를 포집하고 유용한 물질로 전환하는 탄소중립 기술을 연구합니다.", image: "assets/themes/climate.jpg", href: "research.html?area=climate" },
+    { title: "자원순환 & 바이오에너지", titleEn: "Resource Recovery & Bioenergy", desc: "폐수와 폐기물에서 유용한 자원을 회수하고 바이오매스를 지속가능한 에너지로 전환합니다.", image: "assets/themes/carbon-neutral.jpg", href: "research.html?area=carbon-neutral" },
+    { title: "ESG & 환경영향평가", titleEn: "ESG & Life Cycle Assessment", desc: "기업의 환경영향과 탄소배출량을 분석하고 산업별 특성에 맞는 ESG 전략을 제시합니다.", image: "assets/themes/esg.jpg", href: "research.html?area=esg" },
+    { title: "AI 기반 환경공정 최적화", titleEn: "AI-Based Environmental Process Optimization", desc: "인공지능과 실험 데이터를 활용하여 환경공정의 성능을 예측하고 최적의 운전 조건을 찾습니다.", image: "assets/themes/ai.jpg", href: "research.html?area=ai" },
   ];
   PAGES.home = (main) => {
     const H = D.home;
