@@ -380,6 +380,7 @@
           <div class="rv-cover" aria-hidden="true">
             <svg class="rv-mask" xmlns="http://www.w3.org/2000/svg">
               <defs><mask id="rv-m"><rect width="100%" height="100%" fill="#fff"/><text id="rv-text" fill="#000" text-anchor="middle" dominant-baseline="central" font-weight="700">${esc(revealText)}</text></mask></defs>
+              <rect width="100%" height="100%" fill="#359038"/><!-- 글자 구멍 뒤에 깔리는 로고 초록: 글자가 로고 색으로 보임 -->
               <rect width="100%" height="100%" fill="#f4f6f5" mask="url(#rv-m)"/>
             </svg>
             <div class="rv-hint">Scroll <span class="arrow">&#8595;</span></div>
