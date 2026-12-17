@@ -39,7 +39,8 @@ window.SITE_DATA = {
         "icon": "member"
       }
     ],
-    "logoPoster": "assets/recruit-poster.jpg"
+    "logoPoster": "assets/recruit-poster.jpg",
+    "heroImage": "assets/hero.jpg"
   },
   "introduction": {
     "greeting": {
@@ -9015,7 +9016,7 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-17T13:40:00.000Z",
+  "updatedAt": "2026-12-17T14:20:00.000Z",
   "activities": [
     {
       "date": "2026-12-16",

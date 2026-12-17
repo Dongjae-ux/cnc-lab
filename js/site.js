@@ -350,8 +350,8 @@
     const themes = areas.length ? areas.map((a) => ({ title: a.titleKo, titleEn: a.titleEn, desc: a.summary, image: a.image, href: "research.html?area=" + encodeURIComponent(a.id) })) : DEFAULT_THEMES;
     const revealText = H.revealText || "Welcome to C&C";
     main.innerHTML = `
-      <section class="hero" id="hero">
-        <canvas id="hero-canvas" aria-hidden="true"></canvas>
+      <section class="hero${H.heroImage ? " has-image" : ""}" id="hero">
+        ${H.heroImage ? `<img class="hero-bg" src="${esc(H.heroImage)}" alt="">` : `<canvas id="hero-canvas" aria-hidden="true"></canvas>`}
         <div class="hero-content">
           <div class="hero-small">${esc(H.heroSmall)}</div>
           <h1 class="hero-title">${esc(H.heroTitle)}</h1>
@@ -408,7 +408,7 @@
         <div class="poster-frame"><span class="poster-pin"></span><img src="${esc(H.logoPoster || "assets/recruit-poster.jpg")}" alt="C&C Lab 모집 포스터" draggable="false"></div>
       </div>`;
     bindNotices(main);
-    if (window.initHero) window.initHero();
+    if (!H.heroImage && window.initHero) window.initHero();   // 사진이 없을 때만 움직이는 배경
     initReveal($("#reveal", main));
     initPoster(main);
   };
