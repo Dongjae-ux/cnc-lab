@@ -1,4 +1,4 @@
-/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 18. 오전 9:52:18 GitHub에 올림)
+/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 18. 오전 9:55:07 GitHub에 올림)
    직접 고치는 방법은 README.md 참고. */
 window.SITE_DATA = {
   "lab": {
@@ -351,9 +351,9 @@ window.SITE_DATA = {
         "email": "jithn2026@kyonggi.ac.kr",
         "phone": "010-9870-3424",
         "since": "Since Spring 2026",
-        "topic": "ESG 평가 지표 및 LCA",
+        "topic": "Anaerobic digestion, Next-Generation Sequencing",
         "research": [
-          "https://scholar.google.com/citations?hl=ko&user=VPK5fRsAAAAJ&view_op=list_works&gmla=AD5itAoFtMhd8Jz2WI9Huo-vnk_8ovhTiF05OgrvJHRWzEmBwf9J4mZQxCGjjcLYF_x64QQWXlakHVsTJlG4KYvFO_xJOs3ZyiMQQGLxwNmro6WxELPymCfpSA"
+          "**Google scholar** https://scholar.google.com/citations?hl=ko&user=VPK5fRsAAAAJ&view_op=list_works&gmla=AD5itAoFtMhd8Jz2WI9Huo-vnk_8ovhTiF05OgrvJHRWzEmBwf9J4mZQxCGjjcLYF_x64QQWXlakHVsTJlG4KYvFO_xJOs3ZyiMQQGLxwNmro6WxELPymCfpSA"
         ],
         "title": "석사과정",
         "office": "R312"
@@ -9173,7 +9173,7 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-18T00:52:18.532Z",
+  "updatedAt": "2026-12-18T00:55:07.298Z",
   "activities": [
     {
       "date": "2026-12-16",
