@@ -1,4 +1,4 @@
-/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 18. 오전 9:41:52 GitHub에 올림)
+/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 18. 오전 9:46:01 GitHub에 올림)
    직접 고치는 방법은 README.md 참고. */
 window.SITE_DATA = {
   "lab": {
@@ -404,22 +404,22 @@ window.SITE_DATA = {
         "nameKo": "방동규",
         "nameEn": "Donggyu Bang",
         "degree": "M.S. 2025",
-        "current": "Hanyang University Ph.D. program",
+        "current": "Hanyang University, Ph.D. program",
         "studentId": "17학번"
       },
       {
-        "studentId": "",
-        "nameKo": "",
-        "nameEn": "",
+        "studentId": "16학번",
+        "nameKo": "조하영",
+        "nameEn": "Ha Young Cho",
         "degree": "M.S. 20",
-        "current": ""
+        "current": "Korea Institute of Science and Technology, Ph.D. program"
       },
       {
-        "studentId": "",
-        "nameKo": "",
-        "nameEn": "",
-        "degree": "",
-        "current": ""
+        "studentId": "15학번",
+        "nameKo": "노연희",
+        "nameEn": "YeonHee Ro",
+        "degree": "M.S. 2021",
+        "current": "Korea Research Institute of Chemical Technology, Postdoc"
       },
       {
         "studentId": "",
@@ -9173,7 +9173,7 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-18T00:41:52.612Z",
+  "updatedAt": "2026-12-18T00:46:01.127Z",
   "activities": [
     {
       "date": "2026-12-16",
