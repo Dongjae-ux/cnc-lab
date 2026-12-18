@@ -1,4 +1,4 @@
-/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 18. 오전 9:20:40 GitHub에 올림)
+/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 18. 오전 9:21:45 GitHub에 올림)
    직접 고치는 방법은 README.md 참고. */
 window.SITE_DATA = {
   "lab": {
@@ -325,7 +325,7 @@ window.SITE_DATA = {
         "interests": [],
         "activities": [],
         "research": [
-          "https://scholar.google.com/citations?user=EVMArqkAAAAJ&hl=ko"
+          "**Google scholar** https://scholar.google.com/citations?user=EVMArqkAAAAJ&hl=ko"
         ]
       },
       {
@@ -9075,7 +9075,7 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-18T00:20:40.242Z",
+  "updatedAt": "2026-12-18T00:21:45.656Z",
   "activities": [
     {
       "date": "2026-12-16",
