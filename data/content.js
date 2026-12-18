@@ -1,4 +1,4 @@
-/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 18. 오전 11:25:29 GitHub에 올림)
+/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 18. 오후 1:34:59 GitHub에 올림)
    직접 고치는 방법은 README.md 참고. */
 window.SITE_DATA = {
   "lab": {
@@ -156,23 +156,45 @@ window.SITE_DATA = {
         "title": "부교수 /Associate Professor",
         "photo": "assets/uploads/mxsbbl9o-0.png",
         "email": "nguyensyduc@gmail.com",
-        "phone": "010-4022-3979",
+        "phone": "031-249-1459",
         "office": "",
         "profile": [
-          "**Present**, Kyonggi University, Associate Professor, Dept. of Civil and Energy System Engineering",
-          "**2017.Dec**, Kyonggi University, Assistant Professor",
-          "**2016 - 2017.Nov**, Kyonggi University, Research Professor",
-          "**2014.Feb** Dankook University, Ph.D., Dept. of Energy and Environmental Engineering",
-          "**2011.Feb** Dankook University, M.S., Dept. of Energy and Environmental Engineering",
-          "**2005.Apr** Ho Chi Minh City University of Technology, B.S., Dept. of Environmental Engineering"
+          "**2024.Sep – Present**, Kyonggi University, Associate Professor, Dept. of Civil and Energy System Engineering",
+          "**2017.Dec – 2024.Aug**, Kyonggi University, Assistant Professor",
+          "**2016 – 2017.Nov**, Kyonggi University, Research Professor",
+          "**2014 – 2016**, Lotus Engineering Co., Korea, Technical Manager",
+          "**2005 – 2016**, Designer, Technology Supervisor and Technical Manager for over 35 projects in water supply, wastewater treatment and solid waste management across Vietnam, Korea, Russia and Algeria",
+          "**2014.Feb**, Dankook University, Ph.D., Dept. of Energy and Environmental Engineering",
+          "**2011.Feb**, Dankook University, M.Eng., Dept. of Energy and Environmental Engineering",
+          "**2005.Apr**, Ho Chi Minh City University of Technology, B.Eng., Dept. of Environmental Engineering"
         ],
         "interests": [
-          "- Waste-to-Energy and Bioenergy Production",
-          "- Advanced Water and Wastewater Treatment",
-          "- Environmental Nanotechnology and Functional Materials",
-          "- Emerging Contaminants and Environmental Remediation"
+          "▪\tWaste-to-Energy, Bioenergy and Resource Recovery",
+          "▪\tAdvanced Water and Wastewater Treatment and Reuse",
+          "▪\tEnvironmental Nanotechnology and Functional Materials",
+          "▪\tEmerging Contaminants, Micro- and Nanoplastics and Environmental Remediation",
+          "▪\tAI-Driven Environmental Engineering and Circular Economy"
         ],
-        "activities": []
+        "activities": [
+          "▪\tKGU NOVA Luminary Award, 2026",
+          "▪\tWorld’s Top 2% Scientists (Stanford University/Elsevier), 2020–2026",
+          "▪\tKyonggi University Award for Research Excellence, 2026",
+          "▪\tKyonggi University Outstanding Academic Achievement Award, 2021, 2022, 2025, 2026",
+          "▪\tAssociate Editor (Bioenergy and Biofuels), Frontiers in Energy Research",
+          "▪\tEditorial Board Member: Sustainable Chemistry One World; Membranes (MDPI); Materials for the Environment (Scilight); International Journal of Marine Science and Technology",
+          "▪\tGuest Editor: Bioresource Technology Reports, Journal of Water Process Engineering, Nano-Structures & Nano-Objects, Progress in Organic Coatings, among others",
+          "▪\tBook Editor, Elsevier and Springer",
+          "▪\tReviewer for leading journals, including Nature Communications, Water Research, Journal of Hazardous Materials, Bioresource Technology and Journal of Membrane Science",
+          "▪\tGrant assessor: Australian Research Council (ARC), Mitacs (Canada), NAFOSTED (Vietnam), FONDECYT (Chile) and NRF (South Africa)",
+          "▪\tExternal Ph.D. examiner: Universities in New Zealand, India, Korea and Taiwan"
+        ],
+        "research": [
+          "**Google scholar** https://scholar.google.com/citations?user=FLpKLI0AAAAJ&hl=en",
+          "**ResearchGate** https://www.researchgate.net/directory/profiles",
+          "**Scopus** https://www.scopus.com/authid/detail.uri?authorId=55749243300",
+          "**ORCID** https://orcid.org/0000-0002-6004-3657"
+        ],
+        "topic": "Waste-to-Energy, Bioenergy and Resource Recovery"
       },
       {
         "nameKo": "라빈드란",
@@ -9175,7 +9197,7 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-18T02:25:29.343Z",
+  "updatedAt": "2026-12-18T04:34:59.697Z",
   "activities": [
     {
       "date": "2026-12-16",
