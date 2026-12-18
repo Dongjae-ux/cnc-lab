@@ -1,4 +1,4 @@
-/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 18. 오후 3:27:22 GitHub에 올림)
+/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 18. 오후 5:26:30 GitHub에 올림)
    직접 고치는 방법은 README.md 참고. */
 window.SITE_DATA = {
   "lab": {
@@ -9197,7 +9197,7 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-18T06:27:22.222Z",
+  "updatedAt": "2026-12-18T08:26:30.340Z",
   "activities": [
     {
       "date": "2026-12-16",
@@ -9239,49 +9239,87 @@ window.SITE_DATA = {
       "date": "2026-08-11",
       "title": "ICSEIE-CT 2026",
       "content": "",
-      "images": []
+      "images": [
+        "assets/uploads/mxsq3ncr-0.jpg",
+        "assets/uploads/mxsq3p7y-1.jpg",
+        "assets/uploads/mxsq3r6m-2.jpg",
+        "assets/uploads/mxsq3snw-3.jpg",
+        "assets/uploads/mxsq3ubp-4.jpg",
+        "assets/uploads/mxsq3w2o-5.jpg",
+        "assets/uploads/mxsq3xnv-6.jpg",
+        "assets/uploads/mxsq3zvd-7.jpg"
+      ]
     },
     {
       "date": "2026-07-03",
       "title": "환경분야 특성화대학원 육성사업 상반기 성과 공유회",
       "content": "",
-      "images": []
+      "images": [
+        "assets/uploads/mxsq41uo-8.jpg",
+        "assets/uploads/mxsq43um-9.jpg"
+      ]
     },
     {
       "date": "2026-06-17",
       "title": "지구로운 캠퍼스 조성 추진단 활동",
       "content": "",
-      "images": []
+      "images": [
+        "assets/uploads/mxsq45xe-10.jpg",
+        "assets/uploads/mxsq47uq-11.jpg",
+        "assets/uploads/mxsq49c6-12.jpg",
+        "assets/uploads/mxsq4b1b-13.jpg",
+        "assets/uploads/mxsq4cua-14.jpg"
+      ]
     },
     {
       "date": "2026-06-15",
       "title": "호주 브리즈번 연수",
       "content": "",
-      "images": []
+      "images": [
+        "assets/uploads/mxsq4etu-15.jpg",
+        "assets/uploads/mxsq4ggf-16.jpg",
+        "assets/uploads/mxsq4ina-17.jpg",
+        "assets/uploads/mxsq4kqv-18.jpg",
+        "assets/uploads/mxsq4mat-19.jpg",
+        "assets/uploads/mxsq4og2-20.jpg"
+      ]
     },
     {
       "date": "2026-05-27",
       "title": "경북대학교-경기대학교 랩실 공유회",
       "content": "",
-      "images": []
+      "images": [
+        "assets/uploads/mxsq4qdn-21.jpg",
+        "assets/uploads/mxsq4s5y-22.jpg"
+      ]
     },
     {
       "date": "2026-05-13",
       "title": "2026년 한국냄새환경학회 제46회 정기학술대회",
       "content": "",
-      "images": []
+      "images": [
+        "assets/uploads/mxsq4u27-23.jpg",
+        "assets/uploads/mxsq4vnj-24.jpg"
+      ]
     },
     {
       "date": "2026-05-07",
       "title": "2026년 한국환경분석학회 춘계학술대회",
       "content": "",
-      "images": []
+      "images": [
+        "assets/uploads/mxsq4x58-25.jpg",
+        "assets/uploads/mxsq4ylo-26.jpg"
+      ]
     },
     {
       "date": "2026-03-18",
       "title": "한국청정기술학회 2026년도 춘계 총회 및 학술대회",
       "content": "",
-      "images": []
+      "images": [
+        "assets/uploads/mxsq4zzx-27.jpg",
+        "assets/uploads/mxsq51i6-28.jpg",
+        "assets/uploads/mxsq53jx-29.jpg"
+      ]
     },
     {
       "date": "2025-12-23",
