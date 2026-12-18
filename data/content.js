@@ -1,4 +1,4 @@
-/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 18. 오전 9:13:29 GitHub에 올림)
+/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 18. 오전 9:14:49 GitHub에 올림)
    직접 고치는 방법은 README.md 참고. */
 window.SITE_DATA = {
   "lab": {
@@ -206,16 +206,19 @@ window.SITE_DATA = {
       },
       {
         "nameKo": "김성철",
-        "nameEn": "",
+        "nameEn": "Kim Sung Chul",
         "role": "professor",
         "title": "",
-        "photo": "",
-        "email": "",
-        "phone": "",
-        "office": "",
-        "since": "",
-        "topic": "",
-        "profile": [],
+        "photo": "assets/uploads/mxs8ksbc-0.png",
+        "email": "kmac40@kyonggi.ac.kr",
+        "phone": "-",
+        "office": "-",
+        "since": "Since March 2011",
+        "topic": "Water Supply and Sewerage Engineering",
+        "profile": [
+          "**2011-Mar - Now** KYONGGI UNIVERSITY, PROFESSOR, Dept. of Environmental Energy Engineering",
+          "**2007-Feb** Kyonggi University, Ph.D. Dept. of Environmental Engineering"
+        ],
         "interests": [],
         "activities": [],
         "research": []
@@ -9066,7 +9069,7 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-18T00:13:29.175Z",
+  "updatedAt": "2026-12-18T00:14:49.393Z",
   "activities": [
     {
       "date": "2026-12-16",
