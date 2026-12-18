@@ -1,4 +1,4 @@
-/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 18. 오전 10:08:52 GitHub에 올림)
+/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 18. 오전 10:10:12 GitHub에 올림)
    직접 고치는 방법은 README.md 참고. */
 window.SITE_DATA = {
   "lab": {
@@ -224,6 +224,29 @@ window.SITE_DATA = {
         "research": []
       },
       {
+        "nameKo": "안정윤",
+        "nameEn": "Jeongyoon Ahn",
+        "role": "professor",
+        "photo": "assets/uploads/mxphfyrx-0.png",
+        "email": "modelan7@naver.com",
+        "phone": "-",
+        "since": "-",
+        "topic": "ESG Management and Carbon Neutrality",
+        "profile": [
+          "-"
+        ],
+        "interests": [
+          "- Carbon Capture and Utilization (CCU)",
+          "- CO₂ Methanation and Heterogeneous Catalysis",
+          "- Hydrogen Production and Electrochemical Processes",
+          "- Waste-to-Energy and Biogas Upgrading",
+          "- ESG Management and Carbon Neutrality"
+        ],
+        "research": [],
+        "title": "Professor",
+        "office": "-"
+      },
+      {
         "nameKo": "조석균",
         "nameEn": "Cho Seok gyun",
         "role": "professor",
@@ -246,29 +269,6 @@ window.SITE_DATA = {
         ],
         "since": "-",
         "topic": "Environmental Policy and Law"
-      },
-      {
-        "nameKo": "안정윤",
-        "nameEn": "Jeongyoon Ahn",
-        "role": "professor",
-        "photo": "assets/uploads/mxphfyrx-0.png",
-        "email": "modelan7@naver.com",
-        "phone": "-",
-        "since": "-",
-        "topic": "ESG Management and Carbon Neutrality",
-        "profile": [
-          "-"
-        ],
-        "interests": [
-          "- Carbon Capture and Utilization (CCU)",
-          "- CO₂ Methanation and Heterogeneous Catalysis",
-          "- Hydrogen Production and Electrochemical Processes",
-          "- Waste-to-Energy and Biogas Upgrading",
-          "- ESG Management and Carbon Neutrality"
-        ],
-        "research": [],
-        "title": "Professor",
-        "office": "-"
       },
       {
         "nameKo": "차재훈",
@@ -9175,7 +9175,7 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-18T01:08:52.442Z",
+  "updatedAt": "2026-12-18T01:10:12.094Z",
   "activities": [
     {
       "date": "2026-12-16",
