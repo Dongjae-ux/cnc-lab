@@ -1,4 +1,4 @@
-/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 18. 오전 9:59:51 GitHub에 올림)
+/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 18. 오전 10:01:27 GitHub에 올림)
    직접 고치는 방법은 README.md 참고. */
 window.SITE_DATA = {
   "lab": {
@@ -179,7 +179,7 @@ window.SITE_DATA = {
         "nameEn": "B. Ravindran",
         "role": "professor",
         "title": "부교수 /Associate Professor",
-        "photo": "assets/uploads/mxpftm72-0.png",
+        "photo": "assets/uploads/mxsa8rur-0.jpg",
         "email": "ravindran@kyonggi.ac.kr",
         "phone": "031-249-1329",
         "office": "",
@@ -9173,7 +9173,7 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-18T00:59:51.662Z",
+  "updatedAt": "2026-12-18T01:01:27.472Z",
   "activities": [
     {
       "date": "2026-12-16",
