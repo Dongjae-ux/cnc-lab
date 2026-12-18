@@ -1,4 +1,4 @@
-/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 18. 오후 5:28:13 GitHub에 올림)
+/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 18. 오후 5:32:18 GitHub에 올림)
    직접 고치는 방법은 README.md 참고. */
 window.SITE_DATA = {
   "lab": {
@@ -69,6 +69,10 @@ window.SITE_DATA = {
       ]
     },
     "history": [
+      {
+        "year": "1998",
+        "text": "장순웅 교수 임용"
+      },
       {
         "year": "2027",
         "text": "이건호, 윤다은 석사과정 입학"
@@ -9197,7 +9201,7 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-18T08:28:13.775Z",
+  "updatedAt": "2026-12-18T08:32:18.286Z",
   "activities": [
     {
       "date": "2026-12-16",
