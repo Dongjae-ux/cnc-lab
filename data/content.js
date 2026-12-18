@@ -1,4 +1,4 @@
-/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 18. 오후 1:34:59 GitHub에 올림)
+/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 18. 오후 1:36:22 GitHub에 올림)
    직접 고치는 방법은 README.md 참고. */
 window.SITE_DATA = {
   "lab": {
@@ -169,24 +169,24 @@ window.SITE_DATA = {
           "**2005.Apr**, Ho Chi Minh City University of Technology, B.Eng., Dept. of Environmental Engineering"
         ],
         "interests": [
-          "▪\tWaste-to-Energy, Bioenergy and Resource Recovery",
-          "▪\tAdvanced Water and Wastewater Treatment and Reuse",
-          "▪\tEnvironmental Nanotechnology and Functional Materials",
-          "▪\tEmerging Contaminants, Micro- and Nanoplastics and Environmental Remediation",
-          "▪\tAI-Driven Environmental Engineering and Circular Economy"
+          "Waste-to-Energy, Bioenergy and Resource Recovery",
+          "Advanced Water and Wastewater Treatment and Reuse",
+          "Environmental Nanotechnology and Functional Materials",
+          "Emerging Contaminants, Micro- and Nanoplastics and Environmental Remediation",
+          "AI-Driven Environmental Engineering and Circular Economy"
         ],
         "activities": [
-          "▪\tKGU NOVA Luminary Award, 2026",
-          "▪\tWorld’s Top 2% Scientists (Stanford University/Elsevier), 2020–2026",
-          "▪\tKyonggi University Award for Research Excellence, 2026",
-          "▪\tKyonggi University Outstanding Academic Achievement Award, 2021, 2022, 2025, 2026",
-          "▪\tAssociate Editor (Bioenergy and Biofuels), Frontiers in Energy Research",
-          "▪\tEditorial Board Member: Sustainable Chemistry One World; Membranes (MDPI); Materials for the Environment (Scilight); International Journal of Marine Science and Technology",
-          "▪\tGuest Editor: Bioresource Technology Reports, Journal of Water Process Engineering, Nano-Structures & Nano-Objects, Progress in Organic Coatings, among others",
-          "▪\tBook Editor, Elsevier and Springer",
-          "▪\tReviewer for leading journals, including Nature Communications, Water Research, Journal of Hazardous Materials, Bioresource Technology and Journal of Membrane Science",
-          "▪\tGrant assessor: Australian Research Council (ARC), Mitacs (Canada), NAFOSTED (Vietnam), FONDECYT (Chile) and NRF (South Africa)",
-          "▪\tExternal Ph.D. examiner: Universities in New Zealand, India, Korea and Taiwan"
+          "KGU NOVA Luminary Award, 2026",
+          "World’s Top 2% Scientists (Stanford University/Elsevier), 2020–2026",
+          "Kyonggi University Award for Research Excellence, 2026",
+          "Kyonggi University Outstanding Academic Achievement Award, 2021, 2022, 2025, 2026",
+          "Associate Editor (Bioenergy and Biofuels), Frontiers in Energy Research",
+          "Editorial Board Member: Sustainable Chemistry One World; Membranes (MDPI); Materials for the Environment (Scilight); International Journal of Marine Science and Technology",
+          "Guest Editor: Bioresource Technology Reports, Journal of Water Process Engineering, Nano-Structures & Nano-Objects, Progress in Organic Coatings, among others",
+          "Book Editor, Elsevier and Springer",
+          "Reviewer for leading journals, including Nature Communications, Water Research, Journal of Hazardous Materials, Bioresource Technology and Journal of Membrane Science",
+          "Grant assessor: Australian Research Council (ARC), Mitacs (Canada), NAFOSTED (Vietnam), FONDECYT (Chile) and NRF (South Africa)",
+          "External Ph.D. examiner: Universities in New Zealand, India, Korea and Taiwan"
         ],
         "research": [
           "**Google scholar** https://scholar.google.com/citations?user=FLpKLI0AAAAJ&hl=en",
@@ -9197,7 +9197,7 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-18T04:34:59.697Z",
+  "updatedAt": "2026-12-18T04:36:22.122Z",
   "activities": [
     {
       "date": "2026-12-16",
