@@ -1,4 +1,4 @@
-/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 17. 오후 10:30:18 GitHub에 올림)
+/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 18. 오전 9:04:44 GitHub에 올림)
    직접 고치는 방법은 README.md 참고. */
 window.SITE_DATA = {
   "lab": {
@@ -17,7 +17,7 @@ window.SITE_DATA = {
   "home": {
     "heroSmall": "Welcome to",
     "heroTitle": "C&C Laboratory",
-    "heroText": "C&C 연구실은 기후변화 대응과 탄소중립을 위한 환경기술을 개발하고, 폐자원의 자원화와 바이오에너지 생산을 연구합니다. 전과정평가(LCA)를 기반으로 기업의 환경영향을 분석하고 맞춤형 ESG 전략을 제시합니다. 또한 인공지능(AI)과 환경공학을 융합하여 환경공정의 성능을 예측하고 최적화하는 연구를 수행합니다.",
+    "heroText": "C&C 연구실은 기후변화 대응과 탄소중립을 위한 환경기술을 개발하고, 폐자원의 자원화와 바이오에너지 생산을 연구합니다. \n전과정평가(LCA)를 기반으로 기업의 환경영향을 분석하고 맞춤형 ESG 전략을 제시합니다. \n또한 인공지능(AI)과 환경공학을 융합하여 환경공정의 성능을 예측하고 최적화하는 연구를 수행합니다.",
     "revealText": "Welcome to C&C",
     "recentPapersTitle": "Publications",
     "recentPapersCount": 4,
@@ -9066,7 +9066,7 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-17T13:30:18.591Z",
+  "updatedAt": "2026-12-18T00:04:44.615Z",
   "activities": [
     {
       "date": "2026-12-16",
