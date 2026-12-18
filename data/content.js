@@ -1,4 +1,4 @@
-/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 18. 오전 10:10:12 GitHub에 올림)
+/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 18. 오전 10:25:13 GitHub에 올림)
    직접 고치는 방법은 README.md 참고. */
 window.SITE_DATA = {
   "lab": {
@@ -98,7 +98,7 @@ window.SITE_DATA = {
         "nameEn": "SoonWoongChang",
         "role": "professor",
         "title": "정교수 / Professor",
-        "photo": "assets/uploads/mxosh45z-0.png",
+        "photo": "assets/uploads/mxsb3b6t-0.png",
         "email": "swchang@kyonggi.ac.kr",
         "phone": "010-2268-9739",
         "office": "경기대학교 리서치센터 302호",
@@ -9175,7 +9175,7 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-18T01:10:12.094Z",
+  "updatedAt": "2026-12-18T01:25:13.488Z",
   "activities": [
     {
       "date": "2026-12-16",
