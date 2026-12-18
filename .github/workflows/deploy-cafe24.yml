@@ -1,0 +1,54 @@
+# 카페24 호스팅(cnclab1.mycafe24.com = cnclab.kyonggi.ac.kr)으로 자동 배포
+# - main 이 바뀔 때마다(관리자 페이지의 "GitHub에 올리기" 포함) 바뀐 파일만 FTP 로 올립니다.
+# - 저장소 Settings → Secrets and variables → Actions 에 CAFE24_FTP_PASSWORD 가 없으면 아무것도 하지 않습니다.
+# - 올릴 폴더는 Variables 의 CAFE24_DIR 로 정합니다. 없으면 시험용 /www/new/ (= cnclab.kyonggi.ac.kr/new/).
+#   새 홈페이지를 정식으로 열 때 CAFE24_DIR 을 /www/ 로 바꾸면 됩니다.
+name: Deploy to Cafe24
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: cafe24-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Cafe24 settings
+        id: chk
+        env:
+          FTP_PASSWORD: ${{ secrets.CAFE24_FTP_PASSWORD }}
+        run: |
+          if [ -z "$FTP_PASSWORD" ]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::CAFE24_FTP_PASSWORD 시크릿이 없어서 카페24 배포를 건너뜁니다."
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.chk.outputs.ready == 'true'
+
+      - name: Upload changed files by FTP
+        if: steps.chk.outputs.ready == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.CAFE24_FTP_SERVER || 'cnclab1.mycafe24.com' }}
+          username: ${{ secrets.CAFE24_FTP_USERNAME || 'cnclab1' }}
+          password: ${{ secrets.CAFE24_FTP_PASSWORD }}
+          protocol: ftp
+          port: 21
+          local-dir: ./
+          server-dir: ${{ vars.CAFE24_DIR || '/www/new/' }}
+          timeout: 120000
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            .claude/**
+            README.md
+            .nojekyll
