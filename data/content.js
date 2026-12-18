@@ -1,4 +1,4 @@
-/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 18. 오후 2:38:33 GitHub에 올림)
+/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 18. 오후 3:17:44 GitHub에 올림)
    직접 고치는 방법은 README.md 참고. */
 window.SITE_DATA = {
   "lab": {
@@ -9197,15 +9197,19 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-18T05:38:33.489Z",
+  "updatedAt": "2026-12-18T06:17:44.124Z",
   "activities": [
     {
       "date": "2026-12-16",
       "title": "2026년 한국환경분석학회 추계학술대회",
-      "content": "으야야야",
-      "images": [
-        "assets/uploads/mxpqvkfy-0.jpg"
-      ]
+      "content": "",
+      "images": []
+    },
+    {
+      "date": "2026-12-02",
+      "title": "2026 대한민국 발명특허대전",
+      "content": "",
+      "images": []
     },
     {
       "date": "2026-11-11",
@@ -9217,9 +9221,13 @@ window.SITE_DATA = {
       "date": "2026-09-16",
       "title": "한국청정기술학회 2026년도 추계 총회 및 학술대회",
       "content": "",
-      "images": [
-        "assets/uploads/mxpqvmmo-1.jpg"
-      ]
+      "images": []
+    },
+    {
+      "date": "2026-08-26",
+      "title": "2026 한국토양비료학회 제58차 총회 및 국제학술대회",
+      "content": "",
+      "images": []
     },
     {
       "date": "2026-08-20",
@@ -9234,17 +9242,22 @@ window.SITE_DATA = {
       "images": []
     },
     {
+      "date": "2026-07-03",
+      "title": "환경분야 특성화대학원 육성사업 상반기 성과 공유회",
+      "content": "",
+      "images": []
+    },
+    {
+      "date": "2026-06-17",
+      "title": "지구로운 캠퍼스 조성 추진단 활동",
+      "content": "",
+      "images": []
+    },
+    {
       "date": "2026-06-15",
       "title": "호주 브리즈번 연수",
       "content": "",
-      "images": [
-        "assets/uploads/mxsjkeri-0.jpg",
-        "assets/uploads/mxsjkg8s-1.jpg",
-        "assets/uploads/mxsjkifk-2.jpg",
-        "assets/uploads/mxsjkkd8-3.jpg",
-        "assets/uploads/mxsjkmbr-4.jpg",
-        "assets/uploads/mxsjko8z-5.jpg"
-      ]
+      "images": []
     },
     {
       "date": "2026-05-27",
@@ -9256,65 +9269,43 @@ window.SITE_DATA = {
       "date": "2026-05-13",
       "title": "2026년 한국냄새환경학회 제46회 정기학술대회",
       "content": "",
-      "images": [
-        "assets/uploads/mxpqvohe-2.jpg",
-        "assets/uploads/mxpqvqcs-3.jpg"
-      ]
+      "images": []
     },
     {
       "date": "2026-05-07",
       "title": "2026년 한국환경분석학회 춘계학술대회",
       "content": "",
-      "images": [
-        "assets/uploads/mxpqvs1f-4.jpg",
-        "assets/uploads/mxpqvtod-5.jpg"
-      ]
+      "images": []
     },
     {
       "date": "2026-03-18",
       "title": "한국청정기술학회 2026년도 춘계 총회 및 학술대회",
       "content": "",
-      "images": [
-        "assets/uploads/mxpqvvi6-6.jpg"
-      ]
+      "images": []
     },
     {
       "date": "2025-12-23",
       "title": "2025년 C&C Lab Membership training",
       "content": "",
-      "images": [
-        "assets/uploads/mxpqvxhc-7.jpg"
-      ]
+      "images": []
     },
     {
       "date": "2025-11-13",
       "title": "2025년 한국폐기물자원순환학회 추계학술대회",
       "content": "",
-      "images": [
-        "assets/uploads/mxpqvz3s-8.jpg"
-      ]
+      "images": []
     },
     {
       "date": "2025-09-24",
       "title": "한국청정기술학회 2025년도 추계총회 및 학술대회",
       "content": "",
-      "images": [
-        "assets/uploads/mxpqw0nz-9.jpg",
-        "assets/uploads/mxpqw24c-10.jpg",
-        "assets/uploads/mxpqw3s5-11.jpg",
-        "assets/uploads/mxpqw5ae-12.jpg"
-      ]
+      "images": []
     },
     {
       "date": "2025-08-27",
       "title": "2025 한국토양비료학회 제57차 총회 및 정기학술대회",
       "content": "",
-      "images": [
-        "assets/uploads/mxpqw77j-13.jpg",
-        "assets/uploads/mxpqw97w-14.jpg",
-        "assets/uploads/mxpqwaqk-15.jpg",
-        "assets/uploads/mxpqwco3-16.jpg"
-      ]
+      "images": []
     },
     {
       "date": "2025-07-10",
