@@ -1,4 +1,4 @@
-/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 18. 오후 5:26:30 GitHub에 올림)
+/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 18. 오후 5:28:13 GitHub에 올림)
    직접 고치는 방법은 README.md 참고. */
 window.SITE_DATA = {
   "lab": {
@@ -9175,7 +9175,7 @@ window.SITE_DATA = {
   "information": {
     "addressKo": "(16227) 경기도 수원시 영통구 광교산로 154-42 경기대학교 리서치센터 312호",
     "addressEn": "154-42 Gwanggyosan-ro, Yeongtong-gu, Suwon-si, Gyeonggi-do, Republic of Korea",
-    "phone": "010-6417-2289",
+    "phone": "",
     "fax": "",
     "email": "cine23@kyonggi.ac.kr",
     "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m5!3m3!1m2!1s0x357b5b12ca0f034b%3A0x3231c261abc3fd89!2z6rK96riw64yA7ZWZ6rWQIOumrOyEnOy5mOyEvO2EsA!5e0!3m2!1sko!2skr!4v1797512697656!5m2!1sko!2skr",
@@ -9184,7 +9184,7 @@ window.SITE_DATA = {
       "버스: 경기대학교 정문/후문 정류장 하차",
       "자가용: 경기대학교 정문 진입 후 공학관 주차장 이용"
     ],
-    "recruit": "C&C 연구실은 탄소중립과 자원순환 기술에 관심 있는 대학원생(석사·박사) 및 학부연구생을 상시 모집하고 있습니다. 이메일 또는 문자로 간단한 자기소개와 이력서를 보내주세요.\n 차재훈 Lab manager(010-3540-1896) 으로 연락바랍니다."
+    "recruit": "C&C 연구실은 탄소중립과 자원순환 기술에 관심 있는 대학원생(석사·박사) 및 학부연구생을 상시 모집하고 있습니다. 관심있는 학생들은 교수님께 이메일을 보내거나 상담 요청 바랍니다."
   },
   "familySites": [
     {
@@ -9197,7 +9197,7 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-18T08:26:30.340Z",
+  "updatedAt": "2026-12-18T08:28:13.775Z",
   "activities": [
     {
       "date": "2026-12-16",
