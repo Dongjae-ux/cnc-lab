@@ -41,10 +41,8 @@ jobs:
         run: |
           for d in "" "www/"; do
             echo "== ftp://$FTP_HOST/$d"
-            curl -s --max-time 30 --list-only --user "$FTP_USER:$FTP_PASSWORD" "ftp://$FTP_HOST/$d" | head -40 || true
+            curl -v --max-time 40 --list-only --user "$FTP_USER:$FTP_PASSWORD" "ftp://$FTP_HOST/$d" 2>&1 | grep -v -i "PASS" | head -60 || true
           done
-          echo "== PWD after login"
-          curl -s --max-time 30 --user "$FTP_USER:$FTP_PASSWORD" -Q "PWD" "ftp://$FTP_HOST/" -o /dev/null -v 2>&1 | grep -E '^< 257' || true
 
       - uses: actions/checkout@v4
         if: steps.chk.outputs.ready == 'true'
