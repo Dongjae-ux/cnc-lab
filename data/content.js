@@ -1,4 +1,4 @@
-/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 18. 오전 9:38:44 GitHub에 올림)
+/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 18. 오전 9:41:52 GitHub에 올림)
    직접 고치는 방법은 README.md 참고. */
 window.SITE_DATA = {
   "lab": {
@@ -401,11 +401,109 @@ window.SITE_DATA = {
         "studentId": "19학번"
       },
       {
-        "nameKo": "윤석사",
-        "nameEn": "Seok-sa Yoon",
+        "nameKo": "방동규",
+        "nameEn": "Donggyu Bang",
         "degree": "M.S. 2025",
-        "current": "OO Engineering Co., Ltd.",
-        "studentId": "2023"
+        "current": "Hanyang University Ph.D. program",
+        "studentId": "17학번"
+      },
+      {
+        "studentId": "",
+        "nameKo": "",
+        "nameEn": "",
+        "degree": "M.S. 20",
+        "current": ""
+      },
+      {
+        "studentId": "",
+        "nameKo": "",
+        "nameEn": "",
+        "degree": "",
+        "current": ""
+      },
+      {
+        "studentId": "",
+        "nameKo": "",
+        "nameEn": "",
+        "degree": "",
+        "current": ""
+      },
+      {
+        "studentId": "",
+        "nameKo": "",
+        "nameEn": "",
+        "degree": "",
+        "current": ""
+      },
+      {
+        "studentId": "",
+        "nameKo": "",
+        "nameEn": "",
+        "degree": "",
+        "current": ""
+      },
+      {
+        "studentId": "",
+        "nameKo": "",
+        "nameEn": "",
+        "degree": "",
+        "current": ""
+      },
+      {
+        "studentId": "",
+        "nameKo": "",
+        "nameEn": "",
+        "degree": "",
+        "current": ""
+      },
+      {
+        "studentId": "",
+        "nameKo": "",
+        "nameEn": "",
+        "degree": "",
+        "current": ""
+      },
+      {
+        "studentId": "",
+        "nameKo": "",
+        "nameEn": "",
+        "degree": "",
+        "current": ""
+      },
+      {
+        "studentId": "",
+        "nameKo": "",
+        "nameEn": "",
+        "degree": "",
+        "current": ""
+      },
+      {
+        "studentId": "",
+        "nameKo": "",
+        "nameEn": "",
+        "degree": "",
+        "current": ""
+      },
+      {
+        "studentId": "",
+        "nameKo": "",
+        "nameEn": "",
+        "degree": "",
+        "current": ""
+      },
+      {
+        "studentId": "",
+        "nameKo": "",
+        "nameEn": "",
+        "degree": "",
+        "current": ""
+      },
+      {
+        "studentId": "",
+        "nameKo": "",
+        "nameEn": "",
+        "degree": "",
+        "current": ""
       }
     ]
   },
@@ -9075,7 +9173,7 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-18T00:38:44.738Z",
+  "updatedAt": "2026-12-18T00:41:52.612Z",
   "activities": [
     {
       "date": "2026-12-16",
