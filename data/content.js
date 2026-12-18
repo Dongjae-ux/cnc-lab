@@ -1,4 +1,4 @@
-/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 18. 오전 9:14:49 GitHub에 올림)
+/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 18. 오전 9:18:52 GitHub에 올림)
    직접 고치는 방법은 README.md 참고. */
 window.SITE_DATA = {
   "lab": {
@@ -209,7 +209,7 @@ window.SITE_DATA = {
         "nameEn": "Kim Sung Chul",
         "role": "professor",
         "title": "",
-        "photo": "assets/uploads/mxs8ksbc-0.png",
+        "photo": "assets/uploads/mxs8l71p-0.png",
         "email": "kmac40@kyonggi.ac.kr",
         "phone": "-",
         "office": "-",
@@ -228,21 +228,24 @@ window.SITE_DATA = {
         "nameEn": "Cho Seok gyun",
         "role": "professor",
         "title": "교수 / Professor",
-        "photo": "assets/uploads/mxpfzaas-0.png",
+        "photo": "assets/uploads/mxs8q0sl-0.jpg",
         "email": "-",
         "phone": "-",
         "office": "-",
         "profile": [
-          "-"
+          "**2026.Jan – Present** Kyonggi University, Concurrent Professor",
+          "**2020.Feb** Hanyang University, Professional Doctorate in Law"
         ],
         "interests": [
-          "-"
+          "Environmental Policy",
+          "Environmental Law",
+          "AI Data center"
         ],
         "activities": [
           "-"
         ],
         "since": "-",
-        "topic": "-"
+        "topic": "Environmental Policy and Law"
       },
       {
         "nameKo": "안정윤",
@@ -9069,7 +9072,7 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-18T00:14:49.393Z",
+  "updatedAt": "2026-12-18T00:18:52.949Z",
   "activities": [
     {
       "date": "2026-12-16",
