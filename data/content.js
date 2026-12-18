@@ -1,4 +1,4 @@
-/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 18. 오전 10:36:44 GitHub에 올림)
+/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 18. 오전 11:25:29 GitHub에 올림)
    직접 고치는 방법은 README.md 참고. */
 window.SITE_DATA = {
   "lab": {
@@ -396,6 +396,90 @@ window.SITE_DATA = {
     ],
     "alumni": [
       {
+        "studentId": "",
+        "nameKo": "",
+        "nameEn": "",
+        "degree": "",
+        "current": ""
+      },
+      {
+        "studentId": "",
+        "nameKo": "",
+        "nameEn": "",
+        "degree": "",
+        "current": ""
+      },
+      {
+        "studentId": "",
+        "nameKo": "",
+        "nameEn": "",
+        "degree": "",
+        "current": ""
+      },
+      {
+        "studentId": "",
+        "nameKo": "",
+        "nameEn": "",
+        "degree": "",
+        "current": ""
+      },
+      {
+        "studentId": "",
+        "nameKo": "",
+        "nameEn": "",
+        "degree": "",
+        "current": ""
+      },
+      {
+        "studentId": "",
+        "nameKo": "",
+        "nameEn": "",
+        "degree": "",
+        "current": ""
+      },
+      {
+        "studentId": "",
+        "nameKo": "",
+        "nameEn": "",
+        "degree": "",
+        "current": ""
+      },
+      {
+        "studentId": "",
+        "nameKo": "",
+        "nameEn": "",
+        "degree": "",
+        "current": ""
+      },
+      {
+        "studentId": "",
+        "nameKo": "",
+        "nameEn": "",
+        "degree": "",
+        "current": ""
+      },
+      {
+        "studentId": "",
+        "nameKo": "",
+        "nameEn": "",
+        "degree": "",
+        "current": ""
+      },
+      {
+        "studentId": "11학번",
+        "nameKo": "김태영",
+        "nameEn": "Tae Young Kim",
+        "degree": "M.S.2019",
+        "current": ""
+      },
+      {
+        "studentId": "12학번",
+        "nameKo": "",
+        "nameEn": "JeongYoon Ahn",
+        "degree": "Ph.D. 2020",
+        "current": "Kyonggi University Research Professor"
+      },
+      {
         "nameKo": "임가영",
         "nameEn": "Ga Young Lim",
         "degree": "M.S. 2025",
@@ -422,13 +506,6 @@ window.SITE_DATA = {
         "nameEn": "YeonHee Ro",
         "degree": "M.S. 2021",
         "current": "Korea Research Institute of Chemical Technology, Postdoc"
-      },
-      {
-        "studentId": "14학번",
-        "nameKo": "정석주",
-        "nameEn": "SeokJoo Chung",
-        "degree": "M.S. 2019",
-        "current": "Chemical Company"
       }
     ]
   },
@@ -9098,7 +9175,7 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-18T01:36:44.450Z",
+  "updatedAt": "2026-12-18T02:25:29.343Z",
   "activities": [
     {
       "date": "2026-12-16",
