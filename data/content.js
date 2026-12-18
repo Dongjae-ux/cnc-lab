@@ -1,4 +1,4 @@
-/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 18. 오전 10:25:13 GitHub에 올림)
+/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 18. 오전 10:31:40 GitHub에 올림)
    직접 고치는 방법은 README.md 참고. */
 window.SITE_DATA = {
   "lab": {
@@ -154,7 +154,7 @@ window.SITE_DATA = {
         "nameEn": "Nguyen D. Duc",
         "role": "professor",
         "title": "부교수 /Associate Professor",
-        "photo": "assets/uploads/mxpflx2c-0.png",
+        "photo": "assets/uploads/mxsbbl9o-0.png",
         "email": "nguyensyduc@gmail.com",
         "phone": "010-4022-3979",
         "office": "",
@@ -9175,7 +9175,7 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-18T01:25:13.488Z",
+  "updatedAt": "2026-12-18T01:31:40.879Z",
   "activities": [
     {
       "date": "2026-12-16",
