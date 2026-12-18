@@ -2043,13 +2043,13 @@ window.SITE_DATA = {
     },
     {
       "type": "dom_patent",
-      "year": 2024,
-      "title": "이산화탄소 및 수소를 이용한 에탄올 생산용 생물반응기",
-      "authors": "홍길동, 김연구",
-      "venue": "대한민국 특허 제10-0000000호",
-      "link": "",
+      "year": 2025,
+      "title": "신규한 바실러스 속 React3T 균주 및 이의 용도",
+      "authors": "정우진",
+      "venue": "대한민국 특허 (2025.12.12)",
       "journal": "",
-      "image": ""
+      "image": "",
+      "link": ""
     },
     {
       "type": "dom_book",
@@ -9090,6 +9090,376 @@ window.SITE_DATA = {
       "journal": "",
       "image": "",
       "link": ""
+    },
+    {
+      "type": "dom_patent",
+      "year": 2025,
+      "title": "형광분광법 기반 용존유기물 분석을 통한 퇴·액비 부숙도 판정방법",
+      "authors": "장순웅, 정우진",
+      "venue": "대한민국 특허 (2025.11.07)",
+      "journal": "",
+      "image": "",
+      "link": ""
+    },
+    {
+      "type": "dom_patent",
+      "year": 2024,
+      "title": "이미지 기반으로 함수율을 예측하고 누출을 감지하는 유기성 폐기물 건조시스템",
+      "authors": "장순웅, 정우진",
+      "venue": "대한민국 등록특허 제10-2738801호 (출원 2022.08.23, 등록 2024.12.06)",
+      "journal": "",
+      "image": "",
+      "link": "https://patents.google.com/patent/KR102738801B1/ko"
+    },
+    {
+      "type": "dom_patent",
+      "year": 2024,
+      "title": "이미지 기반으로 함수율을 예측하는 유기성 폐기물 건조시스템",
+      "authors": "장순웅, 정우진",
+      "venue": "대한민국 등록특허 제10-2738799호 (출원 2022.08.23, 등록 2024.12.06)",
+      "journal": "",
+      "image": "",
+      "link": "https://patents.google.com/patent/KR102738799B1/ko"
+    },
+    {
+      "type": "dom_patent",
+      "year": 2022,
+      "title": "신규한 바실러스 속 React3 균주 및 이의 용도",
+      "authors": "정우진",
+      "venue": "대한민국 공개특허 제10-2024-0046337호 (출원 2022.09.30)",
+      "journal": "",
+      "image": "",
+      "link": "https://patents.google.com/patent/KR20240046337A/ko"
+    },
+    {
+      "type": "dom_patent",
+      "year": 2022,
+      "title": "신규한 바실러스 속 FW2 균주 및 이의 용도",
+      "authors": "정우진",
+      "venue": "대한민국 공개특허 제10-2024-0046336호 (출원 2022.09.30)",
+      "journal": "",
+      "image": "",
+      "link": "https://patents.google.com/patent/KR20240046336A/ko"
+    },
+    {
+      "type": "dom_patent",
+      "year": 2022,
+      "title": "바이오가스플랜트 통합운영관리 플랫폼 시스템",
+      "authors": "김진태, 신재권, 김광재, 양승연, 안천용, 배진호, 이규대, 장순웅, 정우진, 팜티홍반, 안정윤",
+      "venue": "대한민국 등록특허 제10-2348977호 (출원 2020.11.18, 등록 2022.01.11)",
+      "journal": "",
+      "image": "",
+      "link": "https://patents.google.com/patent/KR102348977B1/ko"
+    },
+    {
+      "type": "dom_patent",
+      "year": 2021,
+      "title": "생태공학기반 지능형 혐기성소화조 운영제어 시스템 및 이를 이용한 운영제어 방법",
+      "authors": "장순웅, 정우진",
+      "venue": "대한민국 등록특허 제10-2310035호 (출원 2020.11.18, 등록 2021.10.07)",
+      "journal": "",
+      "image": "",
+      "link": "https://patents.google.com/patent/KR102310035B1/ko"
+    },
+    {
+      "type": "dom_patent",
+      "year": 2021,
+      "title": "강우유출 시뮬레이션을 적용한 하수관거 차집시설의 모니터링 시스템",
+      "authors": "김진태, 신재권, 양승연, 안천용, 배진호, 이규대, 장순웅, 정우진, 팜티홍반, 안정윤",
+      "venue": "대한민국 등록특허 제10-2308308호 (출원 2020.11.12, 등록 2021.10.06)",
+      "journal": "",
+      "image": "",
+      "link": "https://patents.google.com/patent/KR102308308B1/ko"
+    },
+    {
+      "type": "dom_patent",
+      "year": 2021,
+      "title": "황화 수소 선택적 산화 반응 시스템",
+      "authors": "장순웅",
+      "venue": "대한민국 등록특허 제10-2276016호 (출원 2019.02.21, 등록 2021.07.12)",
+      "journal": "",
+      "image": "",
+      "link": "https://patents.google.com/patent/KR102276016B1/ko"
+    },
+    {
+      "type": "dom_patent",
+      "year": 2019,
+      "title": "VOCs 제거를 위한 일체형 전해공정시스템",
+      "authors": "장순웅, 정우진",
+      "venue": "대한민국 등록특허 제10-1995925호 (출원 2016.11.16, 등록 2019.07.04)",
+      "journal": "",
+      "image": "",
+      "link": "https://patents.google.com/patent/KR101995925B1/ko"
+    },
+    {
+      "type": "dom_patent",
+      "year": 2017,
+      "title": "이산화탄소 메탄화 촉매 및 이의 제조 방법",
+      "authors": "장순웅",
+      "venue": "대한민국 공개특허 제10-2018-0116000호 (출원 2017.04.14)",
+      "journal": "",
+      "image": "",
+      "link": "https://patents.google.com/patent/KR20180116000A/ko"
+    },
+    {
+      "type": "dom_patent",
+      "year": 2019,
+      "title": "인공지능 기반 혐기성소화 운영결과 예측 방법",
+      "authors": "장순웅",
+      "venue": "대한민국 특허 (2019.04.22)",
+      "journal": "",
+      "image": "",
+      "link": ""
+    },
+    {
+      "type": "dom_patent",
+      "year": 2018,
+      "title": "이산화탄소 환원조를 포함하는 하폐수처리시설에서의 에너지 생산방법",
+      "authors": "안상우, 장순웅, 김성수",
+      "venue": "대한민국 등록특허 제10-1915261호 (출원 2017.05.17, 등록 2018.11.29)",
+      "journal": "",
+      "image": "",
+      "link": "https://patents.google.com/patent/KR101915261B1/ko"
+    },
+    {
+      "type": "dom_patent",
+      "year": 2018,
+      "title": "가스순환을 통한 유기성 폐기물의 혐기성 소화장치 및 방법",
+      "authors": "장순웅, 정성엽",
+      "venue": "대한민국 등록특허 제10-1906356호 (출원 2016.06.21, 등록 2018.10.10)",
+      "journal": "",
+      "image": "",
+      "link": "https://patents.google.com/patent/KR101906356B1/ko"
+    },
+    {
+      "type": "dom_patent",
+      "year": 2018,
+      "title": "침지형 피코시아닌 센서를 이용한 통합 모니터링 시스템",
+      "authors": "김래진, 김민한, 이정아, 장순웅, 김종명",
+      "venue": "대한민국 등록특허 제10-1898712호 (출원 2018.04.10, 등록 2018.09.13)",
+      "journal": "",
+      "image": "",
+      "link": "https://patents.google.com/patent/KR101898712B1/ko"
+    },
+    {
+      "type": "dom_patent",
+      "year": 2018,
+      "title": "휘발성 유기 화합물 제거를 위한 통합 전해 처리 장치",
+      "authors": "장순웅",
+      "venue": "대한민국 등록특허 제10-1895878호 (출원 2017.12.22, 등록 2018.09.07)",
+      "journal": "",
+      "image": "",
+      "link": "https://patents.google.com/patent/KR101895878B1/ko"
+    },
+    {
+      "type": "dom_patent",
+      "year": 2018,
+      "title": "황화수소 선택적 산화 촉매 제조 방법",
+      "authors": "장순웅",
+      "venue": "대한민국 공개특허 제10-2020-0020489호 (출원 2018.08.17)",
+      "journal": "",
+      "image": "",
+      "link": "https://patents.google.com/patent/KR20200020489A/ko"
+    },
+    {
+      "type": "dom_patent",
+      "year": 2018,
+      "title": "유분폐기물 및 하수슬러지의 복합 가용화 공정을 포함한 혐기성 소화 시스템",
+      "authors": "장순웅",
+      "venue": "대한민국 공개특허 제10-2020-0013399호 (출원 2018.07.30)",
+      "journal": "",
+      "image": "",
+      "link": "https://patents.google.com/patent/KR20200013399A/ko"
+    },
+    {
+      "type": "dom_patent",
+      "year": 2018,
+      "title": "피코시아닌 측정 장치 및 방법",
+      "authors": "이정아, 장순웅, 김래진, 김종명",
+      "venue": "대한민국 등록특허 제10-1878385호 (출원 2017.11.17, 등록 2018.07.16)",
+      "journal": "",
+      "image": "",
+      "link": "https://patents.google.com/patent/KR101878385B1/ko"
+    },
+    {
+      "type": "dom_patent",
+      "year": 2018,
+      "title": "유기물 부하량 대비 혐기성소화조 효율 및 운영인자의 안전진단 프로그램",
+      "authors": "장순웅",
+      "venue": "대한민국 특허 (2018.06.15)",
+      "journal": "",
+      "image": "",
+      "link": ""
+    },
+    {
+      "type": "dom_patent",
+      "year": 2018,
+      "title": "유분폐기물 및 하수슬러지의 혐기성소화 처리를 위한 복합가용화 시스템",
+      "authors": "장순웅, 정우진",
+      "venue": "대한민국 공개특허 제10-2019-0127280호 (출원 2018.05.04)",
+      "journal": "",
+      "image": "",
+      "link": "https://patents.google.com/patent/KR20190127280A/ko"
+    },
+    {
+      "type": "dom_patent",
+      "year": 2018,
+      "title": "하수슬러지의 물리 및 저온열처리 복합 가용화 시스템",
+      "authors": "장순웅, 정우진",
+      "venue": "대한민국 공개특허 제10-2019-0127278호 (출원 2018.05.04)",
+      "journal": "",
+      "image": "",
+      "link": "https://patents.google.com/patent/KR20190127278A/ko"
+    },
+    {
+      "type": "dom_patent",
+      "year": 2018,
+      "title": "디스크 형태의 이산화탄소 메탄화 촉매 및 이의 제조방법",
+      "authors": "장순웅",
+      "venue": "대한민국 공개특허 제10-2019-0099951호 (출원 2018.02.20)",
+      "journal": "",
+      "image": "",
+      "link": "https://patents.google.com/patent/KR20190099951A/ko"
+    },
+    {
+      "type": "dom_patent",
+      "year": 2018,
+      "title": "알갱이 형태의 이산화탄소 메탄화 촉매 및 이의 제조방법",
+      "authors": "장순웅",
+      "venue": "대한민국 공개특허 제10-2019-0099950호 (출원 2018.02.20)",
+      "journal": "",
+      "image": "",
+      "link": "https://patents.google.com/patent/KR20190099950A/ko"
+    },
+    {
+      "type": "dom_patent",
+      "year": 2018,
+      "title": "피코시아닌 추출 방법 및 장치",
+      "authors": "장순웅",
+      "venue": "대한민국 공개특허 제10-2019-0082572호 (출원 2018.01.02)",
+      "journal": "",
+      "image": "",
+      "link": "https://patents.google.com/patent/KR20190082572A/ko"
+    },
+    {
+      "type": "dom_patent",
+      "year": 2017,
+      "title": "탄소나노섬유를 이용한 전극의 제조방법 및 이를 이용하여 제조된 전극",
+      "authors": "장순웅, 정우진",
+      "venue": "대한민국 공개특허 제10-2018-0048433호",
+      "journal": "",
+      "image": "",
+      "link": "https://patents.google.com/patent/KR20180048433A/ko"
+    },
+    {
+      "type": "dom_patent",
+      "year": 2017,
+      "title": "침지형 프로브 장치",
+      "authors": "장순웅",
+      "venue": "대한민국 특허 (2017.11.17)",
+      "journal": "",
+      "image": "",
+      "link": ""
+    },
+    {
+      "type": "dom_patent",
+      "year": 2017,
+      "title": "매립지의 황화수소 발생 억제제 주입장치",
+      "authors": "전은정, 심낙종, 류돈식, 장순웅, 정재훈, 정성엽, 안상우",
+      "venue": "대한민국 등록특허 제10-1722416호 (출원 2016.02.29, 등록 2017.04.03)",
+      "journal": "",
+      "image": "",
+      "link": "https://patents.google.com/patent/KR101722416B1/ko"
+    },
+    {
+      "type": "dom_patent",
+      "year": 2017,
+      "title": "매립지의 황화수소 발생 제어시스템",
+      "authors": "전은정, 류돈식, 김윤희, 장순웅, 문대헌, 정성엽, 안상우",
+      "venue": "대한민국 등록특허 제10-1713260호 (출원 2016.03.02, 등록 2017.03.31)",
+      "journal": "",
+      "image": "",
+      "link": "https://patents.google.com/patent/KR101713260B1/ko"
+    },
+    {
+      "type": "dom_patent",
+      "year": 2017,
+      "title": "미생물 연료전지의 금속코팅 탄소기반 나노섬유 전극 개발",
+      "authors": "장순웅",
+      "venue": "대한민국 공개특허 제10-2018-0096953호 (출원 2017.02.22)",
+      "journal": "",
+      "image": "",
+      "link": "https://patents.google.com/patent/KR20180096953A/ko"
+    },
+    {
+      "type": "dom_patent",
+      "year": 2017,
+      "title": "탄소가 함유된 나노섬유를 적용한 미생물 연료전지",
+      "authors": "장순웅",
+      "venue": "대한민국 공개특허 제10-2018-0092073호 (출원 2017.02.08)",
+      "journal": "",
+      "image": "",
+      "link": "https://patents.google.com/patent/KR20180092073A/ko"
+    },
+    {
+      "type": "dom_patent",
+      "year": 2015,
+      "title": "초음파 가습기",
+      "authors": "장순웅, 이시진, 정성엽, 안상우",
+      "venue": "대한민국 등록특허 제10-1478428호 (출원 2013.03.07, 등록 2015.01.02)",
+      "journal": "",
+      "image": "",
+      "link": "https://patents.google.com/patent/KR101478428B1/ko"
+    },
+    {
+      "type": "dom_patent",
+      "year": 2012,
+      "title": "유기성 폐기물의 고온 습식-건식 병렬 혐기성 소화장치 및 방법",
+      "authors": "조흥렬, 이재선, 장순웅, 이시진",
+      "venue": "대한민국 등록특허 제10-1123854호 (출원 2011.11.25, 등록 2012.03.16)",
+      "journal": "",
+      "image": "",
+      "link": "https://patents.google.com/patent/KR101123854B1/ko"
+    },
+    {
+      "type": "dom_patent",
+      "year": 2010,
+      "title": "복합소재 광촉매 졸 및 그 제조방법",
+      "authors": "장순웅, 이시진, 조일형",
+      "venue": "대한민국 등록특허 제10-0980516호 (출원 2008.08.27, 등록 2010.09.06)",
+      "journal": "",
+      "image": "",
+      "link": "https://patents.google.com/patent/KR100980516B1/ko"
+    },
+    {
+      "type": "dom_patent",
+      "year": 2010,
+      "title": "건식 유기성 폐기물 처리장치 및 방법",
+      "authors": "최우영, 장순웅, 이시진, 양인석",
+      "venue": "대한민국 등록특허 제10-0983608호 (출원 2010.06.21, 등록 2010.09.27)",
+      "journal": "",
+      "image": "",
+      "link": "https://patents.google.com/patent/KR100983608B1/ko"
+    },
+    {
+      "type": "dom_patent",
+      "year": 2010,
+      "title": "항균성 광촉매, 광촉매 도포 항균 제품 및 그 제조방법",
+      "authors": "이시진, 장순웅, 조일형",
+      "venue": "대한민국 등록특허 제10-0956843호 (출원 2008.08.14, 등록 2010.05.11)",
+      "journal": "",
+      "image": "",
+      "link": "https://patents.google.com/patent/KR100956843B1/ko"
+    },
+    {
+      "type": "dom_patent",
+      "year": 2007,
+      "title": "토양 오염물질의 정화장치 및 그 정화방법",
+      "authors": "장순웅",
+      "venue": "대한민국 공개특허 제10-2009-0008844호 (출원 2007.07.19)",
+      "journal": "",
+      "image": "",
+      "link": "https://patents.google.com/patent/KR20090008844A/ko"
     }
   ],
   "projects": [
@@ -9197,7 +9567,7 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-18T08:47:32.406Z",
+  "updatedAt": "2026-12-18T08:55:22.127Z",
   "activities": [
     {
       "date": "2026-12-16",

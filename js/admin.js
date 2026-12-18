@@ -79,10 +79,10 @@
   const ROLE_OPTS = [["professor", "Professor (교수)"], ["postdoc", "Post-doc / Researcher (연구원)"], ["phd", "Ph.D. Student (박사과정)"], ["ms", "M.S. Student (석사과정)"], ["undergrad", "Undergraduate (학부연구생)"]];
   const ROLE_ORDER = ROLE_OPTS.map((r) => r[0]);
   const PUB_OPTS = [
-    ["dom_journal", "Paper (학술지 논문) - 국내"], ["int_journal", "Paper (학술지 논문) - 해외"],
-    ["dom_conf", "Conference - 국내"], ["int_conf", "Conference - 해외"],
-    ["dom_patent", "Patents - 국내"], ["int_patent", "Patents - 해외"],
-    ["dom_book", "Books - 국내"], ["int_book", "Books - 해외"],
+    ["int_journal", "Paper (학술지 논문) - 해외"], ["dom_journal", "Paper (학술지 논문) - 국내"],
+    ["int_conf", "Conference - 해외"], ["dom_conf", "Conference - 국내"],
+    ["int_patent", "Patents - 해외"], ["dom_patent", "Patents - 국내"],
+    ["int_book", "Books - 해외"], ["dom_book", "Books - 국내"],
   ];
   const LEGACY_PUB = { patent: "dom_patent", book: "dom_book", report: "dom_book" };
   const STATUS_OPTS = [["current", "진행중"], ["previous", "완료"]];

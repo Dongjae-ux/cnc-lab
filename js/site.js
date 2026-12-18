@@ -94,7 +94,8 @@
     { id: "patent", label: "Patents" },
     { id: "book", label: "Books" },
   ];
-  const PUB_REGIONS = [{ id: "dom", label: "Domestic", ko: "국내" }, { id: "int", label: "International", ko: "해외" }];
+  // 화면에 나오는 순서: International(해외)이 위, Domestic(국내)이 아래
+  const PUB_REGIONS = [{ id: "int", label: "International", ko: "해외" }, { id: "dom", label: "Domestic", ko: "국내" }];
   const pubCat = (type) => String(type || "").split("_")[1] || "journal";
   const pubRegion = (type) => String(type || "").split("_")[0] === "int" ? "int" : "dom";
   const catLabel = (id) => (PUB_CATS.find((c) => c.id === id) || PUB_CATS[0]).label;
@@ -810,6 +811,7 @@
         ${tabsHtml(PUB_CATS, tab, "publication.html")}
         ${PUB_REGIONS.map((r) => {
           const mine = all.filter((p) => pubRegion(p.type) === r.id);
+          if (!mine.length && all.length) return "";   // 한쪽(예: 해외 특허)만 비어 있으면 그 칸은 숨김
           const more = `${base}&region=${r.id}`;
           return `
           <section class="pub-region" data-region="${r.id}">
