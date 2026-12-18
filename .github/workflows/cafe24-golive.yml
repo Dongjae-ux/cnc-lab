@@ -1,0 +1,74 @@
+# 카페24 정식 전환 (한 번만 수동 실행)
+# 옛 홈페이지(PHP) 파일을 지우지 않고 보관 폴더로 옮깁니다.
+#  - 가능하면 웹 루트 밖(/old_site_YYYYMMDD)으로 옮겨서 웹에서 아예 안 보이게 하고,
+#  - 그게 안 되면 웹 루트 안 _old_site_YYYYMMDD 로 옮긴 뒤 .htaccess 로 접근을 막습니다.
+# 시험용 /new/ 폴더는 지웁니다. 그 뒤 deploy-cafe24.yml 을 CAFE24_DIR=/www/ 로 실행하면 새 홈페이지가 올라갑니다.
+name: Cafe24 go-live (one-time)
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "옛 홈페이지를 보관 폴더로 옮기려면 MOVE 라고 입력"
+        required: true
+
+concurrency:
+  group: cafe24-deploy
+  cancel-in-progress: false
+
+jobs:
+  golive:
+    if: github.event.inputs.confirm == 'MOVE'
+    runs-on: ubuntu-latest
+    env:
+      FTP_HOST: ${{ secrets.CAFE24_FTP_SERVER || 'cnclab1.mycafe24.com' }}
+      FTP_USER: ${{ secrets.CAFE24_FTP_USERNAME || 'cnclab1' }}
+      FTP_PASSWORD: ${{ secrets.CAFE24_FTP_PASSWORD }}
+    steps:
+      - name: Install lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Move the old site out of the web root
+        run: |
+          set -euo pipefail
+          L() { lftp -u "$FTP_USER,$FTP_PASSWORD" -e "set ftp:ssl-allow no; set cmd:fail-exit yes; $1; bye" "$FTP_HOST"; }
+          STAMP=$(date -u +%Y%m%d)
+
+          echo "== web root before"
+          L "cd /www; cls -1a" | tee before.txt
+
+          # 보관 위치: 웹 루트 밖이 되면 거기, 아니면 웹 루트 안 + 접근 차단
+          if L "mkdir /old_site_$STAMP" 2>/dev/null; then
+            DEST="/old_site_$STAMP"
+          else
+            DEST="/www/_old_site_$STAMP"
+            L "mkdir $DEST"
+          fi
+          # 서버에 따라 "/" 가 곧 웹 루트일 수 있으므로, 웹 루트 목록에 보이는지로 판단
+          if L "cls -1a /www" | sed 's#/$##' | grep -qx "$(basename "$DEST")"; then INSIDE=1; else INSIDE=0; fi
+          echo "== archive folder: $DEST (inside web root: $INSIDE)"
+
+          CMDS="cd /www"
+          while IFS= read -r n; do
+            n="${n%/}"
+            case "$n" in
+              ""|"."|".."|"new"|_old_site_*|old_site_*|.ftp-deploy-sync-state.json) continue ;;
+            esac
+            CMDS="$CMDS; mv \"/www/$n\" \"$DEST/$n\""
+          done < before.txt
+          echo "== moving old files"
+          L "$CMDS"
+
+          if [ "$INSIDE" = 1 ]; then
+            printf 'Require all denied\n<IfModule !mod_authz_core.c>\nDeny from all\n</IfModule>\n' > .htaccess
+            : > index.html
+            L "cd $DEST; put .htaccess; put index.html"
+          fi
+
+          echo "== remove the test copy /www/new"
+          L "rm -r -f /www/new" || true
+
+          echo "== web root after"
+          L "cd /www; cls -1a"
+          echo "== archive"
+          L "cd $DEST; cls -1a" | head -50

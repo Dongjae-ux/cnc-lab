@@ -17,6 +17,6 @@ window.ADMIN_CONFIG = {
     branch: "main",
     dataFile: "data/content.js",
     uploadDir: "assets/uploads",  // 관리자 페이지에서 올린 사진이 저장되는 폴더
-    siteUrl: "https://dongjae-ux.github.io/cnc-lab/",
+    siteUrl: "http://cnclab.kyonggi.ac.kr/",
   },
 };

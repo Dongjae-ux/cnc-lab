@@ -120,12 +120,17 @@ assets/album/       Activity 사진을 직접 넣을 때 쓰는 곳 (관리자 �
 구글 지도에서 연구실 위치 검색 → 공유 → 지도 퍼가기 → `<iframe src="...">` 의 주소를
 `information.mapEmbedUrl` 에 붙여넣으면 Information 페이지에 지도가 나옵니다.
 
-## 인터넷 주소 (GitHub Pages)
+## 인터넷 주소
 
-- 홈페이지: https://dongjae-ux.github.io/cnc-lab/
-- 관리자: https://dongjae-ux.github.io/cnc-lab/admin.html
-- 저장소: https://github.com/Dongjae-ux/cnc-lab (Settings → Pages 에서 main 브랜치 / root 로 배포 중)
+- 홈페이지: http://cnclab.kyonggi.ac.kr/ (카페24 호스팅 cnclab1, 학교 DNS 가 이 서버를 가리킴)
+- 같은 홈페이지(GitHub Pages): https://dongjae-ux.github.io/cnc-lab/
+- 관리자: https://dongjae-ux.github.io/cnc-lab/admin.html (토큰 보호를 위해 https 인 이 주소만 씀. http 로 열면 여기로 이동)
+- 저장소: https://github.com/Dongjae-ux/cnc-lab
 
-저장소의 파일이 바뀌면 1~2분 뒤 홈페이지에 반영됩니다. 디자인(css, js, html)을 고친 뒤에는
-GitHub 저장소에 파일을 올리거나(웹에서 Add file → Upload files) git 으로 push 하면 됩니다.
-학교 서버로 옮길 때는 폴더를 그대로 복사하면 됩니다(그때는 `admin-config.js` 의 `github` 를 지우고 "파일로 내려받기"를 쓰면 됩니다).
+저장소의 main 이 바뀌면(관리자 페이지의 "GitHub에 올리기" 포함) 1~2분 뒤 두 곳에 함께 반영됩니다.
+- GitHub Pages: Settings → Pages 에서 main 브랜치 / root 로 배포
+- 카페24: `.github/workflows/deploy-cafe24.yml` 이 바뀐 파일만 FTP 로 올림.
+  필요한 설정: Secrets 의 `CAFE24_FTP_PASSWORD`, Variables 의 `CAFE24_DIR` (= `/www/`),
+  카페24 보안관리 → FTP/Shell 접속설정에서 해외 접속 허용 (GitHub 서버가 미국에 있음).
+- `sub01/…`, `sub02/…`, `bbs/board.php`, `main.php`, `admin/index.php` 는 옛 홈페이지 주소를 새 페이지로 넘기는 파일입니다 (카페24에서만 동작).
+- 옛 홈페이지 파일은 `.github/workflows/cafe24-golive.yml` 이 웹에서 안 보이는 보관 폴더로 옮겨 두었습니다.

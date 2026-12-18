@@ -4,6 +4,11 @@
    ===================================================================== */
 (function () {
   "use strict";
+  // GitHub 토큰을 암호화되지 않은 http 페이지에서 다루지 않도록, http 로 열리면 https 관리자 주소로 보냄 (내 컴퓨터 미리보기는 예외)
+  if (location.protocol === "http:" && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+    location.replace("https://dongjae-ux.github.io/cnc-lab/admin.html");
+    return;
+  }
   const OVERRIDE_KEY = "cnc_site_data_override";   // 사이트가 읽는 수정본
   const DRAFT_KEY = "cnc_admin_draft";             // 작업 중 자동 저장
   const SESSION_KEY = "cnc_admin_session";
