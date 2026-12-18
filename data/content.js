@@ -1,4 +1,4 @@
-/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 18. 오후 5:47:32 GitHub에 올림)
+/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 18. 오후 6:01:05 GitHub에 올림)
    직접 고치는 방법은 README.md 참고. */
 window.SITE_DATA = {
   "lab": {
@@ -9567,43 +9567,67 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-18T08:55:22.127Z",
+  "updatedAt": "2026-12-18T09:01:05.819Z",
   "activities": [
     {
       "date": "2026-12-16",
       "title": "2026년 한국환경분석학회 추계학술대회",
       "content": "",
-      "images": []
+      "images": [
+        "assets/uploads/mxsrcqd1-0.jpg",
+        "assets/uploads/mxsrcsem-1.jpg",
+        "assets/uploads/mxsrcufs-2.jpg",
+        "assets/uploads/mxsrcwl3-3.jpg",
+        "assets/uploads/mxsrcye7-4.jpg"
+      ]
     },
     {
       "date": "2026-12-02",
       "title": "2026 대한민국 발명특허대전",
       "content": "",
-      "images": []
+      "images": [
+        "assets/uploads/mxsrd01o-5.jpg",
+        "assets/uploads/mxsrd1vu-6.jpg"
+      ]
     },
     {
       "date": "2026-11-11",
       "title": "(사)한국폐기물자원순환학회 2026년도 추계학술대회",
       "content": "",
-      "images": []
+      "images": [
+        "assets/uploads/mxsrd3ry-7.jpg",
+        "assets/uploads/mxsrd5gm-8.jpg",
+        "assets/uploads/mxsrd77z-9.jpg",
+        "assets/uploads/mxsrd94j-10.jpg"
+      ]
     },
     {
       "date": "2026-09-16",
       "title": "한국청정기술학회 2026년도 추계 총회 및 학술대회",
       "content": "",
-      "images": []
+      "images": [
+        "assets/uploads/mxsrdb2g-11.jpg",
+        "assets/uploads/mxsrdclf-12.jpg"
+      ]
     },
     {
       "date": "2026-08-26",
       "title": "2026 한국토양비료학회 제58차 총회 및 국제학술대회",
       "content": "",
-      "images": []
+      "images": [
+        "assets/uploads/mxsrdel5-13.jpg",
+        "assets/uploads/mxsrdgjg-14.jpg",
+        "assets/uploads/mxsrdi45-15.jpg",
+        "assets/uploads/mxsrdjlv-16.jpg"
+      ]
     },
     {
       "date": "2026-08-20",
       "title": "2026 한국도시환경학회 하계학술대회",
       "content": "",
-      "images": []
+      "images": [
+        "assets/uploads/mxsrdlds-17.jpg"
+      ]
     },
     {
       "date": "2026-08-11",
