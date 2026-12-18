@@ -1,4 +1,4 @@
-/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 18. 오전 9:18:52 GitHub에 올림)
+/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 18. 오전 9:20:40 GitHub에 올림)
    직접 고치는 방법은 README.md 참고. */
 window.SITE_DATA = {
   "lab": {
@@ -282,6 +282,9 @@ window.SITE_DATA = {
         "title": "박사과정",
         "office": "R312",
         "research": [
+          "Google scholar"
+        ],
+        "publications": [
           "**2026** Cha JH, Chung WJ, Chang SW. Acid-free gas-phase ammonia recovery from high-strength wastewater using UHMWPE hollow fiber membranes. Journal of Water Process Engineering. 2026;92:110810. https://doi.org/10.1016/j.jwpe.2026.110810",
           "**2012** Cha JH, An SW, Park JW, Chang SW. The study of TCE dechlorination using Geobacter lovleyi with slow release substrate applied. Journal of the Korean Geoenvironmental Society. 2012;13(9):53–59",
           "**2012** Cha JH, An SW, Chun SY, Park JW, Chang SW. The statistical optimization of TCE dechlorination by Geobacter lovleyi using Box-Behnken design. Journal of the Korean Geoenvironmental Society. 2012;13(11):37–42."
@@ -9072,7 +9075,7 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-18T00:18:52.949Z",
+  "updatedAt": "2026-12-18T00:20:40.242Z",
   "activities": [
     {
       "date": "2026-12-16",
