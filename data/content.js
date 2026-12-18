@@ -1,4 +1,4 @@
-/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 18. 오후 2:22:39 GitHub에 올림)
+/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 18. 오후 2:38:33 GitHub에 올림)
    직접 고치는 방법은 README.md 참고. */
 window.SITE_DATA = {
   "lab": {
@@ -194,7 +194,7 @@ window.SITE_DATA = {
           "**Scopus** https://www.scopus.com/authid/detail.uri?authorId=55749243300",
           "**ORCID** https://orcid.org/0000-0002-6004-3657"
         ],
-        "topic": "Waste-to-Energy, Bioenergy and Resource Recovery"
+        "topic": "Anaerobic digestion; Waste-to-energy; Resource recovery; Wastewater treatment; Membrane bioreactor (MBR);  Constructed wetlands; Biochar; Nanomaterials; Metal–organic frameworks (MOFs); Photocatalysis; Adsorption; CO₂ capture and utilization; Micro- and nanoplastics; Emerging contaminants"
       },
       {
         "nameKo": "라빈드란",
@@ -9197,7 +9197,7 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-18T05:22:39.298Z",
+  "updatedAt": "2026-12-18T05:38:33.489Z",
   "activities": [
     {
       "date": "2026-12-16",
