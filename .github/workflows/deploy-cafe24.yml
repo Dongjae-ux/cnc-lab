@@ -30,6 +30,22 @@ jobs:
             echo "ready=true" >> "$GITHUB_OUTPUT"
           fi
 
+      # 서버 폴더 구조 확인용 (이름만 출력, 비밀번호는 출력되지 않음)
+      - name: List folders on the server
+        if: steps.chk.outputs.ready == 'true'
+        continue-on-error: true
+        env:
+          FTP_HOST: ${{ secrets.CAFE24_FTP_SERVER || 'cnclab1.mycafe24.com' }}
+          FTP_USER: ${{ secrets.CAFE24_FTP_USERNAME || 'cnclab1' }}
+          FTP_PASSWORD: ${{ secrets.CAFE24_FTP_PASSWORD }}
+        run: |
+          for d in "" "www/"; do
+            echo "== ftp://$FTP_HOST/$d"
+            curl -s --max-time 30 --list-only --user "$FTP_USER:$FTP_PASSWORD" "ftp://$FTP_HOST/$d" | head -40 || true
+          done
+          echo "== PWD after login"
+          curl -s --max-time 30 --user "$FTP_USER:$FTP_PASSWORD" -Q "PWD" "ftp://$FTP_HOST/" -o /dev/null -v 2>&1 | grep -E '^< 257' || true
+
       - uses: actions/checkout@v4
         if: steps.chk.outputs.ready == 'true'
 
