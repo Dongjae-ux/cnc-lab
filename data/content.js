@@ -1,4 +1,4 @@
-/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 18. 오후 3:24:37 GitHub에 올림)
+/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 18. 오후 3:27:22 GitHub에 올림)
    직접 고치는 방법은 README.md 참고. */
 window.SITE_DATA = {
   "lab": {
@@ -9197,7 +9197,7 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-18T06:24:37.944Z",
+  "updatedAt": "2026-12-18T06:27:22.222Z",
   "activities": [
     {
       "date": "2026-12-16",
@@ -9287,31 +9287,51 @@ window.SITE_DATA = {
       "date": "2025-12-23",
       "title": "2025년 C&C Lab Membership training",
       "content": "",
-      "images": []
+      "images": [
+        "assets/uploads/mxslv5mi-0.jpg",
+        "assets/uploads/mxslv74y-1.jpg"
+      ]
     },
     {
       "date": "2025-11-13",
       "title": "2025년 한국폐기물자원순환학회 추계학술대회",
       "content": "",
-      "images": []
+      "images": [
+        "assets/uploads/mxslv90f-2.jpg"
+      ]
     },
     {
       "date": "2025-09-24",
       "title": "한국청정기술학회 2025년도 추계총회 및 학술대회",
       "content": "",
-      "images": []
+      "images": [
+        "assets/uploads/mxslvayj-3.jpg",
+        "assets/uploads/mxslvd68-4.jpg",
+        "assets/uploads/mxslvf48-5.jpg",
+        "assets/uploads/mxslvh6t-6.jpg"
+      ]
     },
     {
       "date": "2025-08-27",
       "title": "2025 한국토양비료학회 제57차 총회 및 정기학술대회",
       "content": "",
-      "images": []
+      "images": [
+        "assets/uploads/mxslvj7z-7.jpg",
+        "assets/uploads/mxslvkqe-8.jpg",
+        "assets/uploads/mxslvmsm-9.jpg",
+        "assets/uploads/mxslvopw-10.jpg"
+      ]
     },
     {
       "date": "2025-07-10",
       "title": "한국청정기술학회 '제5회 청정기술강좌'",
       "content": "",
-      "images": []
+      "images": [
+        "assets/uploads/mxslvqvg-11.jpg",
+        "assets/uploads/mxslvsv2-12.jpg",
+        "assets/uploads/mxslvul3-13.jpg",
+        "assets/uploads/mxslvw5u-14.jpg"
+      ]
     }
   ],
   "news": [
