@@ -155,9 +155,10 @@ button { font-family: inherit; cursor: pointer; }
 }
 .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 /* 사진 배경(관리자: 상단 배경 사진): 사진의 어두운 왼쪽 위에 글이 놓이도록 왼쪽을 더 어둡게 덮음 */
-.hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block; }
+/* 사진 왼쪽 끝을 화면 왼쪽에 맞춤 → 화면이 좁아져도 글 뒤에는 어두운 왼쪽 사진이 옴 */
+.hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0% 50%; display: block; }
 .hero.has-image::after { content: ""; position: absolute; inset: 0; z-index: 1;
-  background: linear-gradient(90deg, rgba(3,12,8,.82) 0%, rgba(3,12,8,.66) 34%, rgba(3,12,8,.28) 52%, rgba(3,12,8,0) 68%),
+  background: linear-gradient(90deg, rgba(3,12,8,.78) 0%, rgba(3,12,8,.6) 30%, rgba(3,12,8,.2) 45%, rgba(3,12,8,0) 55%),
               linear-gradient(180deg, rgba(3,12,8,.25) 0%, rgba(3,12,8,0) 30%, rgba(3,12,8,0) 70%, rgba(3,12,8,.35) 100%); }
 .hero-content {
   position: relative; z-index: 2;
@@ -165,7 +166,8 @@ button { font-family: inherit; cursor: pointer; }
   height: 100%;
   display: flex; flex-direction: column; justify-content: center;
 }
-.hero.has-image .hero-content { padding-left: 90px; }   /* 글을 조금 오른쪽으로 */
+/* 사진이 있을 때 글은 가운데 상자가 아니라 화면 왼쪽 기준으로 (넓은 화면에서도 왼쪽 어두운 사진 위에 오도록) */
+.hero.has-image .hero-content { max-width: none; padding-left: clamp(30px, 6vw, 120px); }
 .hero.has-image .hero-text { max-width: 560px; color: #eef4f0; }
 .hero-small { font-size: 34px; font-weight: 300; letter-spacing: -0.01em; text-shadow: 0 2px 12px rgba(0,0,0,.4); }
 .hero-title { font-size: 46px; font-weight: 700; line-height: 1.15; margin-bottom: 26px; text-shadow: 0 2px 16px rgba(0,0,0,.4); }
@@ -685,7 +687,6 @@ a.pub-title:hover { color: var(--green-700); }
   .hero-small { font-size: 26px; }
   .hero-title { font-size: 34px; }
   .hero.has-image .hero-content { padding-left: 30px; }
-  .hero.has-image .hero-bg { object-position: 22% 50%; }   /* 좁은 화면에서는 어두운 사무실 쪽이 보이게 */
   .hero.has-image::after { background: linear-gradient(90deg, rgba(3,12,8,.8) 0%, rgba(3,12,8,.62) 60%, rgba(3,12,8,.45) 100%); }
   .themes { gap: 10px; }
   .themes-logo { width: 120px; height: 120px; }
