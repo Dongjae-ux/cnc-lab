@@ -542,7 +542,7 @@ window.SITE_DATA = {
         "id": "climate",
         "titleKo": "탄소중립 및 온실가스 자원화",
         "titleEn": "Carbon Neutrality",
-        "image": "assets/themes/climate.jpg",
+        "image": "assets/themes/carbon-neutral.jpg",
         "summary": "온실가스를 줄이고 탄소를 유용한 자원으로 전환하는 탄소중립 기술을 연구합니다.",
         "description": [
           "C&C 연구실은 기후변화에 대응하기 위해 온실가스를 줄이고 탄소를 새로운 자원으로 활용하는 기술을 연구합니다. 이산화탄소의 생물학적·화학적 전환부터 탄소중립을 위한 에너지 생산 기술까지 다양한 환경·에너지 기술을 개발하며, 지속가능한 에너지 전환을 추구합니다."
@@ -565,7 +565,7 @@ window.SITE_DATA = {
         "id": "carbon-neutral",
         "titleKo": "폐자원 가치 창출 및 고부가가치 자원화",
         "titleEn": "Waste Valorization",
-        "image": "assets/themes/carbon-neutral.jpg",
+        "image": "assets/themes/waste.jpg",
         "summary": "버려지는 폐자원을 유용한 물질과 새로운 에너지원으로 전환하는 기술을 연구합니다.",
         "description": [
           "C&C 연구실은 유기성 폐기물과 다양한 폐자원에서 유용한 자원을 회수하고 새로운 가치를 창출하는 기술을 연구합니다. 고부가가치 물질 회수 및 전환, 바이오가스와 바이오연료 생산, 미생물 기반 에너지 전환 등 다양한 환경·에너지 기술을 개발하여 지속가능한 자원순환 체계 구축에 기여하고자 합니다."
