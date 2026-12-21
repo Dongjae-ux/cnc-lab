@@ -222,24 +222,40 @@
      올릴 때 그 사이 다른 사람이 올린 내용이 있으면, 기준본과 비교해서 내가 고친 곳만 최신 내용 위에 얹습니다. */
   let baseData = null, draftBaseSaved = false;
   function clearDraft() {
-    ["", "_base", "_basedata", "_sha"].forEach((s) => localStorage.removeItem(DRAFT_KEY + s));
+    ["", "_base", "_basedata", "_sha", "_time"].forEach((s) => localStorage.removeItem(DRAFT_KEY + s));
     draftBaseSaved = false;
+  }
+  const timeLabel = (iso) => { try { return new Date(iso).toLocaleString("ko-KR", { month: "long", day: "numeric", hour: "numeric", minute: "2-digit" }); } catch (e) { return ""; } };
+  // 이 브라우저에 임시저장 (고칠 때마다 자동으로, '임시저장' 단추나 Ctrl+S 로도). 성공하면 true
+  function saveDraft() {
+    try {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(data)); localStorage.setItem(DRAFT_KEY + "_base", baseUpdatedAt);
+      if (!draftBaseSaved) {
+        if (baseData) localStorage.setItem(DRAFT_KEY + "_basedata", JSON.stringify(baseData)); else localStorage.removeItem(DRAFT_KEY + "_basedata");
+        if (loadedSha) localStorage.setItem(DRAFT_KEY + "_sha", loadedSha); else localStorage.removeItem(DRAFT_KEY + "_sha");
+        draftBaseSaved = true;
+      }
+      localStorage.setItem(DRAFT_KEY + "_time", new Date().toISOString());
+      return true;
+    } catch (e) { return false; }   // 용량 초과 (사진을 파일로 많이 넣은 경우)
   }
   function setDirty(v) {
     dirty = v;
     const s = $("#status");
-    s.textContent = v ? "● 수정됨 — 아직 GitHub에 올리지 않았습니다" : "저장된 상태";
+    const ok = v ? saveDraft() : true;
+    s.textContent = !v ? "저장된 상태"
+      : ok ? `● 수정됨 — 임시저장됨 ${timeLabel(new Date())} · 아직 GitHub에 올리지 않았습니다`
+      : "● 수정됨 — ⚠ 임시저장 실패(사진 용량 초과). GitHub에 올리기 전까지 창을 닫지 마세요";
     s.classList.toggle("dirty", v);
-    if (v) {
-      try {
-        localStorage.setItem(DRAFT_KEY, JSON.stringify(data)); localStorage.setItem(DRAFT_KEY + "_base", baseUpdatedAt);
-        if (!draftBaseSaved) {
-          if (baseData) localStorage.setItem(DRAFT_KEY + "_basedata", JSON.stringify(baseData)); else localStorage.removeItem(DRAFT_KEY + "_basedata");
-          if (loadedSha) localStorage.setItem(DRAFT_KEY + "_sha", loadedSha); else localStorage.removeItem(DRAFT_KEY + "_sha");
-          draftBaseSaved = true;
-        }
-      } catch (e) { /* 용량 초과 등 */ }
+  }
+  function tempSave() {
+    if (!data) return;
+    if (!dirty) { toast("고친 내용이 없습니다. (지금 화면이 GitHub에 올라가 있는 내용과 같습니다)"); return; }
+    if (!saveDraft()) {
+      alert("임시저장하지 못했습니다. 브라우저 저장 공간이 부족합니다.\n사진을 '파일 선택'으로 많이 넣으면 생깁니다. 지금 'GitHub에 올리기'를 누르면 사진이 파일로 올라가면서 해결됩니다.");
+      return;
     }
+    toast(`✔ 임시저장했습니다 (${timeLabel(new Date())}). 이 컴퓨터의 이 브라우저에서 관리자 페이지를 다시 열면 이어서 편집할 수 있습니다. 다른 사람에게 보이려면 'GitHub에 올리기'를 누르세요.`);
   }
   window.addEventListener("beforeunload", (e) => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
 
@@ -257,7 +273,9 @@
     let resumed = false;
     try {
       const d = localStorage.getItem(DRAFT_KEY);
-      if (d && d !== JSON.stringify(base) && confirm("저장하지 않은 작업 중이던 내용이 있습니다. 이어서 편집할까요?\n(그 사이 다른 사람이 올린 내용이 있으면, 올릴 때 서로 다른 곳을 고친 경우 자동으로 합칩니다.\n취소하면 버리고 GitHub의 최신 내용으로 시작합니다)")) {
+      const savedAt = localStorage.getItem(DRAFT_KEY + "_time");
+      const when = savedAt ? `${timeLabel(savedAt)}에 임시저장한` : "임시저장된";
+      if (d && d !== JSON.stringify(base) && confirm(`${when} 내용이 있습니다(아직 GitHub에 올리지 않음). 이어서 편집할까요?\n\n· 확인: 임시저장한 내용으로 이어서 편집 (그 사이 다른 사람이 올린 내용은, 서로 다른 곳을 고쳤다면 올릴 때 자동으로 합칩니다)\n· 취소: 임시저장본을 버리고 GitHub의 최신 내용으로 시작`)) {
         const bd = localStorage.getItem(DRAFT_KEY + "_basedata");
         baseData = bd ? JSON.parse(bd) : null;
         baseUpdatedAt = localStorage.getItem(DRAFT_KEY + "_base") || "";
@@ -273,8 +291,13 @@
     setDirty(resumed);
 
     $("#btn-apply").addEventListener("click", () => {
-      try { data.updatedAt = new Date().toISOString(); localStorage.setItem(OVERRIDE_KEY, JSON.stringify(data)); clearDraft(); setDirty(false); toast("이 브라우저에 적용했습니다. '사이트 보기'로 확인하세요. 다른 사람에게 보이려면 'GitHub에 올리기'를 누르세요."); }
+      // 미리보기는 아직 올린 게 아니므로 임시저장본도 그대로 둠 (다시 열었을 때 이어서 편집할 수 있게)
+      try { data.updatedAt = new Date().toISOString(); localStorage.setItem(OVERRIDE_KEY, JSON.stringify(data)); if (dirty) saveDraft(); toast("이 브라우저에 적용했습니다. '사이트 보기'로 확인하세요. 다른 사람에게 보이려면 'GitHub에 올리기'를 누르세요."); }
       catch (e) { alert("저장 용량을 초과했습니다. 사진을 줄이거나 파일 경로 방식으로 바꿔 주세요."); }
+    });
+    $("#btn-save").addEventListener("click", tempSave);
+    document.addEventListener("keydown", (e) => {   // Ctrl+S (맥은 ⌘+S) = 임시저장
+      if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && (e.key === "s" || e.key === "S")) { e.preventDefault(); tempSave(); }
     });
     $("#btn-download").addEventListener("click", download);
     $("#btn-publish").addEventListener("click", publish);
