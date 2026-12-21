@@ -1,4 +1,4 @@
-/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 21. 오전 9:56:06 GitHub에 올림)
+/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 21. 오전 10:00:36 GitHub에 올림)
    직접 고치는 방법은 README.md 참고. */
 window.SITE_DATA = {
   "lab": {
@@ -46,13 +46,13 @@ window.SITE_DATA = {
   "introduction": {
     "greeting": {
       "title": "Welcome to C&C Laboratory",
-      "text": "C&C 연구실은 탄소(Carbon)를 자원으로 되돌리고 순환(Circular) 사회를 만드는 환경공학 기술을 연구합니다. 미생물과 열화학 공정으로 온실가스와 폐자원을 연료·소재로 전환하고, 전과정평가와 ESG 전략으로 연구 성과가 산업 현장에서 실제 탄소 감축으로 이어지도록 노력하고 있습니다.",
+      "text": "C&C 연구실은 기후변화 대응과 탄소중립 실현을 위해 환경·에너지 기술, 인공지능(AI), ESG·LCA를 융합하여 지속가능한 미래를 만들어갑니다.",
       "image": ""
     },
     "vision": {
       "title": "Vision",
-      "slogan": "Carbon to Resource, Waste to Value",
-      "text": "온실가스와 유기성 폐자원을 가치 있는 연료와 소재로 전환하는 핵심 기술을 확보하여 탄소중립과 자원순환 사회 실현에 기여하는 세계적 수준의 환경공학 연구실이 되고자 합니다.",
+      "slogan": "Towards a Carbon-Neutral and Sustainable Future",
+      "text": "환경·에너지 기술의 혁신과 인공지능의 융합을 통해 기후변화에 대응하고, 자원순환과 에너지 전환을 실현하고자 합니다. 과학적 연구를 바탕으로 실질적인 환경문제 해결과 지속가능한 사회 구축에 기여합니다.",
       "values": [
         {
           "title": "Carbon Negative",
@@ -9567,7 +9567,7 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-21T00:56:06.330Z",
+  "updatedAt": "2026-12-21T01:00:36.068Z",
   "activities": [
     {
       "date": "2026-12-16",
