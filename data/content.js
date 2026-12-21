@@ -27,7 +27,7 @@ window.SITE_DATA = {
       {
         "label": "Projects",
         "value": "",
-        "icon": "ongoing"
+        "icon": "allproject"
       },
       {
         "label": "Publications",

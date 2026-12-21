@@ -105,10 +105,10 @@
       { k: "noticeTitle", l: "공지 제목", half: true }, { k: "noticeCount", l: "공지 개수", t: "number", half: true },
     ] },
     { id: "stats", label: "메인 숫자 패널", path: "home.stats", kind: "list", title: (i) => i.label, sub: (i) => (i.value === "" || i.value == null) ? "자동" : String(i.value),
-      desc: "논문 카드 위의 숫자 패널입니다. 숫자를 비우면 아이콘 종류에 따라 사이트 내용에서 자동으로 셉니다(완료/진행중 과제 수, 논문·특허·저서 전체 수, 구성원 수). 수상은 직접 적습니다. 직접 적으면 그 값이 보입니다.",
+      desc: "논문 카드 위의 숫자 패널입니다. 숫자를 비우면 아이콘 종류에 따라 사이트 내용에서 자동으로 셉니다(전체/완료/진행중 과제 수, 논문·특허·저서 전체 수, 구성원 수). 수상은 직접 적습니다. 직접 적으면 그 값이 보입니다.",
       blank: { label: "", value: "", icon: "award" }, fields: [
       { k: "label", l: "이름 (영문 권장)", half: true }, { k: "value", l: "숫자 (비우면 자동)", half: true },
-      { k: "icon", l: "아이콘 (자동 계산 기준)", t: "select", opts: [["project", "완료 과제 (클립보드)"], ["ongoing", "진행중 과제 (클립보드)"], ["pub", "논문 (트로피)"], ["member", "구성원 (책)"], ["award", "수상 (사람들) — 숫자 직접 입력"]] },
+      { k: "icon", l: "아이콘 (자동 계산 기준)", t: "select", opts: [["allproject", "전체 과제 = 진행중 + 완료 (클립보드)"], ["project", "완료 과제 (클립보드)"], ["ongoing", "진행중 과제 (클립보드)"], ["pub", "논문 (트로피)"], ["member", "구성원 (책)"], ["award", "수상 (사람들) — 숫자 직접 입력"]] },
     ] },
     { group: "소개" },
     { id: "greeting", label: "인사말 (Greeting)", path: "introduction.greeting", kind: "object", fields: [

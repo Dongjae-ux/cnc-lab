@@ -299,6 +299,7 @@
     const auto = {
       project: (D.projects || []).filter((p) => p.status === "previous").length,   // 완료 과제
       ongoing: (D.projects || []).filter((p) => p.status === "current").length,    // 진행중 과제
+      allproject: (D.projects || []).length,                                         // 전체 과제 (진행중 + 완료)
       pub: (D.publications || []).length,
       member: ((D.members || {}).researchers || []).length,
     };
@@ -308,7 +309,7 @@
         // 이름이 Ongoing/Current 이면 아이콘 설정과 상관없이 진행중 과제 수를 셈
         const key = s.icon === "project" && /ongoing|current|진행/i.test(s.label || "") ? "ongoing" : s.icon;
         return `<div class="stat">
-        <div class="ico">${STAT_ICONS[s.icon] || STAT_ICONS[s.icon === "ongoing" ? "project" : "pub"]}</div>
+        <div class="ico">${STAT_ICONS[s.icon] || STAT_ICONS[(s.icon === "ongoing" || s.icon === "allproject") ? "project" : "pub"]}</div>
         <div class="num">${esc(s.value !== "" && s.value != null ? s.value : (auto[key] != null ? auto[key] : ""))}</div>
         <div class="lbl">${esc(s.label)}</div>
       </div>`; }).join("")}
