@@ -1,0 +1,10 @@
+# Cafe24 웹서버(Apache) 설정 — GitHub Pages 에서는 쓰이지 않음
+# 페이지·프로그램·내용 파일(html/js/css)은 브라우저가 매번 "바뀌었는지"만 확인하게 함.
+# 안 바뀌었으면 서버가 304(그대로 써도 됨)만 보내므로 느려지지 않고,
+# 관리자 페이지에서 올린 수정이나 사이트 수정이 새로고침 없이 바로 보입니다.
+# (예전에는 브라우저가 옛 site.js 를 한동안 그대로 써서, 새 content.js 와 짝이 안 맞아 숫자 등이 비어 보일 수 있었음)
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html?|js|css)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
