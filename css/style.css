@@ -468,7 +468,7 @@ a.pub-title:hover { color: var(--green-700); }
 .vision-box .label { font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: #b7e4a0; margin-bottom: 10px; }
 .vision-box .slogan { font-size: 30px; font-weight: 700; margin-bottom: 16px; }
 .vision-box p { max-width: 760px; margin: 0 auto; font-size: 15px; line-height: 1.8; color: #e6f2e8; }
-.value-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 60px; }
+.value-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-bottom: 60px; }   /* 핵심 가치 카드 2×2 */
 .value-card { border: 1px solid var(--line); border-top: 3px solid var(--green-500); padding: 26px 24px; background: #fff; }
 .value-card h4 { font-size: 17px; color: var(--green-900); margin-bottom: 10px; }
 .value-card p { margin: 0; font-size: 14px; color: #555; line-height: 1.7; }
