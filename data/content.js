@@ -1,4 +1,4 @@
-/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 21. 오전 10:25:03 GitHub에 올림)
+/* C&C LAB 홈페이지 콘텐츠 파일 (관리자 페이지에서 2026. 12. 23. 오후 2:55:52 GitHub에 올림)
    직접 고치는 방법은 README.md 참고. */
 window.SITE_DATA = {
   "lab": {
@@ -271,30 +271,6 @@ window.SITE_DATA = {
         "research": [],
         "title": "Professor",
         "office": "-"
-      },
-      {
-        "nameKo": "조석균",
-        "nameEn": "Cho Seok gyun",
-        "role": "professor",
-        "title": "교수 / Professor",
-        "photo": "assets/uploads/mxs8q0sl-0.jpg",
-        "email": "-",
-        "phone": "-",
-        "office": "-",
-        "profile": [
-          "**2026.Jan – Present** Kyonggi University, Concurrent Professor",
-          "**2020.Feb** Hanyang University, Professional Doctorate in Law"
-        ],
-        "interests": [
-          "Environmental Policy",
-          "Environmental Law",
-          "AI Data center"
-        ],
-        "activities": [
-          "-"
-        ],
-        "since": "-",
-        "topic": "Environmental Policy and Law"
       },
       {
         "nameKo": "차재훈",
@@ -9571,7 +9547,7 @@ window.SITE_DATA = {
     }
   ],
   "privacyUrl": "https://www.kyonggi.ac.kr/",
-  "updatedAt": "2026-12-21T01:25:03.135Z",
+  "updatedAt": "2026-12-23T05:55:52.823Z",
   "activities": [
     {
       "date": "2026-12-16",
