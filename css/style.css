@@ -436,15 +436,13 @@ a.pub-title:hover { color: var(--green-700); }
 .person-card:hover .name { color: var(--green-700); }
 /* 연구 분야 태그 (분야 판정은 js/site.js 의 TAG_FIELDS) */
 .rtags { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin-top: 10px; }
-.rtag { font-size: 12px; font-weight: 700; line-height: 1.4; color: #fff; background: #5a6872; padding: 3px 8px; border-radius: 3px; word-break: keep-all; }
-.rtag.water { background: #1f6fb5; }   /* 물·분리막 */
-.rtag.energy { background: #bf5608; }  /* 폐자원·바이오에너지 */
-.rtag.carbon { background: #0b7a70; }  /* 탄소중립·ESG */
-.rtag.cat { background: #7d3c98; }     /* 촉매·소재 */
-.rtag.elec { background: #c8323c; }    /* 전기화학·수소 */
-.rtag.bio { background: #2f7d32; }     /* 미생물·생명공학 */
-.rtag.agri { background: #7a5636; }    /* 농업환경·퇴비 */
-.rtag.ai { background: #3f4ba8; }      /* AI·데이터 */
+.rtag { font-size: 12.5px; font-weight: 500; line-height: 1.4; color: #222; background: #efefef; padding: 3px 9px; border-radius: 999px; word-break: keep-all; }  /* 기본 = 농업환경·퇴비 등 */
+.rtag.water { color: #0b66c9; background: #dbecfc; }   /* 물·분리막 */
+.rtag.energy { color: #923b0f; background: #fbe4d8; }  /* 폐자원·바이오에너지 */
+.rtag.carbon, .rtag.bio { color: #00752e; background: #d7f2e1; }  /* 탄소중립·ESG / 미생물·생명공학 */
+.rtag.cat { color: #6b3ab4; background: #ece2fb; }     /* 촉매·전기화학·소재 */
+.rtag.h2 { color: #c92522; background: #fbdedd; }      /* 수소 */
+.rtag.ai { color: #3f4ba8; background: #e2e5fa; }      /* AI·데이터 */
 .person-detail .rtags { justify-content: flex-start; margin: 0 0 16px; }
 
 /* 한 명 상세 */

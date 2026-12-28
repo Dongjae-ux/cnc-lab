@@ -607,13 +607,13 @@
   /* ---- 연구 분야 태그: 글자에 들어 있는 단어로 분야를 찾아 색을 정함 (위에 있는 줄이 먼저. 색은 css/style.css 의 .rtag) ---- */
   const TAG_FIELDS = [
     ["ai", /인공지능|머신러닝|딥러닝|데이터|IoT|\bAI\b|machine learning|artificial intelligence/i],
-    ["elec", /전기|수소|electro|hydrogen|fuel cell/i],
+    ["h2", /수소|hydrogen|fuel cell/i],
     ["carbon", /탄소|온실가스|메탄화|기후|ESG|LCA|전과정|CCU|CCS|CO₂|CO2|carbon|methanation|climate/i],
-    ["cat", /촉매|나노|흡착|소재|cataly|nano|adsorp|MOF/i],
+    ["cat", /촉매|전기|나노|흡착|소재|cataly|electro|nano|adsorp|MOF/i],
     ["bio", /미생물|생명공학|염기서열|유전체|NGS|microb|biotech|sequencing/i],
     ["agri", /농업|퇴비|바이오차|토양|agricult|compost|biochar|soil/i],
-    ["energy", /폐자원|폐기물|바이오|에너지화|소화|자원화|자원회수|waste.to|bio.?(energy|gas|oil|fuel)|digestion|resource recovery|liquefaction/i],
-    ["water", /물|수처리|폐수|하수|상수|분리막|습지|유기물|water|membrane|wetland|sewer|DOM\b/i],
+    ["energy", /폐자원|폐기물|바이오|에너지화|소화|자원화|수열액화|항공유|\bHTL\b|\bSAF\b|waste.to|bio.?(energy|gas|oil|fuel)|digestion|resource recovery|liquefaction/i],
+    ["water", /물|수처리|수질|폐수|하수|상수|분리막|습지|유가자원|water|membrane|wetland|sewer|DOM\b/i],
   ];
   const tagField = (t) => (TAG_FIELDS.find(([, re]) => re.test(t)) || ["etc"])[0];
   // 태그를 안 적은 사람은 '연구 주제' 를 쉼표·세미콜론·| 로 나눠 앞 4개를 보여줌

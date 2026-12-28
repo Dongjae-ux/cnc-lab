@@ -104,7 +104,7 @@ window.SITE_DATA = {
         "tags": [
           "폐자원 에너지화",
           "바이오에너지",
-          "물-에너지 연계",
+          "물-에너지 넥서스",
           "환경촉매"
         ],
         "title": "정교수 / Professor",
@@ -137,9 +137,9 @@ window.SITE_DATA = {
         "nameEn": "WooJin Chung",
         "role": "professor",
         "tags": [
-          "폐자원 에너지화",
+          "폐자원 고부가가치화",
           "환경생명공학",
-          "환경촉매",
+          "바이오연료",
           "농업환경"
         ],
         "title": "부교수 / Associate Professor",
@@ -170,10 +170,10 @@ window.SITE_DATA = {
         "nameEn": "Nguyen D. Duc",
         "role": "professor",
         "tags": [
-          "폐수처리",
-          "분리막 기술",
+          "수처리공학",
+          "분리막 공정",
           "인공습지",
-          "혐기성 소화"
+          "혐기성소화"
         ],
         "title": "부교수 /Associate Professor",
         "photo": "assets/uploads/mxsbbl9o-0.png",
@@ -224,7 +224,7 @@ window.SITE_DATA = {
         "role": "professor",
         "tags": [
           "환경미생물",
-          "유기성 폐기물 자원화",
+          "유기성 폐자원화",
           "퇴비화",
           "바이오차"
         ],
@@ -259,8 +259,10 @@ window.SITE_DATA = {
         "nameEn": "Kim Sung Chul",
         "role": "professor",
         "tags": [
-          "상하수도",
-          "하·폐수처리"
+          "상하수도공학",
+          "하·폐수처리",
+          "수질관리",
+          "수처리 공정 최적화"
         ],
         "title": "",
         "photo": "assets/uploads/mxs8l71p-0.png",
@@ -282,9 +284,9 @@ window.SITE_DATA = {
         "nameEn": "Jeongyoon Ahn",
         "role": "professor",
         "tags": [
-          "CCU",
-          "CO₂ 메탄화",
-          "수소 생산",
+          "탄소포집·활용(CCU)",
+          "CO₂ 전환",
+          "청정수소",
           "탄소중립·ESG"
         ],
         "photo": "assets/uploads/mxphfyrx-0.png",
@@ -311,7 +313,8 @@ window.SITE_DATA = {
         "nameEn": "Jaehun Cha",
         "role": "phd",
         "tags": [
-          "분리막 기술"
+          "분리막 공정",
+          "고농도 폐수처리"
         ],
         "photo": "assets/uploads/mxphiqz1-0.jpg",
         "email": "kguerl04@naver.com",
@@ -334,7 +337,8 @@ window.SITE_DATA = {
         "nameEn": "NamKyu Kim",
         "role": "ms",
         "tags": [
-          "혐기성 소화"
+          "혐기성소화",
+          "바이오가스"
         ],
         "title": "석사 과정",
         "photo": "assets/uploads/mxpib02k-0.jpg",
@@ -355,7 +359,8 @@ window.SITE_DATA = {
         "nameEn": "Dongjae Yim",
         "role": "ms",
         "tags": [
-          "전기분해"
+          "전기화학 공정",
+          "유가자원 회수"
         ],
         "title": "석사과정",
         "photo": "assets/uploads/mxphls0e-0.jpg",
@@ -380,7 +385,8 @@ window.SITE_DATA = {
         "nameEn": "Jiseop Lee",
         "role": "ms",
         "tags": [
-          "CCUS"
+          "CO₂ 포집",
+          "CO₂ 자원화"
         ],
         "photo": "assets/uploads/mxphp4sm-0.png",
         "email": "js0801@kyonggi.ac.kr",
@@ -398,8 +404,8 @@ window.SITE_DATA = {
         "nameEn": "Taehyeon Ji",
         "role": "ms",
         "tags": [
-          "혐기성 소화",
-          "차세대 염기서열 분석(NGS)"
+          "2단 혐기성소화",
+          "미생물 군집 분석(NGS)"
         ],
         "photo": "assets/uploads/mxpik42s-0.png",
         "email": "jithn2026@kyonggi.ac.kr",
@@ -417,7 +423,8 @@ window.SITE_DATA = {
         "nameEn": "Geonho Lee",
         "role": "undergrad",
         "tags": [
-          "바이오오일"
+          "수열액화(HTL)",
+          "지속가능항공유(SAF)"
         ],
         "photo": "assets/uploads/mxpj7c2l-0.png",
         "email": "gunholee0215@kyonggi.ac.kr",
@@ -435,7 +442,8 @@ window.SITE_DATA = {
         "nameEn": "Daeun Yoon",
         "role": "undergrad",
         "tags": [
-          "용존유기물(DOM) 분석"
+          "농업환경",
+          "유기물 특성 분석"
         ],
         "title": "학부과정",
         "photo": "assets/uploads/mxpj9rtu-0.jpg",
