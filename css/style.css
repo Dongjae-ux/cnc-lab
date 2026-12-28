@@ -729,13 +729,17 @@ a.pub-title:hover { color: var(--green-700); }
   .person-detail .photo { width: 220px; height: 280px; }
   .page-banner { height: 160px; }
   .page-banner h1 { font-size: 28px; }
+  /* 경로 바: 좁은 화면에서는 칸을 글자 길이에 맞추고, 그래도 길면 … 으로 줄임 */
+  .page-banner .crumb { display: none; }  /* 바로 아래 경로 바와 같은 내용이라 좁은 화면에서는 숨김 */
+  .path-bar .home, .path-bar .seg:not(:last-child) { flex: none; }
+  .path-bar .seg { display: block; line-height: 46px; min-width: 0; padding: 0 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .post-grid { grid-template-columns: repeat(2, 1fr); }
   .ft-top, .ft-bottom { flex-direction: column; align-items: flex-start; gap: 10px; }
   .filter-bar { justify-content: flex-start; }
   .filter-bar input { width: 100%; }
 }
 @media (max-width: 520px) {
-  .container, .hdr-inner, .hero-content { padding-left: 18px; padding-right: 18px; }
+  .container, .path-bar .container, .hdr-inner, .hero-content { padding-left: 18px; padding-right: 18px; }
   .area-grid, .post-grid, .post-gallery { grid-template-columns: 1fr; }
   .post-nav { grid-template-columns: 1fr; text-align: center; }
   .post-nav .pn.next { text-align: center; }
@@ -753,6 +757,8 @@ a.pub-title:hover { color: var(--green-700); }
   .stat .ico { width: 56px; height: 56px; }
   .stat .num { font-size: 24px; }
   .pub-item .pub-thumb { display: none; }
+  .alumni-table th, .alumni-table td { padding: 10px 5px; font-size: 12px; }
+  .alumni-table th { white-space: nowrap; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
