@@ -41,7 +41,7 @@ window.SITE_DATA = {
       }
     ],
     "logoPoster": "assets/recruit-poster.jpg",
-    "heroImage": "assets/hero.jpg"
+    "heroImage": "assets/hero-campus.jpg"
   },
   "introduction": {
     "greeting": {
