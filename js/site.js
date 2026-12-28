@@ -181,7 +181,7 @@
     const hit = (...f) => f.some((v) => String(v || "").toLowerCase().includes(k));
     const r = [];
     const m = D.members;
-    m.researchers.forEach((p, i) => hit(p.nameKo, p.nameEn, p.topic, (p.interests || []).join(" "), (p.research || []).join(" "))
+    m.researchers.forEach((p, i) => hit(p.nameKo, p.nameEn, p.topic, (p.tags || []).join(" "), (p.interests || []).join(" "), (p.research || []).join(" "))
       && r.push({ tag: roleLabel(p.role), t: p.nameKo + " " + p.nameEn, href: "member.html?tab=researcher&id=" + i }));
     (m.alumni || []).forEach((s) => hit(s.nameKo, s.nameEn, s.thesis) && r.push({ tag: "Alumni", t: s.nameKo + " " + s.nameEn, href: "member.html?tab=alumni" }));
     D.research.areas.forEach((a) => hit(a.titleEn, a.titleKo, a.summary, a.content, (a.topics || []).join(" "), (a.keywords || []).join(" ")) && r.push({ tag: "Research", t: a.titleKo + " / " + a.titleEn, href: "research.html?area=" + encodeURIComponent(a.id) }));
@@ -604,6 +604,28 @@
     if (location.hash) { const t = $(location.hash); if (t) setTimeout(() => t.scrollIntoView(), 50); }
   };
 
+  /* ---- 연구 분야 태그: 글자에 들어 있는 단어로 분야를 찾아 색을 정함 (위에 있는 줄이 먼저. 색은 css/style.css 의 .rtag) ---- */
+  const TAG_FIELDS = [
+    ["ai", /인공지능|머신러닝|딥러닝|데이터|IoT|\bAI\b|machine learning|artificial intelligence/i],
+    ["elec", /전기|수소|electro|hydrogen|fuel cell/i],
+    ["carbon", /탄소|온실가스|메탄화|기후|ESG|LCA|전과정|CCU|CCS|CO₂|CO2|carbon|methanation|climate/i],
+    ["cat", /촉매|나노|흡착|소재|cataly|nano|adsorp|MOF/i],
+    ["bio", /미생물|생명공학|염기서열|유전체|NGS|microb|biotech|sequencing/i],
+    ["agri", /농업|퇴비|바이오차|토양|agricult|compost|biochar|soil/i],
+    ["energy", /폐자원|폐기물|바이오|에너지화|소화|자원화|자원회수|waste.to|bio.?(energy|gas|oil|fuel)|digestion|resource recovery|liquefaction/i],
+    ["water", /물|수처리|폐수|하수|상수|분리막|습지|유기물|water|membrane|wetland|sewer|DOM\b/i],
+  ];
+  const tagField = (t) => (TAG_FIELDS.find(([, re]) => re.test(t)) || ["etc"])[0];
+  // 태그를 안 적은 사람은 '연구 주제' 를 쉼표·세미콜론·| 로 나눠 앞 4개를 보여줌
+  const personTags = (p) => {
+    const own = (p.tags || []).filter(Boolean);
+    return own.length ? own : String(p.topic || "").split(/[,;|]/).map((x) => x.trim()).filter((x) => x && x !== "-").slice(0, 4);
+  };
+  const tagsHtml = (p) => {
+    const t = personTags(p);
+    return t.length ? `<div class="rtags">${t.map((x) => `<span class="rtag ${tagField(x)}">${esc(x)}</span>`).join("")}</div>` : "";
+  };
+
   /* ---- 멤버 ---- */
   PAGES.member = (main) => {
     const tab = qs.get("tab") === "alumni" ? "alumni" : "researcher";
@@ -629,6 +651,7 @@
             <h2 class="name-ko">${esc(p.nameKo)}</h2>
             <h3 class="name-en">${esc(p.nameEn)}</h3>
             <div class="title">${esc(p.title || roleLabel(p.role).replace(" Students", " Student"))}</div>
+            ${tagsHtml(p)}
             <ul class="contact">
               ${p.email ? `<li>${ICON.mail}<a href="mailto:${esc(p.email)}">${esc(p.email)}</a></li>` : ""}
               ${p.phone ? `<li>${ICON.phone}${esc(p.phone)}</li>` : ""}
@@ -658,6 +681,7 @@
             <a class="person-card" href="member.html?tab=researcher&id=${i}">
               <div class="photo"><img src="${photo(p.photo)}" alt="${esc(p.nameKo)}"></div>
               <div class="name">${esc(p.nameKo)}<small>${esc(p.nameEn)}</small></div>
+              ${tagsHtml(p)}
             </a>`).join("")}</div>`;
       }).join("");
       body = rows || `<p>등록된 구성원이 없습니다.</p>`;

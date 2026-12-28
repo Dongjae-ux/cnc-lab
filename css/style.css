@@ -434,6 +434,18 @@ a.pub-title:hover { color: var(--green-700); }
 .person-card .name { font-size: 16px; font-weight: 700; padding-top: 10px; }
 .person-card .name small { display: block; font-size: 12px; font-weight: 400; color: #888; margin-top: 2px; }
 .person-card:hover .name { color: var(--green-700); }
+/* 연구 분야 태그 (분야 판정은 js/site.js 의 TAG_FIELDS) */
+.rtags { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin-top: 10px; }
+.rtag { font-size: 12px; font-weight: 700; line-height: 1.4; color: #fff; background: #5a6872; padding: 3px 8px; border-radius: 3px; word-break: keep-all; }
+.rtag.water { background: #1f6fb5; }   /* 물·분리막 */
+.rtag.energy { background: #bf5608; }  /* 폐자원·바이오에너지 */
+.rtag.carbon { background: #0b7a70; }  /* 탄소중립·ESG */
+.rtag.cat { background: #7d3c98; }     /* 촉매·소재 */
+.rtag.elec { background: #c8323c; }    /* 전기화학·수소 */
+.rtag.bio { background: #2f7d32; }     /* 미생물·생명공학 */
+.rtag.agri { background: #7a5636; }    /* 농업환경·퇴비 */
+.rtag.ai { background: #3f4ba8; }      /* AI·데이터 */
+.person-detail .rtags { justify-content: flex-start; margin: 0 0 16px; }
 
 /* 한 명 상세 */
 .back-link { display: inline-block; font-size: 13px; color: #666; margin-bottom: 22px; }

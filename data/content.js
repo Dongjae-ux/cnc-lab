@@ -101,6 +101,12 @@ window.SITE_DATA = {
         "nameKo": "장순웅",
         "nameEn": "SoonWoongChang",
         "role": "professor",
+        "tags": [
+          "폐자원 에너지화",
+          "바이오에너지",
+          "물-에너지 연계",
+          "환경촉매"
+        ],
         "title": "정교수 / Professor",
         "photo": "assets/uploads/mxsbi50a-0.png",
         "email": "swchang@kyonggi.ac.kr",
@@ -130,6 +136,12 @@ window.SITE_DATA = {
         "nameKo": "정우진",
         "nameEn": "WooJin Chung",
         "role": "professor",
+        "tags": [
+          "폐자원 에너지화",
+          "환경생명공학",
+          "환경촉매",
+          "농업환경"
+        ],
         "title": "부교수 / Associate Professor",
         "photo": "assets/uploads/mxosh5xt-1.jpg",
         "email": "cine23@kyonggi.ac.kr",
@@ -157,6 +169,12 @@ window.SITE_DATA = {
         "nameKo": "응웬띤득",
         "nameEn": "Nguyen D. Duc",
         "role": "professor",
+        "tags": [
+          "폐수처리",
+          "분리막 기술",
+          "인공습지",
+          "혐기성 소화"
+        ],
         "title": "부교수 /Associate Professor",
         "photo": "assets/uploads/mxsbbl9o-0.png",
         "email": "nguyensyduc@gmail.com",
@@ -204,6 +222,12 @@ window.SITE_DATA = {
         "nameKo": "라빈드란",
         "nameEn": "B. Ravindran",
         "role": "professor",
+        "tags": [
+          "환경미생물",
+          "유기성 폐기물 자원화",
+          "퇴비화",
+          "바이오차"
+        ],
         "title": "부교수 /Associate Professor",
         "photo": "assets/uploads/mxsa8rur-0.jpg",
         "email": "ravindran@kyonggi.ac.kr",
@@ -234,6 +258,10 @@ window.SITE_DATA = {
         "nameKo": "김성철",
         "nameEn": "Kim Sung Chul",
         "role": "professor",
+        "tags": [
+          "상하수도",
+          "하·폐수처리"
+        ],
         "title": "",
         "photo": "assets/uploads/mxs8l71p-0.png",
         "email": "kmac40@kyonggi.ac.kr",
@@ -253,6 +281,12 @@ window.SITE_DATA = {
         "nameKo": "안정윤",
         "nameEn": "Jeongyoon Ahn",
         "role": "professor",
+        "tags": [
+          "CCU",
+          "CO₂ 메탄화",
+          "수소 생산",
+          "탄소중립·ESG"
+        ],
         "photo": "assets/uploads/mxphfyrx-0.png",
         "email": "modelan7@naver.com",
         "phone": "-",
@@ -276,6 +310,9 @@ window.SITE_DATA = {
         "nameKo": "차재훈",
         "nameEn": "Jaehun Cha",
         "role": "phd",
+        "tags": [
+          "분리막 기술"
+        ],
         "photo": "assets/uploads/mxphiqz1-0.jpg",
         "email": "kguerl04@naver.com",
         "phone": "010-3540-1896",
@@ -296,6 +333,9 @@ window.SITE_DATA = {
         "nameKo": "김남규",
         "nameEn": "NamKyu Kim",
         "role": "ms",
+        "tags": [
+          "혐기성 소화"
+        ],
         "title": "석사 과정",
         "photo": "assets/uploads/mxpib02k-0.jpg",
         "email": "roykim0924@naver.com",
@@ -314,6 +354,9 @@ window.SITE_DATA = {
         "nameKo": "임동재",
         "nameEn": "Dongjae Yim",
         "role": "ms",
+        "tags": [
+          "전기분해"
+        ],
         "title": "석사과정",
         "photo": "assets/uploads/mxphls0e-0.jpg",
         "email": "20252101046@kyonggi.ac.kr",
@@ -336,6 +379,9 @@ window.SITE_DATA = {
         "nameKo": "이지섭",
         "nameEn": "Jiseop Lee",
         "role": "ms",
+        "tags": [
+          "CCUS"
+        ],
         "photo": "assets/uploads/mxphp4sm-0.png",
         "email": "js0801@kyonggi.ac.kr",
         "phone": "010-4029-2095",
@@ -351,6 +397,10 @@ window.SITE_DATA = {
         "nameKo": "지태현",
         "nameEn": "Taehyeon Ji",
         "role": "ms",
+        "tags": [
+          "혐기성 소화",
+          "차세대 염기서열 분석(NGS)"
+        ],
         "photo": "assets/uploads/mxpik42s-0.png",
         "email": "jithn2026@kyonggi.ac.kr",
         "phone": "010-9870-3424",
@@ -366,6 +416,9 @@ window.SITE_DATA = {
         "nameKo": "이건호",
         "nameEn": "Geonho Lee",
         "role": "undergrad",
+        "tags": [
+          "바이오오일"
+        ],
         "photo": "assets/uploads/mxpj7c2l-0.png",
         "email": "gunholee0215@kyonggi.ac.kr",
         "phone": "010-9968-5946",
@@ -381,6 +434,9 @@ window.SITE_DATA = {
         "nameKo": "윤다은",
         "nameEn": "Daeun Yoon",
         "role": "undergrad",
+        "tags": [
+          "용존유기물(DOM) 분석"
+        ],
         "title": "학부과정",
         "photo": "assets/uploads/mxpj9rtu-0.jpg",
         "email": "yde0513@kyonggi.ac.kr",
