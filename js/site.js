@@ -687,7 +687,9 @@
       body = rows || `<p>등록된 구성원이 없습니다.</p>`;
     } else {
       // 학번 순(오름차순). 학번이 없는 사람은 맨 뒤, 그 안에서는 관리자 순서
-      const list = (M.alumni || []).map((a, i) => ({ a, i })).sort((x, y) => {
+      // 아무 내용도 안 적힌 항목은 표시하지 않음 (관리자 목록에는 그대로 남아 있음)
+      const filled = (a) => [a.studentId, a.nameKo, a.nameEn, a.degree, a.current].some((v) => String(v || "").trim());
+      const list = (M.alumni || []).filter(filled).map((a, i) => ({ a, i })).sort((x, y) => {
         const p = String(x.a.studentId || ""), q = String(y.a.studentId || "");
         if (!p && !q) return x.i - y.i; if (!p) return 1; if (!q) return -1;
         return p.localeCompare(q, "en", { numeric: true }) || (x.i - y.i);
