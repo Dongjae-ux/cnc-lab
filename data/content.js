@@ -43,7 +43,9 @@ window.SITE_DATA = {
     "logoPoster": "assets/recruit-poster.jpg",
     "heroImage": "assets/hero-winter.webp",
     "heroTone": "light",
-    "heroImageMobile": "assets/hero-winter-m.webp"
+    "heroImageMobile": "assets/hero-winter-m.webp",
+    "heroImageNight": "assets/hero-winter-night.webp",
+    "heroImageNightMobile": "assets/hero-winter-night-m.webp"
   },
   "introduction": {
     "greeting": {

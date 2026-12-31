@@ -101,6 +101,8 @@
       { k: "heroImage", l: "상단 배경 사진 (가로로 긴 사진, 왼쪽이 어두운 사진 권장. 비우면 움직이는 초록 배경)", t: "image" },
       { k: "heroTone", l: "상단 배경 밝기", t: "select", opts: [["dark", "어두운 배경 = 흰 글씨 + 왼쪽을 어둡게 덮음"], ["light", "밝은 배경 = 진한 글씨, 사진을 덮지 않음 (왼쪽이 빈 밝은 그림용)"]], hint: "배경 사진을 바꾸면 여기도 맞춰 주세요. 보통 사진은 '어두운 배경'이 안전합니다." },
       { k: "heroImageMobile", l: "휴대폰·태블릿용 상단 그림 (밝은 배경일 때만 사용. 글 아래에 놓입니다)", t: "image" },
+      { k: "heroImageNight", l: "밤 배경 그림 (한국 시간 오후 6시 ~ 오전 6시. 비우면 하루 종일 위 그림)", t: "image" },
+      { k: "heroImageNightMobile", l: "휴대폰·태블릿용 밤 그림", t: "image" },
       { k: "revealText", l: "Research Areas 구간 큰 글씨 (영문 한 줄 권장)", hint: "글자 안에 'o'가 있으면 그 글자 속으로 확대됩니다. 예: Welcome to C&C" },
       { k: "logoPoster", l: "가운데 로고를 누르면 열리는 포스터 (세로 그림 권장, 비우면 기본 포스터)", t: "image" },
       { k: "recentPapersTitle", l: "논문 카드 구역 제목", half: true }, { k: "recentPapersCount", l: "논문 카드 개수 (기본 4, 국제 논문만 최신순)", t: "number", half: true },

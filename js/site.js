@@ -345,15 +345,41 @@
     { title: "ESG & 환경영향평가", titleEn: "ESG & Life Cycle Assessment", desc: "기업의 환경영향과 탄소배출량을 분석하고 산업별 특성에 맞는 ESG 전략을 제시합니다.", image: "assets/themes/esg.jpg", href: "research.html?area=esg" },
     { title: "AI 기반 환경공정 최적화", titleEn: "AI-Based Environmental Process Optimization", desc: "인공지능과 실험 데이터를 활용하여 환경공정의 성능을 예측하고 최적의 운전 조건을 찾습니다.", image: "assets/themes/ai.jpg", href: "research.html?area=ai" },
   ];
+  // 밤 배경: 한국 시간 오후 6시 ~ 오전 6시. 주소 뒤에 ?hero=night / ?hero=day 를 붙이면 시간과 상관없이 미리 볼 수 있음
+  const isNight = () => {
+    const force = qs.get("hero");
+    if (force === "night" || force === "day") return force === "night";
+    const h = (new Date().getUTCHours() + 9) % 24;
+    return h >= 18 || h < 6;
+  };
+  const heroPicture = (H, night) => {
+    const light = H.heroTone === "light";
+    const wide = night ? H.heroImageNight : H.heroImage;
+    const small = night ? (H.heroImageNightMobile || H.heroImageNight) : H.heroImageMobile;
+    return `${light && small ? `<source media="(max-width: 1100px)" srcset="${esc(small)}">` : ""}<img class="hero-bg" src="${esc(wide)}" alt="">`;
+  };
+  // 페이지를 켜 둔 채 6시를 넘기면 배경도 바뀜
+  const watchNight = (H, hero) => {
+    const check = () => {
+      const night = isNight();
+      if (hero.classList.contains("night") === night) return;
+      hero.classList.toggle("night", night);
+      $("picture", hero).innerHTML = heroPicture(H, night);
+    };
+    setInterval(check, 30000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) check(); });
+  };
   PAGES.home = (main) => {
     const H = D.home;
+    const hasNight = !!(H.heroImage && H.heroImageNight);
+    const night = hasNight && isNight();
     // 첫 화면 박스 4개 = Research 페이지의 연구 분야(위에서 4개). 한 곳에서만 고치면 둘 다 바뀜
     const areas = ((D.research || {}).areas || []).slice(0, 4);
     const themes = areas.length ? areas.map((a) => ({ title: a.titleKo, titleEn: a.titleEn, desc: a.summary, image: a.image, href: "research.html?area=" + encodeURIComponent(a.id) })) : DEFAULT_THEMES;
     const revealText = H.revealText || "Welcome to C&C";
     main.innerHTML = `
-      <section class="hero${H.heroImage ? " has-image" : ""}${H.heroImage && H.heroTone === "light" ? " light" : ""}" id="hero">
-        ${H.heroImage ? `<picture>${H.heroTone === "light" && H.heroImageMobile ? `<source media="(max-width: 1100px)" srcset="${esc(H.heroImageMobile)}">` : ""}<img class="hero-bg" src="${esc(H.heroImage)}" alt=""></picture>` : `<canvas id="hero-canvas" aria-hidden="true"></canvas>`}
+      <section class="hero${H.heroImage ? " has-image" : ""}${H.heroImage && H.heroTone === "light" ? " light" : ""}${night ? " night" : ""}" id="hero">
+        ${H.heroImage ? `<picture>${heroPicture(H, night)}</picture>` : `<canvas id="hero-canvas" aria-hidden="true"></canvas>`}
         <div class="hero-content">
           <div class="hero-small">${esc(H.heroSmall)}</div>
           <h1 class="hero-title">${esc(H.heroTitle)}</h1>
@@ -410,6 +436,7 @@
         <div class="poster-frame"><span class="poster-pin"></span><img src="${esc(H.logoPoster || "assets/recruit-poster.jpg")}" alt="C&C Lab 모집 포스터" draggable="false"></div>
       </div>`;
     bindNotices(main);
+    if (hasNight) watchNight(H, $("#hero", main));
     if (!H.heroImage && window.initHero) window.initHero();   // 사진이 없을 때만 움직이는 배경
     initReveal($("#reveal", main));
     initPoster(main);
