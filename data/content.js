@@ -41,7 +41,9 @@ window.SITE_DATA = {
       }
     ],
     "logoPoster": "assets/recruit-poster.jpg",
-    "heroImage": "assets/hero-campus-hd.webp"
+    "heroImage": "assets/hero-winter.webp",
+    "heroTone": "light",
+    "heroImageMobile": "assets/hero-winter-m.webp"
   },
   "introduction": {
     "greeting": {

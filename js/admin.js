@@ -99,6 +99,8 @@
     { id: "home", label: "메인 화면 문구", path: "home", kind: "object", desc: "첫 화면 맨 위의 연구실 소개(움직이는 배경 위 글), 그 아래 'Research Areas' 구간의 큰 글씨, 각 구역 제목. Research Areas 구간은 흰 바탕에 큰 글씨가 글자 모양으로 뚫려 있고, 화면에 들어오면(살짝만 스크롤해도) 약 2초 동안 글자가 커지면서 뒤의 연구 분야 4개(연구 분야 목록의 위 4개)가 로고 원에서 저절로 펼쳐집니다.", fields: [
       { k: "heroSmall", l: "상단 작은 글씨" }, { k: "heroTitle", l: "상단 큰 제목" }, { k: "heroText", l: "상단 소개문", t: "textarea" },
       { k: "heroImage", l: "상단 배경 사진 (가로로 긴 사진, 왼쪽이 어두운 사진 권장. 비우면 움직이는 초록 배경)", t: "image" },
+      { k: "heroTone", l: "상단 배경 밝기", t: "select", opts: [["dark", "어두운 배경 = 흰 글씨 + 왼쪽을 어둡게 덮음"], ["light", "밝은 배경 = 진한 글씨, 사진을 덮지 않음 (왼쪽이 빈 밝은 그림용)"]], hint: "배경 사진을 바꾸면 여기도 맞춰 주세요. 보통 사진은 '어두운 배경'이 안전합니다." },
+      { k: "heroImageMobile", l: "휴대폰·태블릿용 상단 그림 (밝은 배경일 때만 사용. 글 아래에 놓입니다)", t: "image" },
       { k: "revealText", l: "Research Areas 구간 큰 글씨 (영문 한 줄 권장)", hint: "글자 안에 'o'가 있으면 그 글자 속으로 확대됩니다. 예: Welcome to C&C" },
       { k: "logoPoster", l: "가운데 로고를 누르면 열리는 포스터 (세로 그림 권장, 비우면 기본 포스터)", t: "image" },
       { k: "recentPapersTitle", l: "논문 카드 구역 제목", half: true }, { k: "recentPapersCount", l: "논문 카드 개수 (기본 4, 국제 논문만 최신순)", t: "number", half: true },

@@ -170,6 +170,26 @@ button { font-family: inherit; cursor: pointer; }
 /* 사진이 있을 때 글은 가운데 상자가 아니라 화면 왼쪽 기준으로 (넓은 화면에서도 왼쪽 어두운 사진 위에 오도록) */
 .hero.has-image .hero-content { max-width: none; padding-left: clamp(30px, 6vw, 120px); }
 .hero.has-image .hero-text { max-width: 560px; color: #eef4f0; }
+/* 밝은 배경(관리자: 상단 배경 밝기 = 밝은 배경): 그림을 덮지 않고 글자를 진하게. 글은 그림의 빈 왼쪽 42% 안에 들어감 */
+.hero.light { height: clamp(540px, 29vw, 780px); background: #ade5f7; color: #0f3d33; }
+.hero.light .hero-content { padding-bottom: 64px; }  /* 글을 조금 위로: 아래 덤불과 겹치지 않게 */
+.hero.light::after { background: linear-gradient(90deg, rgba(255,255,255,.34) 0, rgba(255,255,255,.26) 28%, rgba(255,255,255,0) 44%); }
+.hero.light .hero-bg { object-position: 100% 96%; }
+.hero.light .hero-text { max-width: min(33vw, 560px); color: #17332d; font-weight: 500; }
+.hero.light .hero-small, .hero.light .hero-title, .hero.light .hero-text { text-shadow: 0 0 10px rgba(255,255,255,.55); }
+@media (max-width: 1250px) and (min-width: 1101px) { .hero.light { height: 43.4vw; } .hero.light .hero-content { padding-bottom: 50px; } }  /* 그림이 좌우로 잘리지 않는 높이 */
+@media (max-width: 1500px) and (min-width: 1101px) { .hero.light .hero-text { font-size: 15px; line-height: 1.75; } }
+@media (max-width: 1100px) {
+  /* 좁은 화면: 위에는 글, 아래에는 그림 전체 */
+  .hero.light { height: auto; background: linear-gradient(180deg, #cdeffb 0, #b4e9fa 100%); }
+  .hero.light::after { display: none; }
+  .hero.light .hero-content { height: auto; padding-top: 36px; padding-bottom: 0; }
+  .hero.light .hero-text { max-width: 680px; margin-bottom: 0; }
+  .hero.light picture { position: absolute; left: 0; right: 0; bottom: 0; display: block; }
+  .hero.light .hero-bg { position: static; height: auto; aspect-ratio: 1448 / 756; object-position: 50% 100%;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 9%); mask-image: linear-gradient(180deg, transparent 0, #000 9%); }
+  .hero.light .hero-content::after { content: ""; display: block; aspect-ratio: 1448 / 720; margin: 0 -30px; }
+}
 .hero-small { font-size: 34px; font-weight: 300; letter-spacing: -0.01em; text-shadow: 0 2px 12px rgba(0,0,0,.4); }
 .hero-title { font-size: 46px; font-weight: 700; line-height: 1.15; margin-bottom: 26px; text-shadow: 0 2px 16px rgba(0,0,0,.4); }
 .hero-text { max-width: 700px; font-size: 16px; line-height: 1.9; color: #e6efe9; text-shadow: 0 1px 8px rgba(0,0,0,.5); word-break: keep-all; }
